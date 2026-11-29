@@ -2,7 +2,8 @@
 
 **Repository:** `SpeedyLabX/adaptive-preference-morl`
 **Synthesized from:** 3-model adversarial debate + final GO/NO-GO audit (Antigravity + Claude Code + Codex CLI, 2026-11-27)
-**Status:** **GO for Week-1 Pilot & Literature Gate; NO-GO for large sweeps until Week-1 STOP/PIVOT gate passes**
+**Status (updated 2026-11-29):** **Week-1 Gate & Gate-1B PASSED -> Stage-1A CPU Exact-Oracle Suite (146/146) & GPU Vertex Anchors (21/21) COMPLETE & FROZEN -> Ready for Stage-1A Phase-2 Paired GPU Arms (60 runs, starting with 1 pilot triplet per env); `final_test_steps = 0` locked until Gate 2.**
+**Executable Protocol:** `configs/protocols/stage1_simplex_face_exposure_v1.json` (`v1.4-pre-arm-anchor-audit-addendum`, commit `124a690`).
 
 ---
 

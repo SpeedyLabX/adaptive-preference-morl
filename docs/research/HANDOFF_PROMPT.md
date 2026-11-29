@@ -11,12 +11,12 @@ Before acting:
 3. Run `git status --short --branch`; do not overwrite unrelated changes.
 4. Read the relevant protocol/config/code directly before making scientific claims.
 
-Snapshot generated: 2026-11-08T07:39:55+00:00
-Expected working branch at generation: cleanup/repo-restructure-rel301m
-Expected commit at generation: 074adc2
+Snapshot generated: 2026-11-29T03:09:32+00:00
+Expected working branch at generation: research/week1-gate-step2
+Expected commit at generation: 124a690
 Working tree dirty at generation: yes
 Current phase: phase-4 — Paired-seed course experiment matrix (active)
-Publication state: bounded three-seed Minecart task confirmation; adaptive-allocation claims unestablished
+Publication state: Stage-1A Gate-1B PASS; CPU exact-oracle suite (146 runs) and 21/21 GPU vertex anchors complete & frozen (final_test_steps=0); 60 GPU paired-arm runs queued next
 
 Roadmap:
 - phase-0 [complete]: Foundation and scientific repair
@@ -29,7 +29,7 @@ Roadmap:
 - phase-7 [not_started]: Submission and artifact freeze
 
 Research question:
-Under matched interaction, update, evaluation, and tuning budgets, which signal—conditioning gap, masked-ensemble disagreement, local coverage and recency, or observed learning progress—best predicts and improves future performance in weak preference regions?
+Does static on-policy simplex-face exposure reduce deployed non-vertex face-cap regret across d >= 3 benchmarks (and as d increases within fruit-tree-v0 d in {3,4,5,6}) while preserving reference-shifted interior utility (95% CI lower bound >= -1.5%), with hindsight relabeling disabled?
 
 Source precedence:
 1. Executed tests and versioned raw-result artifacts.
@@ -46,6 +46,7 @@ Active claims:
 - learning-progress-allocation [hypothesis]: Observed learning progress is a better allocation target than difficulty or uncertainty
 - combined-allocation [hypothesis]: Combining gap, disagreement, coverage/recency, and progress improves sample efficiency
 - environment-shift-robustness [hypothesis]: Adaptive preference allocation affects robustness under dynamics shift
+- simplex-face-exposure [hypothesis]: Static on-policy simplex-face exposure reduces deployed non-vertex face-cap regret across d>=3 without sacrificing interior utility
 
 Literature queue:
 - abels2019dynamic-weights [read; full_text; access=open_full_text]: Dynamic Weights in Multi-Objective Deep Reinforcement Learning
@@ -76,6 +77,7 @@ Literature queue:
 - schulman2015gae [screened; full_text; access=open_full_text]: High-Dimensional Continuous Control Using Generalized Advantage Estimation
 - vanhasselt2016popart [screened; full_text; access=open_full_text]: Learning values across many orders of magnitude
 - agarwal2021evaluation [screened; full_text; access=open_full_text]: Deep Reinforcement Learning at the Edge of the Statistical Precipice
+- bonin2026coverage-collapse [read; full_text; access=open_full_text]: On Preference Coverage Collapse from Hindsight Relabeling in Multi-Objective Reinforcement Learning
 
 Full-text requests for the user:
 - schulman2017ppo: Proximal Policy Optimization Algorithms — https://arxiv.org/abs/1707.06347 — Relevant full-text sections consulted; status remains screened. Whole-paper reading not completed or claimed. Full text is legally accessible; no upload required.
@@ -90,15 +92,18 @@ Active experiments:
 - minecart-pcqn-replay-f1 [failed]: Minecart successful-episode replay paired F1 feasibility screen
 - credit-assignment-v1 [blocked]: Finite paired n-step backbone qualification
 - onpolicy-backbone-pilot-v1 [planned]: Proposed source-mapped on-policy specialist and conditioned feasibility pilot
+- stage1a-gpu-paired-arms-v1 [planned]: Stage-1A paired GPU arm sweep (60 runs: 30 Lunar RTX 4060 + 30 Minecart Kaggle T4)
 
 Open blockers:
 - F1 completed all six paired jobs and passed source audit, but all three A1R1 seeds never expressed positive ore at any of 30 checkpoints; frozen retention qualification failed. Preserve the negative result and stop F1 training. F2, matrix v1, checkpoint locking and final test remain locked. No extra seeds, budget or tuning to seek a win. Independent semantic evidence reviews and non-manuscript analysis continue; course/conference manuscript and PDF are held by user.
 
 Latest closed-session summary:
-Reviewed research positioning and references:7 author-list errors corrected from primary sources; old24 reading records retained/not recertified;4 foundations screened targeted-only,28 library/21 cited. Report19p clarifies contribution, antecedents and unimplemented alternatives. New corrected ZIP verified40cases+81JS+Edge+launcher8768;233pass4skip. Executor-only provisional; no training/protocol/result changes.
+Synced Q1 blueprint, PROJECT_STATUS, ROADMAP, claims, and experiment registry after freezing 21/21 Stage-1A GPU vertex anchors (124a690) and completing Claude Opus 5.5 Pre-Phase-2 audit fixes (final_test_steps=0).
 
 Next actions:
-1. Use corrected19-page reference-review package and bibliography; prepare final slides/current-demo recording and confirm lecturer scope. Original allocation comparison remains unestablished. No automatic training or independent-semantic acceptance claim; four foundations still need complete-paper review before marking read.
+1. Complete Codex tactical cross-check (ctx_6ee7de04fda2) or proceed directly.
+2. Run 1-triplet Phase-2 GPU pilots (Lunar local RTX 4060 + Minecart Kaggle T4, --max-runs 3).
+3. Run full 60-run Stage-1A paired-arm sweep, dev evaluation, and Gate 2 audit before final_test.
 
 Non-negotiable scientific guardrails:
 - Do not label a claim `experimentally_supported` without a versioned raw-result artifact.

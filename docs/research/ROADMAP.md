@@ -17,7 +17,20 @@ The machine-readable source is `research/roadmap.json`; this document explains h
 
 ## Current gate
 
-Phases 0–3 are complete and Phase 4 is active. Calibration v1 failed closed on sparse Minecart returns and exposed an unmatched uniform-sampling bug, which was repaired. Source-aware calibration v2 then froze both course protocols from non-test evidence. The course matrix subsequently froze 150 planned jobs across two environments, five paired seeds, 13 PCQN arms, and two gated comparators, along with checkpoint and estimation-first analysis rules. Its manifest explicitly forbids execution.
+**Active Q1 / RLC 2027 Stage-1A Track (2026-11-29):** Authoritative executable
+spec is `configs/protocols/stage1_simplex_face_exposure_v1.json` (`v1.4`,
+`gate1b_verdict: PASS`) under `docs/research/Q1_RESEARCH_BLUEPRINT.md`.
+Completed and frozen with `final_test_steps = 0`: (1) Week-1 full-text
+literature gate (`2605.10585`, `2609.26918`, `2208.07914`), (2) Gate 1 &
+Gate 1B PASS (intervention-only novelty), (3) 146-run Stage-1A CPU exact-oracle
+dev suite (`research/evidence/stage1a_cpu_exact_oracle_dev_v1.json`), and (4)
+21/21 Stage-1A GPU vertex anchors (`research/evidence/stage1a_vertex_anchors_frozen_v1.json`,
+audited by Claude Opus 5.5, pre-Phase-2 fixes committed at `124a690`). Next:
+Stage-1A Phase-2 paired GPU arms (60 runs: 30 Lunar local RTX 4060 + 30
+Minecart Kaggle T4, starting with 1 pilot triplet per env), dev evaluation, and
+Gate 2 audit before unlocking `final_test`.
+
+**Historical Course-Matrix Phase 4 Record (preserved):** Phases 0–3 are complete and Phase 4 is active. Calibration v1 failed closed on sparse Minecart returns and exposed an unmatched uniform-sampling bug, which was repaired. Source-aware calibration v2 then froze both course protocols from non-test evidence. The course matrix subsequently froze 150 planned jobs across two environments, five paired seeds, 13 PCQN arms, and two gated comparators, along with checkpoint and estimation-first analysis rules. Its manifest explicitly forbids execution.
 
 Envelope and GPI-LS behavior passed bounded Python 3.11 training smokes on both course environments. All three enabled LunarLander dynamics shifts changed controlled transition/reward traces over three seeds; Minecart retains no enabled non-nominal shift. These artifacts qualified plumbing and allowed Phase 4 to begin. The 30-job primary PCQN block completed with zero executor failures and verified final-checkpoint hashes.
 

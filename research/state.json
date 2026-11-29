@@ -3,10 +3,10 @@
   "project": "Preference Allocation in Preference-Conditioned MORL",
   "phase": "paired-seed course experiment matrix",
   "roadmap_phase_id": "phase-4",
-  "publication_state": "bounded three-seed Minecart task confirmation; adaptive-allocation claims unestablished",
-  "research_question": "Under matched interaction, update, evaluation, and tuning budgets, which signal—conditioning gap, masked-ensemble disagreement, local coverage and recency, or observed learning progress—best predicts and improves future performance in weak preference regions?",
-  "working_branch": "codex/video-production-studio",
-  "updated_at": "2026-11-12T15:20:26+00:00",
+  "publication_state": "Stage-1A Gate-1B PASS; CPU exact-oracle suite (146 runs) and 21/21 GPU vertex anchors complete & frozen (final_test_steps=0); 60 GPU paired-arm runs queued next",
+  "research_question": "Does static on-policy simplex-face exposure reduce deployed non-vertex face-cap regret across d >= 3 benchmarks (and as d increases within fruit-tree-v0 d in {3,4,5,6}) while preserving reference-shifted interior utility (95% CI lower bound >= -1.5%), with hindsight relabeling disabled?",
+  "working_branch": "research/week1-gate-step2",
+  "updated_at": "2026-11-29T03:09:07+00:00",
   "canonical_documents": {
     "project_status": "docs/research/PROJECT_STATUS.md",
     "workflow": "docs/research/AI_RESEARCH_WORKFLOW.md",
@@ -60,8 +60,9 @@
     }
   ],
   "next_actions": [
-    "User rehearses slow synchronized video, then records their own voice at95WPM or lower.",
-    "Finish slide PDF/Form ZIP and agree video hosting destination."
+    "Complete Codex tactical cross-check (ctx_6ee7de04fda2) or proceed directly.",
+    "Run 1-triplet Phase-2 GPU pilots (Lunar local RTX 4060 + Minecart Kaggle T4, --max-runs 3).",
+    "Run full 60-run Stage-1A paired-arm sweep, dev evaluation, and Gate 2 audit before final_test."
   ],
-  "last_session_summary": "Re-recorded real English demo for slow95WPM narration with pauses,254.8sec. Words use video currentTime; six-scene seeking,95/70speed and pause sync verified. Local exporter tests pass. No human voice, training or scientific changes."
+  "last_session_summary": "Synced Q1 blueprint, PROJECT_STATUS, ROADMAP, claims, and experiment registry after freezing 21/21 Stage-1A GPU vertex anchors (124a690) and completing Claude Opus 5.5 Pre-Phase-2 audit fixes (final_test_steps=0)."
 }

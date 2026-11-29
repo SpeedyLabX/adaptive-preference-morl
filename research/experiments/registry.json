@@ -201,6 +201,44 @@
       "notes": "",
       "created_at": "2026-11-03T04:59:30+00:00",
       "updated_at": "2026-11-03T07:33:34+00:00"
+    },
+    {
+      "id": "stage1a-cpu-exact-oracle-v1",
+      "title": "Stage-1A CPU exact-oracle dev suite (146 runs: fruit-tree d=6, d in {3,4,5}, DST d=2)",
+      "status": "complete",
+      "protocol": "configs/protocols/stage1_simplex_face_exposure_v1.json",
+      "claim_ids": [
+        "simplex-face-exposure"
+      ],
+      "artifact": "research/evidence/stage1a_cpu_exact_oracle_dev_v1.json",
+      "notes": "",
+      "created_at": "2026-11-29T03:09:06+00:00",
+      "updated_at": "2026-11-29T03:09:32+00:00"
+    },
+    {
+      "id": "stage1a-gpu-vertex-anchors-v1",
+      "title": "Stage-1A frozen 21/21 GPU vertex anchors (9 Minecart T4 + 12 Lunar RTX 4060)",
+      "status": "complete",
+      "protocol": "configs/protocols/stage1_simplex_face_exposure_v1.json",
+      "claim_ids": [
+        "simplex-face-exposure"
+      ],
+      "artifact": "research/evidence/stage1a_vertex_anchors_frozen_v1.json",
+      "notes": "",
+      "created_at": "2026-11-29T03:09:07+00:00",
+      "updated_at": "2026-11-29T03:09:32+00:00"
+    },
+    {
+      "id": "stage1a-gpu-paired-arms-v1",
+      "title": "Stage-1A paired GPU arm sweep (60 runs: 30 Lunar RTX 4060 + 30 Minecart Kaggle T4)",
+      "status": "planned",
+      "protocol": "configs/protocols/stage1_simplex_face_exposure_v1.json",
+      "claim_ids": [
+        "simplex-face-exposure"
+      ],
+      "artifact": null,
+      "notes": "",
+      "created_at": "2026-11-29T03:09:07+00:00"
     }
   ]
 }
