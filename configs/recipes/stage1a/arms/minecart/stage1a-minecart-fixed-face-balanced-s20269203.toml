@@ -1,6 +1,6 @@
 [experiment]
 name = "stage1a-minecart-fixed-face-balanced-s20269203"
-script = "../../../../../scripts/run_stage1a_gpu_job.py"
+script = "../../../../../scripts/run_stage1a_minecart_kaggle.py"
 seed = 20269203
 device = "cuda"
 min_vram_mib = 512

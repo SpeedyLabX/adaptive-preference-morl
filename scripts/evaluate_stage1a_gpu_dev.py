@@ -56,7 +56,7 @@ def _file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _verify_anchor_manifest(path: Path) -> dict[str, Any]:
+def _verify_anchor_manifest(path: Path, protocol_path: Path | None = None) -> dict[str, Any]:
     if not path.exists():
         raise RuntimeError(f"Frozen anchor manifest missing: {path}")
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -69,6 +69,12 @@ def _verify_anchor_manifest(path: Path) -> dict[str, Any]:
         or int(data.get("final_test_steps", -1)) != 0
     ):
         raise RuntimeError(f"Frozen anchor manifest integrity check failed: {path}")
+    if protocol_path is not None and data.get("protocol_sha256") != _file_sha256(protocol_path):
+        raise RuntimeError(f"Frozen anchor manifest protocol_sha256 mismatch against {protocol_path}")
+    for rec in data.get("anchors", []):
+        ckpt_path = REPO_ROOT / str(rec["checkpoint_relpath"])
+        if not ckpt_path.is_file() or _file_sha256(ckpt_path) != rec.get("checkpoint_sha256"):
+            raise RuntimeError(f"Frozen anchor checkpoint missing or SHA-256 mismatch: {rec.get('tag')}")
     return data
 
 
@@ -127,17 +133,42 @@ def build_dev_splits(bench: dict[str, Any]) -> dict[str, np.ndarray]:
     }
 
 
-def build_reference_front(bench: dict[str, Any], anchor_manifest: dict[str, Any], mode: str) -> np.ndarray:
-    """Build the frozen approximate reference front from frozen anchors (+ frozen Minecart front)."""
+def build_reference_front(
+    bench: dict[str, Any],
+    anchor_manifest: dict[str, Any],
+    mode: str,
+    *,
+    device: str | None = None,
+) -> tuple[np.ndarray, int]:
+    """Build the frozen approximate reference front from frozen anchors (+ frozen Minecart front).
+
+    When ``device`` is provided, re-evaluates all frozen anchor checkpoints for ``bench["env_id"]``
+    at their target vertex e_v using the exact arm evaluation episodes (``episodes_per_preference``
+    and ``development_seed``) in the matched inference ``mode`` so anchor and arm returns are
+    strictly episode-aligned.
+    """
     env_id = str(bench["env_id"])
+    d = int(bench["reward_dim"])
     scale = np.asarray(bench["reward_scale"], dtype=np.float64)
     key = "argmax_scaled_discounted_returns" if mode == "argmax" else "sampled_scaled_discounted_returns"
     points: list[np.ndarray] = []
+    anchor_eval_steps = 0
 
-    env_anchors = anchor_manifest["per_environment"][env_id]["vertices"]
-    for v_data in env_anchors.values():
-        for pt in v_data[key]:
-            points.append(np.asarray(pt, dtype=np.float64))
+    if device is not None:
+        env_anchor_recs = [rec for rec in anchor_manifest.get("anchors", []) if rec.get("env_id") == env_id]
+        for rec in env_anchor_recs:
+            ckpt_path = REPO_ROOT / str(rec["checkpoint_relpath"])
+            v_idx = int(rec["vertex_index"])
+            pref = np.zeros((1, d), dtype=np.float32)
+            pref[0, v_idx] = 1.0
+            res = evaluate_checkpoint_on_splits(ckpt_path, bench, {"vertex": pref}, device)
+            anchor_eval_steps += int(res["dev_eval_steps"])
+            points.append(np.asarray(res["modes"][mode]["vertex"]["scaled_returns"][0], dtype=np.float64))
+    else:
+        env_anchors = anchor_manifest["per_environment"][env_id]["vertices"]
+        for v_data in env_anchors.values():
+            for pt in v_data[key]:
+                points.append(np.asarray(pt, dtype=np.float64))
 
     if env_id == "minecart-v0":
         ref_path = REPO_ROOT / str(bench["reference_front_artifact"])
@@ -147,7 +178,7 @@ def build_reference_front(bench: dict[str, Any], anchor_manifest: dict[str, Any]
         for pt in raw_front * scale:
             points.append(pt)
 
-    return pareto_prune(np.asarray(points, dtype=np.float64))
+    return pareto_prune(np.asarray(points, dtype=np.float64)), anchor_eval_steps
 
 
 @torch.no_grad()
@@ -246,7 +277,7 @@ def main() -> None:
 
     protocol_path = REPO_ROOT / args.protocol
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
-    anchor_manifest = _verify_anchor_manifest(REPO_ROOT / args.anchors)
+    anchor_manifest = _verify_anchor_manifest(REPO_ROOT / args.anchors, protocol_path=protocol_path)
     benchmarks = {b["env_id"]: b for b in protocol["benchmarks"]}
     env_ids = ["minecart-v0", "mo-lunar-lander-v3"] if args.env == "all" else [args.env]
 
@@ -259,12 +290,17 @@ def main() -> None:
         splits = build_dev_splits(bench)
         ref_point = np.asarray(bench["reference_point"], dtype=np.float64)
         arm_dir = REPO_ROOT / "artifacts" / "stage1a-gpu" / "arms" / env_id
-        ref_fronts = {m: build_reference_front(bench, anchor_manifest, m) for m in ("argmax", "sampled")}
+        ref_fronts: dict[str, np.ndarray] = {}
+        for m in ("argmax", "sampled"):
+            front_m, anchor_steps_m = build_reference_front(bench, anchor_manifest, m, device=args.device)
+            ref_fronts[m] = front_m
+            total_dev_eval_steps += anchor_steps_m
 
         per_seed_records: dict[str, dict[int, dict[str, Any]]] = {arm: {} for arm in bench["arms_included"]}
         per_seed_interior: dict[str, dict[int, dict[str, np.ndarray]]] = {arm: {} for arm in bench["arms_included"]}
 
         for seed in bench["paired_seeds"]:
+            triplet_sigs: set[tuple[Any, ...]] = set()
             for arm in bench["arms_included"]:
                 tag = f"{env_id}_arm_{arm}_seed{seed}"
                 ckpt = arm_dir / f"{tag}.pt"
@@ -274,6 +310,29 @@ def main() -> None:
                 receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
                 if _file_sha256(ckpt) != receipt.get("checkpoint_sha256"):
                     raise RuntimeError(f"Checkpoint SHA-256 mismatch for {tag}")
+                rt = receipt.get("runtime") or {}
+                triplet_sigs.add(
+                    (
+                        receipt.get("queue_backend"),
+                        rt.get("os"),
+                        rt.get("hardware"),
+                        rt.get("device"),
+                        rt.get("python"),
+                        rt.get("torch"),
+                        rt.get("cuda"),
+                    )
+                )
+            if len(triplet_sigs) > 1:
+                raise RuntimeError(
+                    f"Matched-hardware pairing violated for {env_id} seed={seed}: mixed runtimes {triplet_sigs}"
+                )
+
+        for seed in bench["paired_seeds"]:
+            for arm in bench["arms_included"]:
+                tag = f"{env_id}_arm_{arm}_seed{seed}"
+                ckpt = arm_dir / f"{tag}.pt"
+                receipt_path = arm_dir / f"{tag}_receipt.json"
+                receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
 
                 raw_eval = evaluate_checkpoint_on_splits(ckpt, bench, splits, args.device)
                 total_dev_eval_steps += int(raw_eval["dev_eval_steps"])

@@ -263,14 +263,22 @@ def compute_checkpoint_metrics_bundle(
         "apm_raw_unguarded": apm_raw,
     }
     if reference_point is not None:
-        bundle["apm_reference_shifted"] = compute_abandoned_preference_mass(
-            deployed_returns,
-            reference_front,
-            preferences,
-            tau=tau,
-            sign_guard="reference_shifted",
-            reference_point=reference_point,
-        )
+        try:
+            bundle["apm_reference_shifted"] = compute_abandoned_preference_mass(
+                deployed_returns,
+                reference_front,
+                preferences,
+                tau=tau,
+                sign_guard="reference_shifted",
+                reference_point=reference_point,
+            )
+        except ValueError as exc:
+            bundle["apm_reference_shifted"] = {
+                "failed_closed": True,
+                "error": str(exc),
+                "tau": float(tau),
+                "sign_guard": "reference_shifted",
+            }
     return bundle
 
 

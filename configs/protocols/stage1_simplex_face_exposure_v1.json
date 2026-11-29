@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "protocol_id": "stage1-simplex-face-exposure-v1",
-  "protocol_revision": "v1.3-pre-arm-lunar-dirichlet-addendum",
+  "protocol_revision": "v1.4-pre-arm-anchor-audit-addendum",
   "status": "frozen_gate1b_passed_authorized",
+  "v1_4_pre_arm_addendum": {
+    "date": "2026-11-29",
+    "trigger_audit": "Claude Opus 5.5 read-only Pre-Phase-2 anchor and arm-readiness audit (task_db841942fa53) completed after all 21/21 Stage-1A vertex anchors finished and BEFORE any Stage-1A GPU arm run started.",
+    "changes": [
+      "Explicitly froze the approximate reference-front aggregation rule before arm evaluation: U_ref(w) = max_{p in F_ref} w^T p, where F_ref is the Pareto-pruned union of all 12 frozen Lunar anchors (mo-lunar-lander-v3) or all 9 frozen Minecart anchors plus the frozen Minecart reference front (minecart-v0), identical for every arm, evaluated in matched inference mode (argmax primary, sampled secondary) on each benchmark's fixed arm evaluation episodes (episodes_per_preference = 3).",
+      "Recorded observed frozen anchor diagnostics without retraining: Lunar vertex_0 argmax scaled utilities across the 3 anchor seeds are [0.3582, 0.0040, -0.0000] (seed 382 landed late with raw landing 80; seed 383 timed out/crashed). Because the primary endpoint is unclamped, U_ref(w) cancels identically in the paired arm contrast (effect, CI, p, d_z unaffected); report seed spread, direct deployed utility, and label the reference 'best frozen anchor' (never 'oracle'). Lunar v2/v3 = 0.0 are exact upper bounds for nonpositive engine-cost objectives; never normalize by U_ref.",
+      "Disclosed Minecart reference-point defect without silently altering r_ref: all 6 frozen Minecart v0/v1 anchors have scaled fuel return -1.0583 < r_ref[2] = -1.0216, so they contribute zero standard hypervolume and shifted positivity fails near vertex 2. Retain frozen r_ref transparently and fail closed on nonpositive denominators in compute_shifted_interior_retention.",
+      "Updated Lunar GPU runtime budget forecast from 0.9536h/run (28.6h for 30 runs) to observed RTX 4060 anchor timings (mean 1.50h/run, max 1.948h/run, forecast ~45.0h for 30 runs; still <= 2.0 GPU-h/run)."
+    ],
+    "firewall_confirmation": "Authorized BEFORE any Stage-1A GPU arm run started; primary Holm k=3 endpoint, paired seeds, arms, r_ref, and final_test_steps = 0 remain strictly unchanged."
+  },
   "v1_3_pre_arm_addendum": {
     "date": "2026-11-27",
     "change": "Added static dirichlet_sparse (alpha=0.25) control arm to mo-lunar-lander-v3 (+10 GPU runs, ~9.5 GPU-h) so Table 1 provides a symmetric 3-arm showdown (uniform vs dirichlet_sparse vs fixed_face_balanced) across all three core d >= 3 benchmarks (d = 3, 4, 6).",
@@ -224,7 +235,9 @@
         "vertices": 3,
         "seeds_per_vertex": 3,
         "anchor_seeds": [20269281, 20269282, 20269283],
-        "selection_rule": "final_fixed_budget_checkpoint_only_frozen_and_hashed_before_arm_eval"
+        "selection_rule": "final_fixed_budget_checkpoint_only_frozen_and_hashed_before_arm_eval",
+        "reference_aggregation_rule": "U_ref(w) = max_{p in F_ref} w^T p over the Pareto-pruned union of all 9 frozen Minecart vertex anchors (re-evaluated on fixed arm evaluation episodes in matched inference mode) plus the frozen Minecart reference front; identical for all arms.",
+        "r_ref_disclosure": "Frozen reference_point[-1] = -1.02159 exceeds all 6 frozen v0/v1 anchor fuel returns (-1.05826); disclosed rather than silently altered, and shifted retention fails closed on nonpositive denominators."
       },
       "arms_included": ["uniform", "dirichlet_sparse", "fixed_face_balanced"],
       "paired_seeds": [20269201, 20269202, 20269203, 20269204, 20269205, 20269206, 20269207, 20269208, 20269209, 20269210],
@@ -267,7 +280,8 @@
         "vertices": 4,
         "seeds_per_vertex": 3,
         "anchor_seeds": [20269381, 20269382, 20269383],
-        "selection_rule": "final_fixed_budget_checkpoint_only_frozen_and_hashed_before_arm_eval"
+        "selection_rule": "final_fixed_budget_checkpoint_only_frozen_and_hashed_before_arm_eval",
+        "reference_aggregation_rule": "U_ref(w) = max_{p in F_ref} w^T p over the Pareto-pruned union of all 12 frozen Lunar vertex anchors (re-evaluated on fixed arm evaluation episodes in matched inference mode); identical for all arms, labeled 'best frozen anchor' (never 'oracle')."
       },
       "arms_included": ["uniform", "dirichlet_sparse", "fixed_face_balanced"],
       "paired_seeds": [20269301, 20269302, 20269303, 20269304, 20269305, 20269306, 20269307, 20269308, 20269309, 20269310],
@@ -276,7 +290,7 @@
       "fragment_steps": 128,
       "width": 256,
       "gae_lambda": 0.95,
-      "verified_max_gpu_hours_per_run": 0.9536,
+      "verified_max_gpu_hours_per_run": 1.948,
       "separate_task_success_metric": "native_plus100_helipad_landing_rate",
       "evaluation_splits": {
         "epsilon": 0.1,
@@ -447,11 +461,11 @@
     },
     "estimated_stage1a_gpu_hours": {
       "minecart_30_runs": 55.9,
-      "lunar_30_runs": 28.6,
-      "vertex_anchors_21_runs": 28.2,
-      "total_gpu_hours": 112.7,
+      "lunar_30_runs": 45.0,
+      "vertex_anchors_21_runs": 31.1,
+      "total_gpu_hours": 132.0,
       "estimated_cpu_hours_fruit_tree_and_dst": 2.09,
-      "max_gpu_hours_per_run_verified": 1.8639
+      "max_gpu_hours_per_run_verified": 1.948
     }
   }
 }

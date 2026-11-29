@@ -83,7 +83,8 @@ def main() -> None:
                 )
                 anchor_count += 1
 
-        # 60 Stage-1A arm recipes (30 Minecart + 30 Lunar under protocol v1.3)
+        # 60 Stage-1A arm recipes (30 Minecart standalone Kaggle/local + 30 Lunar local under protocol v1.4)
+        arm_script = MINECART_STANDALONE_SCRIPT if env_id == "minecart-v0" else JOB_SCRIPT
         for arm in b["arms_included"]:
             for seed in b["paired_seeds"]:
                 name = f"stage1a-{short_env}-{arm.replace('_', '-')}-s{seed}"
@@ -94,7 +95,7 @@ def main() -> None:
                     seed=int(seed),
                     est_seconds=est_s,
                     max_seconds=max_s,
-                    script_path=JOB_SCRIPT,
+                    script_path=arm_script,
                 )
                 arm_count += 1
 

@@ -47,6 +47,7 @@ MINECART_CONFIG: dict[str, Any] = {
 # Frozen Stage-1A Minecart protocol parameters (configs/protocols/stage1_simplex_face_exposure_v1.json).
 MINECART_PROTOCOL: dict[str, Any] = {
     "protocol_id": "stage1-simplex-face-exposure-v1",
+    "protocol_sha256": "9be331de428e502b5d88ee6a7209cb13079cb43abaeedc795f5f8b26850c18d0",
     "env_id": "minecart-v0",
     "reward_dim": 3,
     "state_dim": 7,
@@ -697,6 +698,7 @@ def main() -> None:
     final_model_sha = _model_sha256(model)
     hardware = torch.cuda.get_device_name(0) if device == "cuda" else platform.machine()
     runtime = {
+        "os": platform.platform(),
         "python": platform.python_version(),
         "torch": str(torch.__version__),
         "cuda": torch.version.cuda,
@@ -707,6 +709,7 @@ def main() -> None:
     ckpt_payload = {
         "model": model.state_dict(),
         "plan": plan,
+        "protocol_sha256": MINECART_PROTOCOL["protocol_sha256"],
         "initial_model_sha256": init_sha,
         "final_model_sha256": final_model_sha,
         "actor_updates": learner.actor_updates,
@@ -746,6 +749,7 @@ def main() -> None:
         "spec": spec,
         "seed": args.seed,
         "hei_run_id": args.run_id,
+        "protocol_sha256": MINECART_PROTOCOL["protocol_sha256"],
         "standalone_kaggle_runner": True,
         "initial_model_sha256": init_sha,
         "final_model_sha256": final_model_sha,

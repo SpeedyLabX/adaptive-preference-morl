@@ -94,7 +94,7 @@ def test_stage1_protocol_benchmarks_d_subsets_seeds_disjoint_and_budgets_verifie
     counts = protocol["compute_budget_and_routing"]["stage1a_run_counts"]
     assert counts["vertex_specialist_anchors_gpu"] == 21
     assert counts["total_stage1a_gpu_runs"] == (
-        counts["minecart_d3_gpu_3arms"] + counts["lunar_d4_gpu_2arms"] + counts["vertex_specialist_anchors_gpu"]
+        counts["minecart_d3_gpu_3arms"] + counts["lunar_d4_gpu_3arms"] + counts["vertex_specialist_anchors_gpu"]
     )
     assert counts["total_stage1a_cpu_runs"] == (
         counts["fruit_tree_d6_core_cpu"] + counts["fruit_tree_d3_to_d5_subset_cpu"] + counts["dst_d2_sanity_cpu"]
@@ -102,7 +102,7 @@ def test_stage1_protocol_benchmarks_d_subsets_seeds_disjoint_and_budgets_verifie
     assert counts["total_stage1a_runs"] == counts["total_stage1a_cpu_runs"] + counts["total_stage1a_gpu_runs"]
     gpu_h = protocol["compute_budget_and_routing"]["estimated_stage1a_gpu_hours"]
     assert (
-        round(gpu_h["minecart_30_runs"] + gpu_h["lunar_20_runs"] + gpu_h["vertex_anchors_21_runs"], 1)
+        round(gpu_h["minecart_30_runs"] + gpu_h["lunar_30_runs"] + gpu_h["vertex_anchors_21_runs"], 1)
         == (gpu_h["total_gpu_hours"])
     )
 

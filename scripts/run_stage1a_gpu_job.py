@@ -343,6 +343,7 @@ def main() -> None:
     final_model_sha = _model_sha256(model)
     hardware = torch.cuda.get_device_name(0) if device == "cuda" else platform.machine()
     runtime = {
+        "os": platform.platform(),
         "python": platform.python_version(),
         "torch": str(torch.__version__),
         "cuda": torch.version.cuda,

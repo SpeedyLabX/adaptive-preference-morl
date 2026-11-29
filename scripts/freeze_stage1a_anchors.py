@@ -154,6 +154,21 @@ def main() -> None:
         "protocol_sha256": _file_sha256(protocol_path),
         "total_anchors": len(records),
         "final_test_steps": 0,
+        "reference_aggregation_rule": {
+            "definition": (
+                "U_ref(w) = max_{p in F_ref} w^T p over the Pareto-pruned union of all frozen anchors "
+                "for the benchmark (+ frozen Minecart reference front on minecart-v0), identical across all arms."
+            ),
+            "inference_mode_matching": (
+                "Evaluate F_ref in the matched inference mode (argmax primary, sampled secondary)."
+            ),
+            "arm_episode_alignment": (
+                "Training-time anchor_dev_eval used 5 fixed diagnostic seeds [20269901..20269905]; "
+                "Phase-2 evaluation re-evaluates all 21 frozen anchor checkpoints on the exact arm "
+                "evaluation episodes (episodes_per_preference=3, development_seed)."
+            ),
+            "reporting_label": "best frozen anchor (never oracle)",
+        },
         "per_environment": per_env_summary,
         "anchors": records,
     }
