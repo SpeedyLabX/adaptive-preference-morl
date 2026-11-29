@@ -1,3 +1,11 @@
+Stage-1A Phase-2 Pre-Scaling Review (29 November 2026):
+All six GPU pilot runs and both development evaluations verified. Both
+triplets met the 2-hour compute budget and recorded zero final-test steps.
+The [post-pilot analysis addendum](STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md)
+records the CPU and pilot results, Claude's review, and the reporting
+decisions frozen before the remaining 54 runs. The executable v1.4
+protocol, registered arms, seeds and thresholds govern execution.
+
 Stage-1A Phase-2 Pilot Continuation (29 November 2026):
 The Codex reattach, receipt, and anchor episode-alignment review is complete.
 The seed-pinned Lunar and Minecart pilots and the Antigravity restart prompt

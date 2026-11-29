@@ -9,7 +9,7 @@
 
 ## 1. Target Venues (2-Stage Publication Plan)
 
-1. **Stage 1 — Top Conference: RLC 2027** *(Reinforcement Learning Conference; stretch: NeurIPS 2027)*
+1. **Stage 1 — RLJ and RLC 2027:** Rolling submission to [Reinforcement Learning Journal](https://rlj.org/submit). [RLC 2027](https://rl-conference.cc/2027/index.html) presentation requires acceptance by May 1, 2027. Stretch venue: NeurIPS 2027, subject to submission policies.
 2. **Stage 2 — JCR Q1 Journal Extension: IEEE TNNLS** *(JCR Q1, MORL theory + empirical work + generous appendices)*
 
 ---
@@ -18,6 +18,8 @@
 
 ### Primary Hypothesis (Stage 1)
 > **Does fixed on-policy simplex-face exposure reduce deployed face-cap regret as objective dimension $d \ge 3$ grows, while preserving interior utility?**
+
+The question above records the original hypothesis. The [post-pilot analysis addendum](STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md) records the development scaling result and bounds the prospective paper claims to named sampler comparisons.
 
 - Hold the on-policy learner fixed (faithful raw-utility-preserving scalarization, **no hindsight relabeling**) and test the primary contrast: **Uniform vs. Fixed Face-Balanced** exposure across $d \in \{3, 4, 6\}$.
 - **Staged expansion:** Expand to **Compute-Matched Random** and **Adaptive Face-Balanced** *only if* the Week-1 multi-seed pilot justifies it. Claim adaptive benefit only if Adaptive beats **both** Fixed Face-Balanced and Compute-Matched Random at matched budgets.

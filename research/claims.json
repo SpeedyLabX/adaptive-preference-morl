@@ -6,8 +6,15 @@
       "title": "Empirical conditioning gap identifies weak preference regions",
       "status": "implemented",
       "confidence": "low",
-      "evidence": ["src/curriculum/gap.py", "scripts/train.py"],
-      "antecedents": ["alegre2023gpi-prioritization", "xu2020pgmorl", "liu2025cmorl"],
+      "evidence": [
+        "src/curriculum/gap.py",
+        "scripts/train.py"
+      ],
+      "antecedents": [
+        "alegre2023gpi-prioritization",
+        "xu2020pgmorl",
+        "liu2025cmorl"
+      ],
       "closest_antecedent": "alegre2023gpi-prioritization",
       "known": "GPI-LS prioritizes weight vectors with a formal GPI lower-bound signal; PGMORL predicts policy-task improvement; C-MORL allocates search toward sparse Pareto regions.",
       "difference": "This repository ranks preferences by an empirical archive-relative conditioning gap of one shared conditioned policy rather than a GPI bound, policy-performance predictor, or crowding distance.",
@@ -22,8 +29,13 @@
       "title": "Masked-ensemble disagreement identifies useful allocation regions",
       "status": "implemented",
       "confidence": "low",
-      "evidence": ["src/curriculum/uncertainty.py", "src/models/update.py"],
-      "antecedents": ["zhang2020value-disagreement"],
+      "evidence": [
+        "src/curriculum/uncertainty.py",
+        "src/models/update.py"
+      ],
+      "antecedents": [
+        "zhang2020value-disagreement"
+      ],
       "closest_antecedent": "zhang2020value-disagreement",
       "known": "Value Disagreement Sampling uses ensemble value dispersion as an epistemic-uncertainty curriculum signal for goal selection.",
       "difference": "The repository transfers disagreement sampling to preference candidates and estimates it with shared masked heads; that construction is cheaper but is not yet calibrated as epistemic uncertainty.",
@@ -38,8 +50,14 @@
       "title": "Local coverage and recency improve preference allocation",
       "status": "implemented",
       "confidence": "low",
-      "evidence": ["src/curriculum/sampler.py"],
-      "antecedents": ["jiang2021plr", "liu2025cmorl", "zhao2026mpft"],
+      "evidence": [
+        "src/curriculum/sampler.py"
+      ],
+      "antecedents": [
+        "jiang2021plr",
+        "liu2025cmorl",
+        "zhao2026mpft"
+      ],
       "closest_antecedent": "jiang2021plr",
       "known": "Prioritized Level Replay explicitly mixes a learning-potential score with staleness; C-MORL uses crowding distance to target sparse Pareto-front regions; MPFT allocates additional multi-policy training tracks to top-K sparse front regions.",
       "difference": "The implementation combines local preference-simplex coverage with per-candidate recency inside a conditioned-MORL sampler.",
@@ -54,8 +72,15 @@
       "title": "Observed learning progress is a better allocation target than difficulty or uncertainty",
       "status": "hypothesis",
       "confidence": "low",
-      "evidence": ["src/curriculum/sampler.py", "scripts/train.py"],
-      "antecedents": ["portelas2020alp-gmm", "colas2019curious", "alegre2023gpi-prioritization"],
+      "evidence": [
+        "src/curriculum/sampler.py",
+        "scripts/train.py"
+      ],
+      "antecedents": [
+        "portelas2020alp-gmm",
+        "colas2019curious",
+        "alegre2023gpi-prioritization"
+      ],
       "closest_antecedent": "portelas2020alp-gmm",
       "known": "ALP-GMM and CURIOUS allocate curriculum probability using absolute learning progress; GPI-LS prioritizes weights using a bound connected to expected improvement.",
       "difference": "The proposed study estimates lagged progress over preference regions and directly compares its predictive value with gap, disagreement, coverage/recency, uniform, and matched-random signals.",
@@ -70,8 +95,22 @@
       "title": "Combining gap, disagreement, coverage/recency, and progress improves sample efficiency",
       "status": "hypothesis",
       "confidence": "low",
-      "evidence": ["src/curriculum/sampler.py", "scripts/train.py"],
-      "antecedents": ["alegre2023gpi-prioritization", "xu2020pgmorl", "jiang2021plr", "portelas2020alp-gmm", "lu2023capql", "chen2026morl-fb", "ambadkar2026d3po", "delasheras2026controllability", "hu2026pbmorl", "zhao2026mpft"],
+      "evidence": [
+        "src/curriculum/sampler.py",
+        "scripts/train.py"
+      ],
+      "antecedents": [
+        "alegre2023gpi-prioritization",
+        "xu2020pgmorl",
+        "jiang2021plr",
+        "portelas2020alp-gmm",
+        "lu2023capql",
+        "chen2026morl-fb",
+        "ambadkar2026d3po",
+        "delasheras2026controllability",
+        "hu2026pbmorl",
+        "zhao2026mpft"
+      ],
       "closest_antecedent": "hu2026pbmorl",
       "known": "Adaptive curricula already combine notions of difficulty, improvement potential, uncertainty, diversity, and staleness in adjacent settings. PBMORL reallocates scalarized multi-policy tasks from learned human utility and uncertainty; MPFT targets sparse front regions; MORL-FB and D3PO strengthen fixed-sampling conditioned learners; controllability work shows that front metrics alone do not prove preference compliance.",
       "difference": "The contribution would be a controlled factorial comparison of four autonomous outcome-dependent allocation signals within one shared conditioned policy, with rollout/update pathways and controllability measured separately—not a new adaptive-allocation problem, signal family, or conditioned architecture.",
@@ -86,8 +125,13 @@
       "title": "Adaptive preference allocation affects robustness under dynamics shift",
       "status": "hypothesis",
       "confidence": "low",
-      "evidence": ["src/envs/shift.py", "scripts/evaluate.py"],
-      "antecedents": ["teoh2025morl-generalization"],
+      "evidence": [
+        "src/envs/shift.py",
+        "scripts/evaluate.py"
+      ],
+      "antecedents": [
+        "teoh2025morl-generalization"
+      ],
       "closest_antecedent": "teoh2025morl-generalization",
       "known": "MORL-Generalization already formalizes generalization across contexts and environments and separates those axes from preference-conditioned objectives.",
       "difference": "The repository asks whether adaptive preference allocation changes robustness under predeclared dynamics shifts while treating unseen-preference and environment generalization as distinct claims.",
@@ -111,7 +155,8 @@
         "research/qualification/gate1b_stage1_protocol_reverification_v1.md",
         "configs/protocols/stage1_simplex_face_exposure_v1.json",
         "research/evidence/stage1a_cpu_exact_oracle_dev_v1.json",
-        "research/evidence/stage1a_vertex_anchors_frozen_v1.json"
+        "research/evidence/stage1a_vertex_anchors_frozen_v1.json",
+        "docs/research/STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md"
       ],
       "antecedents": [
         "delasheras2026controllability",
@@ -127,7 +172,8 @@
       "novelty_confidence": "medium",
       "falsifier": "Paired-seed Stage-1A evidence showing no Holm-adjusted (k=3) reduction in argmax non-vertex face-cap regret vs Uniform within the strict 95% CI >= -1.5% shifted interior-utility retention margin, within-environment fruit-tree d-subset scaling failing to show a positive OLS slope beta_d > 0 across d in {3,4,5,6} (one-sided permutation p >= 0.05), or Dirichlet(alpha=0.25) sparse-prior control matching/beating fixed face-balanced exposure.",
       "differentiating_experiment": "Frozen Stage-1A protocol (configs/protocols/stage1_simplex_face_exposure_v1.json, Gate-1B PASS): 10-12 matched-hardware paired seeds on fruit-tree-v0 (d=6 + d in {3,4,5} subsets), Minecart (d=3), and full-simplex Lunar (d=4), contrasting Fixed Face-Balanced vs Uniform and static Dirichlet(0.25) sparse prior with 21 frozen vertex-specialist anchors.",
-      "allowed_wording": "Gate-1B PASS; Stage-1A CPU exact-oracle dev suite (146 runs, final_test_steps=0) and 21/21 Stage-1A GPU vertex anchors are complete and frozen; 60 Stage-1A paired GPU arm runs (Minecart + Lunar) are queued next, so publication-level Stage-1A conclusions remain pending Gate 2 and final-test evaluation."
+      "allowed_wording": "Gate-1B PASS; Stage-1A CPU exact-oracle dev suite (146 runs, final_test_steps=0) and 21/21 Stage-1A GPU vertex anchors are complete and frozen; 60 Stage-1A paired GPU arm runs (Minecart + Lunar) are queued next, so publication-level Stage-1A conclusions remain pending Gate 2 and final-test evaluation.",
+      "updated_at": "2026-11-29T16:43:57+00:00"
     }
   ]
 }

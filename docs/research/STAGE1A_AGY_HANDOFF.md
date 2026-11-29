@@ -1,5 +1,7 @@
 # Antigravity handoff for Stage-1A GPU pilots
 
+The six pilots are complete and verified. The [post-pilot analysis addendum](STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md) records Claude's follow-up review and the decisions frozen before the remaining registered arms. Look for sweep logs in `artifacts/stage1a-gpu/sweep/` and check active jobs before restarting either queue.
+
 Antigravity reached its quota on November 29, 2026, after receiving the Codex review and drafting the queue and evaluator fixes. Orca session `c02cd250-c35d-43ca-a52b-e4b61820d489` maps to Antigravity session `fd820e12-58f2-44f8-a764-34e678380001`. The local transcript is under `~/.gemini/antigravity-cli/brain/<session-id>/.system_generated/logs/transcript.jsonl`. Steps 1124, 1212, 1257 and 1259–1266 capture approval, review, and edits at the interruption.
 
 ## State and verification
@@ -34,12 +36,12 @@ Resume Stage-1A from docs/research/STAGE1A_AGY_HANDOFF.md. Read AGENTS.md,
 the Q1 blueprint, project status, and the v1.4 protocol. Check Git, the
 research harness, hei-research job IDs, and the pilot logs before doing
 anything that can launch a job. Codex picked up after the quota hit and
-committed the post-review pilot fixes. Reconcile the existing Lunar 20269301
-local RTX 4060 and Minecart 20269201 Kaggle T4 triplets. Resume only missing
-work at the same code revision and backend. Verify all six receipts,
-matched runtimes, hashes, 4M steps each, pilot wall times including
-development evaluation overhead, and final_test_steps=0. Report the
-pilot findings descriptively and check the 2 GPU-hours/run budget gate
-before expanding to the 60-run matrix. Keep v1.4, frozen anchors, and the
-final-test firewall in force. Gate 2 follows full development evidence.
+committed the post-review pilot fixes. Both pilot triplets passed integrity
+and the 2 GPU-hours/run budget. Read the post-pilot analysis addendum.
+Reconcile the 27 remaining Lunar runs on local RTX 4060 and the 27 remaining
+Minecart runs on Kaggle T4 from the live queues, logs, and receipts. Use the
+same training code and backend, and check live quota before starting any
+missing triplet. Verify complete development evidence under the addendum.
+Keep v1.4, frozen anchors, and the final-test firewall in force. Gate 2
+follows full development evidence.
 ```

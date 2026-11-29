@@ -11,9 +11,9 @@ Before acting:
 3. Run `git status --short --branch`; do not overwrite unrelated changes.
 4. Read the relevant protocol/config/code directly before making scientific claims.
 
-Snapshot generated: 2026-11-29T03:27:20+00:00
+Snapshot generated: 2026-11-29T16:43:57+00:00
 Expected working branch at generation: research/week1-gate-step2
-Expected commit at generation: 1d4236e
+Expected commit at generation: a06005b
 Working tree dirty at generation: yes
 Current phase: phase-4 — Paired-seed course experiment matrix (active)
 Publication state: Stage-1A Gate-1B PASS; CPU exact-oracle suite (146 runs) and 21/21 GPU vertex anchors complete & frozen (final_test_steps=0); 60 GPU paired-arm runs queued next
@@ -92,18 +92,18 @@ Active experiments:
 - minecart-pcqn-replay-f1 [failed]: Minecart successful-episode replay paired F1 feasibility screen
 - credit-assignment-v1 [blocked]: Finite paired n-step backbone qualification
 - onpolicy-backbone-pilot-v1 [planned]: Proposed source-mapped on-policy specialist and conditioned feasibility pilot
-- stage1a-gpu-paired-arms-v1 [planned]: Stage-1A paired GPU arm sweep (60 runs: 30 Lunar RTX 4060 + 30 Minecart Kaggle T4)
+- stage1a-gpu-paired-arms-v1 [running]: Stage-1A paired GPU arm sweep (60 runs: 30 Lunar RTX 4060 + 30 Minecart Kaggle T4)
 
 Open blockers:
 - F1 completed all six paired jobs and passed source audit, but all three A1R1 seeds never expressed positive ore at any of 30 checkpoints; frozen retention qualification failed. Preserve the negative result and stop F1 training. F2, matrix v1, checkpoint locking and final test remain locked. No extra seeds, budget or tuning to seek a win. Independent semantic evidence reviews and non-manuscript analysis continue; course/conference manuscript and PDF are held by user.
 
 Latest closed-session summary:
-Completed the Codex tactical review and prepared seed-scoped Stage-1A GPU pilots after Antigravity quota interruption. See docs/research/STAGE1A_AGY_HANDOFF.md.
+Six GPU pilot arms and both development evaluations verified. Applied Claude's pre-scaling decisions in the Stage-1A post-pilot analysis addendum. The executable v1.4 protocol and final-test firewall govern the remaining 54 authorized arms.
 
 Next actions:
-1. Verify the pinned Lunar 20269301 local and Minecart 20269201 Kaggle pilot triplets and their development artifacts. Check the live hei-research registry before any restart.
-2. Check hardware parity, artifact verification, and the 2 GPU-hours/run pilot budget including development evaluation overhead before expanding the GPU matrix.
-3. Keep final_test_steps=0 through full development evaluation and Gate 2.
+1. Complete the 27 registered Lunar arms on local RTX 4060 and 27 registered Minecart arms on Kaggle T4 using live quota and whole triplets.
+2. Assemble full development evidence and the addendum's Holm families and nine-GPU-seed sensitivity. Keep the original hypothesis and negative findings in the record.
+3. Run Gate 2 before final-test access. Keep novelty unresolved pending broader primary-source comparison.
 
 Non-negotiable scientific guardrails:
 - Do not label a claim `experimentally_supported` without a versioned raw-result artifact.

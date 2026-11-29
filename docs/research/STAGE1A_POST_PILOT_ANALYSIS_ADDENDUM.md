@@ -1,0 +1,30 @@
+# Stage-1A post-pilot analysis addendum
+
+Frozen November 29, 2026, after the six GPU pilot arms and before launching the remaining 54 registered GPU arms. The executable [v1.4 protocol](../../configs/protocols/stage1_simplex_face_exposure_v1.json) remains the source of truth for execution and original hypotheses. Its SHA-256 is `9be331de428e502b5d88ee6a7209cb13079cb43abaeedc795f5f8b26850c18d0`. This addendum records analysis and reporting decisions outside that immutable file. It builds on the read-only Claude Opus 5.5 review, Orca dispatch `ctx_115163d4c95d`.
+
+## Evidence seen before this addendum
+
+The 146-run [CPU development suite](../../research/evidence/stage1a_cpu_exact_oracle_dev_v1.json) used v1.2. At Fruit Tree d=6, sparse Dirichlet had lower mean primary regret than Fixed Face-Balanced (0.2432 vs 0.3562, unadjusted paired p=0.0210). That comparison motivated the v1.3 addition of the Lunar sparse control. The registered Fruit Tree d-scaling test versus Uniform yielded a relative-reduction slope of 0.0152, 95% CI [−0.0910, 0.1363], one-sided p=0.404. The development evidence did not meet the original scaling criterion. The registered scaling analysis and outcome stay in the paper record as originally specified.
+
+The GPU pilots used v1.4 at clean commit `a06005b`. The approximate reference was shared across arms. These one-seed argmax contrasts are descriptive.
+
+| Pilot | Training seed | Fixed Face-Balanced minus Uniform signed face-cap gap | Shifted interior relative change | Slowest training arm plus one third of CPU evaluation |
+|---|---:|---:|---:|---:|
+| Lunar, RTX 4060 | 20269301 | +0.04412 | −2.29% | 1.477 h |
+| Minecart, Kaggle T4 | 20269201 | −0.24001 | +10.96% | 1.568 h |
+
+All six arms completed 4M training interactions, passed checkpoint and receipt verification, and matched hardware within each triplet. All evaluations used development splits and record `final_test_steps = 0`. Full pilot outputs are local under `artifacts/stage1a-gpu/pilots/`. The SHA-256 of the Lunar JSON is `4d15aa5d6a94b1465b29740ec108398ec57c91e10e1af1aec4a73b647bf17fed`. The SHA-256 of the Minecart JSON is `f33d89ddb5780e11eabce1800114544aa5518f023369020d210cd54638194f3c`.
+
+## Analysis and decision rules
+
+1. **Paper question.** At matched budgets, in which registered environments does Fixed Face-Balanced reduce deployed argmax non-vertex face-cap regret versus Uniform while preserving interior utility, and how does it compare with Dirichlet(0.25)? Limit conclusions to the specified samplers and learner. The mixtures differ in cap mass, exact vertices, exact faces, and interior mass. These contrasts cannot identify the effect of face geometry in isolation. Preserve the original registered hypothesis and its falsifiers in the protocol and claims history.
+2. **Retention.** Keep the frozen reference point and threshold. The lower bound of the 95% paired bootstrap interval for shifted interior relative change must be at least −0.015. If any registered seed in a comparison has a nonpositive or invalid shifted baseline denominator, report retention as undemonstrated for that comparison, with the failing seed and cause. Keep the seed in the regret analysis. A point estimate, seed exclusion, or reference-point substitution cannot qualify retention. Preserve the frozen positivity threshold in the existing helper.
+3. **Primary family.** Use the registered two-sided exact paired sign-flip tests and Holm adjustment across Fruit Tree d=6, Minecart and Lunar. State a benefit for a named benchmark only when the Fixed Face-Balanced minus Uniform mean gap is negative, the Holm-adjusted p-value is below 0.05, and retention passes. A cross-benchmark benefit claim requires all three benchmarks to meet these conditions. Report effect estimates, intervals, and adverse results for all three. Keep the Fruit Tree subset and DST results outside this family.
+4. **Secondary comparison.** Report Fixed Face-Balanced minus Dirichlet(0.25) for the same endpoint and three benchmarks. Use a separate Holm family of three two-sided exact paired sign-flip tests at 0.05 and report the direction and interval. A nonsignificant difference is inconclusive about equivalence. Retention for this contrast uses Dirichlet as the baseline and is reported separately. No mechanism inference follows from either sampler winning.
+5. **Viewed GPU seeds.** Include all ten registered seeds and all three arms in each GPU primary analysis. Repeat the paired analysis as a labeled sensitivity using nine GPU seeds, omitting Lunar `20269301` and Minecart `20269201` and retaining the same twelve Fruit Tree seeds. Apply the same pairing, contrast definitions, Holm families and retention rules to that sensitivity. Report both versions and disclose that this sensitivity was added after seeing both pilot outcomes. Run every registered arm without efficacy-based stopping. Held-out preferences evaluate preference generalization within the trained checkpoints.
+
+These rules govern subsequent development reporting and any separately unlocked final-test analysis. Gate 2 follows complete development evidence and checkpoint verification. The final-test firewall remains in force. Keep novelty unresolved while checking the primary literature on preference-sampling distributions, including PD-MORL, D³PO, and sparse Dirichlet precedents. The comparison is worth completing as a bounded empirical study even if it yields mixed or null results.
+
+## Execution and venue
+
+Reuse the six verified pilot arms. Run the remaining 27 Lunar arms locally and 27 Minecart arms on Kaggle T4, with each seed's three arms on the same runtime. Admit complete Minecart triplets only within the live quota. At the pilot pace, the remaining Minecart work is approximately 41.1 GPU-hours. The December 5 quota refresh may be needed. [RLC 2027](https://rl-conference.cc/2027/index.html) uses [rolling RLJ submissions](https://rlj.org/submit), with acceptance by May 1, 2027 for presentation. A later TNNLS submission is a separate research stage with substantive new theory and external validation.

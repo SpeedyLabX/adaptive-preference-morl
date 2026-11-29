@@ -231,14 +231,15 @@
     {
       "id": "stage1a-gpu-paired-arms-v1",
       "title": "Stage-1A paired GPU arm sweep (60 runs: 30 Lunar RTX 4060 + 30 Minecart Kaggle T4)",
-      "status": "planned",
+      "status": "running",
       "protocol": "configs/protocols/stage1_simplex_face_exposure_v1.json",
       "claim_ids": [
         "simplex-face-exposure"
       ],
       "artifact": null,
       "notes": "",
-      "created_at": "2026-11-29T03:09:07+00:00"
+      "created_at": "2026-11-29T03:09:07+00:00",
+      "updated_at": "2026-11-29T16:43:57+00:00"
     }
   ]
 }
