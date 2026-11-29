@@ -30,6 +30,10 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.run_stage1a_gpu_queue import (  # noqa: E402
+    _runtime_signature,
+    _verify_frozen_anchor_manifest,
+)
 from src.envs.wrapper import make_mo_env  # noqa: E402
 from src.evaluation.metrics import compute_expected_utility, compute_hypervolume, pareto_prune  # noqa: E402
 from src.evaluation.simplex_metrics import (  # noqa: E402
@@ -56,28 +60,6 @@ def _file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _verify_anchor_manifest(path: Path, protocol_path: Path | None = None) -> dict[str, Any]:
-    if not path.exists():
-        raise RuntimeError(f"Frozen anchor manifest missing: {path}")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    recorded = data.get("manifest_sha256")
-    body = {k: v for k, v in data.items() if k != "manifest_sha256"}
-    canonical = json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    if (
-        recorded != hashlib.sha256(canonical).hexdigest()
-        or int(data.get("total_anchors", 0)) != 21
-        or int(data.get("final_test_steps", -1)) != 0
-    ):
-        raise RuntimeError(f"Frozen anchor manifest integrity check failed: {path}")
-    if protocol_path is not None and data.get("protocol_sha256") != _file_sha256(protocol_path):
-        raise RuntimeError(f"Frozen anchor manifest protocol_sha256 mismatch against {protocol_path}")
-    for rec in data.get("anchors", []):
-        ckpt_path = REPO_ROOT / str(rec["checkpoint_relpath"])
-        if not ckpt_path.is_file() or _file_sha256(ckpt_path) != rec.get("checkpoint_sha256"):
-            raise RuntimeError(f"Frozen anchor checkpoint missing or SHA-256 mismatch: {rec.get('tag')}")
-    return data
-
-
 def _iqm(values: np.ndarray) -> float:
     arr = np.sort(np.asarray(values, dtype=np.float64))
     if len(arr) < 4:
@@ -87,23 +69,28 @@ def _iqm(values: np.ndarray) -> float:
     return float(np.mean(arr[q1:q3]))
 
 
-def _paired_summary(a: list[float], b: list[float], seed: int) -> dict[str, Any]:
+def _paired_summary(a: list[float], b: list[float], seed: int, *, pilot: bool = False) -> dict[str, Any]:
     """Paired contrast of arm a minus arm b across matched training seeds."""
     arr_a = np.asarray(a, dtype=np.float64)
     arr_b = np.asarray(b, dtype=np.float64)
     diffs = arr_a - arr_b
     mean_diff = float(np.mean(diffs))
+    descriptive = {
+        "n_seeds": len(diffs),
+        "arm_a_mean": float(np.mean(arr_a)),
+        "arm_b_mean": float(np.mean(arr_b)),
+        "mean_diff_a_minus_b": mean_diff,
+    }
+    if pilot:
+        return descriptive
     std_diff = float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0
     dz = mean_diff / std_diff if std_diff > 1e-12 else 0.0
     _, ci_lo, ci_hi = bootstrap_ci(diffs, n_boot=10_000, seed=seed)
     perm = paired_permutation_test(arr_a, arr_b, seed=seed)
     return {
-        "n_seeds": len(diffs),
-        "arm_a_mean": float(np.mean(arr_a)),
-        "arm_b_mean": float(np.mean(arr_b)),
+        **descriptive,
         "arm_a_iqm": _iqm(arr_a),
         "arm_b_iqm": _iqm(arr_b),
-        "mean_diff_a_minus_b": mean_diff,
         "ci95_diff": [float(ci_lo), float(ci_hi)],
         "cohens_dz": float(dz),
         "paired_permutation_p": float(perm["p_value"]),
@@ -133,25 +120,23 @@ def build_dev_splits(bench: dict[str, Any]) -> dict[str, np.ndarray]:
     }
 
 
-def build_reference_front(
+def build_reference_fronts(
     bench: dict[str, Any],
     anchor_manifest: dict[str, Any],
-    mode: str,
     *,
     device: str | None = None,
-) -> tuple[np.ndarray, int]:
-    """Build the frozen approximate reference front from frozen anchors (+ frozen Minecart front).
+) -> tuple[dict[str, np.ndarray], int]:
+    """Build matched argmax and sampled approximate reference fronts from frozen anchors (+ Minecart front).
 
-    When ``device`` is provided, re-evaluates all frozen anchor checkpoints for ``bench["env_id"]``
-    at their target vertex e_v using the exact arm evaluation episodes (``episodes_per_preference``
-    and ``development_seed``) in the matched inference ``mode`` so anchor and arm returns are
-    strictly episode-aligned.
+    When ``device`` is provided, re-evaluates each frozen anchor checkpoint ONCE (producing both
+    argmax and sampled returns) at its target vertex e_v using the exact canonical vertex index
+    ``p_idx = v_idx`` (``ep_seed = development_seed + v_idx * 17 + rep``) so anchor and arm
+    evaluations share identical episode seeds and counts.
     """
     env_id = str(bench["env_id"])
     d = int(bench["reward_dim"])
     scale = np.asarray(bench["reward_scale"], dtype=np.float64)
-    key = "argmax_scaled_discounted_returns" if mode == "argmax" else "sampled_scaled_discounted_returns"
-    points: list[np.ndarray] = []
+    points_by_mode: dict[str, list[np.ndarray]] = {"argmax": [], "sampled": []}
     anchor_eval_steps = 0
 
     if device is not None:
@@ -161,14 +146,27 @@ def build_reference_front(
             v_idx = int(rec["vertex_index"])
             pref = np.zeros((1, d), dtype=np.float32)
             pref[0, v_idx] = 1.0
-            res = evaluate_checkpoint_on_splits(ckpt_path, bench, {"vertex": pref}, device)
+            res = evaluate_checkpoint_on_splits(
+                ckpt_path,
+                bench,
+                {"vertex": pref},
+                device,
+                pref_index_offsets={"vertex": v_idx},
+            )
             anchor_eval_steps += int(res["dev_eval_steps"])
-            points.append(np.asarray(res["modes"][mode]["vertex"]["scaled_returns"][0], dtype=np.float64))
+            for mode in ("argmax", "sampled"):
+                points_by_mode[mode].append(
+                    np.asarray(res["modes"][mode]["vertex"]["scaled_returns"][0], dtype=np.float64)
+                )
     else:
         env_anchors = anchor_manifest["per_environment"][env_id]["vertices"]
-        for v_data in env_anchors.values():
-            for pt in v_data[key]:
-                points.append(np.asarray(pt, dtype=np.float64))
+        for mode, key in (
+            ("argmax", "argmax_scaled_discounted_returns"),
+            ("sampled", "sampled_scaled_discounted_returns"),
+        ):
+            for v_data in env_anchors.values():
+                for pt in v_data[key]:
+                    points_by_mode[mode].append(np.asarray(pt, dtype=np.float64))
 
     if env_id == "minecart-v0":
         ref_path = REPO_ROOT / str(bench["reference_front_artifact"])
@@ -176,9 +174,11 @@ def build_reference_front(
             raise RuntimeError(f"Minecart reference front SHA-256 mismatch: {ref_path}")
         raw_front = np.asarray(json.loads(ref_path.read_text(encoding="utf-8"))["points"], dtype=np.float64)
         for pt in raw_front * scale:
-            points.append(pt)
+            for mode in ("argmax", "sampled"):
+                points_by_mode[mode].append(pt)
 
-    return pareto_prune(np.asarray(points, dtype=np.float64)), anchor_eval_steps
+    fronts = {mode: pareto_prune(np.asarray(pts, dtype=np.float64)) for mode, pts in points_by_mode.items()}
+    return fronts, anchor_eval_steps
 
 
 @torch.no_grad()
@@ -187,6 +187,8 @@ def evaluate_checkpoint_on_splits(
     bench: dict[str, Any],
     splits: dict[str, np.ndarray],
     device: str,
+    *,
+    pref_index_offsets: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Evaluate one frozen GPU checkpoint on development splits in argmax and sampled modes."""
     env_id = str(bench["env_id"])
@@ -206,6 +208,7 @@ def evaluate_checkpoint_on_splits(
 
     env = make_mo_env(env_id)
     out: dict[str, Any] = {"dev_eval_steps": 0, "modes": {}}
+    offsets = pref_index_offsets or {}
     try:
         for mode in ("argmax", "sampled"):
             mode_res: dict[str, Any] = {}
@@ -213,12 +216,14 @@ def evaluate_checkpoint_on_splits(
                 scaled_means = np.zeros((len(prefs), d), dtype=np.float64)
                 raw_means = np.zeros((len(prefs), d), dtype=np.float64)
                 successes: list[bool] = []
+                idx_offset = int(offsets.get(split_name, 0))
                 for p_idx, pref in enumerate(prefs):
+                    canonical_idx = idx_offset + p_idx
                     w_t = torch.tensor(pref, dtype=torch.float32, device=device).unsqueeze(0)
                     ep_scaled = np.zeros((episodes_per_pref, d), dtype=np.float64)
                     ep_raw = np.zeros((episodes_per_pref, d), dtype=np.float64)
                     for rep in range(episodes_per_pref):
-                        ep_seed = dev_seed + p_idx * 17 + rep
+                        ep_seed = dev_seed + canonical_idx * 17 + rep
                         torch.manual_seed(ep_seed)
                         np.random.seed(ep_seed)
                         obs, _ = env.reset(seed=ep_seed)
@@ -271,15 +276,37 @@ def main() -> None:
     parser.add_argument("--protocol", default=str(PROTOCOL_PATH.relative_to(REPO_ROOT)))
     parser.add_argument("--anchors", default=str(ANCHOR_MANIFEST.relative_to(REPO_ROOT)))
     parser.add_argument("--env", choices=["all", "minecart-v0", "mo-lunar-lander-v3"], default="all")
+    parser.add_argument("--seeds", default="", help="Optional comma-separated subset of paired_seeds for pilot eval.")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    parser.add_argument("--out", default=str(DEFAULT_OUT.relative_to(REPO_ROOT)))
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
 
     protocol_path = REPO_ROOT / args.protocol
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
-    anchor_manifest = _verify_anchor_manifest(REPO_ROOT / args.anchors, protocol_path=protocol_path)
+    protocol_sha = _file_sha256(protocol_path)
+    anchor_manifest = _verify_frozen_anchor_manifest(REPO_ROOT / args.anchors, protocol_path=protocol_path)
     benchmarks = {b["env_id"]: b for b in protocol["benchmarks"]}
     env_ids = ["minecart-v0", "mo-lunar-lander-v3"] if args.env == "all" else [args.env]
+    pilot = bool(args.seeds)
+    if pilot and args.env == "all":
+        parser.error("--seeds requires a single --env")
+    if pilot:
+        try:
+            seed_filter = {int(token) for token in args.seeds.split(",")}
+        except ValueError:
+            parser.error("--seeds requires comma-separated integers")
+        unknown_seeds = seed_filter.difference(benchmarks[args.env]["paired_seeds"])
+        if unknown_seeds:
+            parser.error(f"--seeds includes unregistered seeds for {args.env}: {sorted(unknown_seeds)}")
+        seed_label = "-".join(str(seed) for seed in sorted(seed_filter))
+        output = args.out or Path("artifacts/stage1a-gpu/pilots") / f"{args.env}-{seed_label}.json"
+        if (REPO_ROOT / output).resolve() == DEFAULT_OUT:
+            parser.error("Pilot evaluation requires a separate output path")
+    else:
+        seed_filter = None
+        output = args.out or DEFAULT_OUT
+    if args.device == "cpu":
+        torch.set_num_threads(1)
 
     t0 = time.monotonic()
     total_dev_eval_steps = 0
@@ -290,16 +317,13 @@ def main() -> None:
         splits = build_dev_splits(bench)
         ref_point = np.asarray(bench["reference_point"], dtype=np.float64)
         arm_dir = REPO_ROOT / "artifacts" / "stage1a-gpu" / "arms" / env_id
-        ref_fronts: dict[str, np.ndarray] = {}
-        for m in ("argmax", "sampled"):
-            front_m, anchor_steps_m = build_reference_front(bench, anchor_manifest, m, device=args.device)
-            ref_fronts[m] = front_m
-            total_dev_eval_steps += anchor_steps_m
+        eval_seeds = [int(s) for s in bench["paired_seeds"] if seed_filter is None or int(s) in seed_filter]
 
         per_seed_records: dict[str, dict[int, dict[str, Any]]] = {arm: {} for arm in bench["arms_included"]}
         per_seed_interior: dict[str, dict[int, dict[str, np.ndarray]]] = {arm: {} for arm in bench["arms_included"]}
 
-        for seed in bench["paired_seeds"]:
+        receipts: dict[tuple[int, str], dict[str, Any]] = {}
+        for seed in eval_seeds:
             triplet_sigs: set[tuple[Any, ...]] = set()
             for arm in bench["arms_included"]:
                 tag = f"{env_id}_arm_{arm}_seed{seed}"
@@ -310,29 +334,32 @@ def main() -> None:
                 receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
                 if _file_sha256(ckpt) != receipt.get("checkpoint_sha256"):
                     raise RuntimeError(f"Checkpoint SHA-256 mismatch for {tag}")
-                rt = receipt.get("runtime") or {}
-                triplet_sigs.add(
-                    (
-                        receipt.get("queue_backend"),
-                        rt.get("os"),
-                        rt.get("hardware"),
-                        rt.get("device"),
-                        rt.get("python"),
-                        rt.get("torch"),
-                        rt.get("cuda"),
-                    )
-                )
+                expected = {
+                    "tag": tag,
+                    "env_id": env_id,
+                    "kind": "arm",
+                    "seed": seed,
+                    "spec": arm,
+                    "protocol_sha256": protocol_sha,
+                    "training_interactions": bench["training_interactions"],
+                    "final_test_steps": 0,
+                }
+                if any(receipt.get(key) != value for key, value in expected.items()):
+                    raise RuntimeError(f"Frozen protocol or run identity mismatch for {tag}")
+                receipts[seed, arm] = receipt
+                triplet_sigs.add(_runtime_signature(receipt))
             if len(triplet_sigs) > 1:
                 raise RuntimeError(
                     f"Matched-hardware pairing violated for {env_id} seed={seed}: mixed runtimes {triplet_sigs}"
                 )
 
-        for seed in bench["paired_seeds"]:
+        ref_fronts, anchor_steps = build_reference_fronts(bench, anchor_manifest, device=args.device)
+        total_dev_eval_steps += anchor_steps
+        for seed in eval_seeds:
             for arm in bench["arms_included"]:
                 tag = f"{env_id}_arm_{arm}_seed{seed}"
                 ckpt = arm_dir / f"{tag}.pt"
-                receipt_path = arm_dir / f"{tag}_receipt.json"
-                receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+                receipt = receipts[seed, arm]
 
                 raw_eval = evaluate_checkpoint_on_splits(ckpt, bench, splits, args.device)
                 total_dev_eval_steps += int(raw_eval["dev_eval_steps"])
@@ -375,10 +402,20 @@ def main() -> None:
                     "hardware": receipt.get("runtime", {}).get("hardware"),
                     "gpu_hours": receipt.get("gpu_hours"),
                     "modes": mode_metrics,
+                    "returns_by_mode": {
+                        mode: {
+                            split: {
+                                "mean_raw_returns": values["raw_returns"].tolist(),
+                                "mean_scaled_discounted_returns": values["scaled_returns"].tolist(),
+                            }
+                            for split, values in split_results.items()
+                        }
+                        for mode, split_results in raw_eval["modes"].items()
+                    },
                 }
 
         # Paired contrasts (primary: fixed_face_balanced vs uniform in argmax mode).
-        seeds = [int(s) for s in bench["paired_seeds"]]
+        seeds = eval_seeds
         contrasts: dict[str, Any] = {}
         pairs = [("fixed_face_balanced", "uniform")]
         if "dirichlet_sparse" in bench["arms_included"]:
@@ -433,17 +470,17 @@ def main() -> None:
                     )["shifted_relative_change"]
                     for s in seeds
                 ]
-                _, ret_lo, ret_hi = bootstrap_ci(np.asarray(ret_changes, dtype=np.float64), n_boot=10_000, seed=777)
+                retention: dict[str, Any] = {"mean_relative_change": float(np.mean(ret_changes))}
+                if not pilot:
+                    _, ret_lo, ret_hi = bootstrap_ci(np.asarray(ret_changes, dtype=np.float64), n_boot=10_000, seed=777)
+                    retention["ci95_relative_change"] = [float(ret_lo), float(ret_hi)]
+                    retention["passes_non_inferiority_ge_minus_0015"] = bool(ret_lo >= -0.015)
                 c_modes[mode] = {
-                    "primary_non_vertex_mean_signed_gap": _paired_summary(a_gap, b_gap, seed=101),
-                    "direct_paired_non_vertex_deployed_utility": _paired_summary(a_util, b_util, seed=202),
+                    "primary_non_vertex_mean_signed_gap": _paired_summary(a_gap, b_gap, seed=101, pilot=pilot),
+                    "direct_paired_non_vertex_deployed_utility": _paired_summary(a_util, b_util, seed=202, pilot=pilot),
                     "mean_fraction_clipped_arm_a": float(np.mean(a_clip)),
                     "mean_fraction_clipped_arm_b": float(np.mean(b_clip)),
-                    "shifted_interior_retention": {
-                        "mean_relative_change": float(np.mean(ret_changes)),
-                        "ci95_relative_change": [float(ret_lo), float(ret_hi)],
-                        "passes_non_inferiority_ge_minus_0015": bool(ret_lo >= -0.015),
-                    },
+                    "shifted_interior_retention": retention,
                 }
             contrasts[cname] = c_modes
 
@@ -457,10 +494,10 @@ def main() -> None:
 
     out_payload = {
         "schema_version": 1,
-        "artifact_id": "stage1a_gpu_dev_v1",
+        "artifact_id": "stage1a_gpu_dev_pilot_v1" if pilot else "stage1a_gpu_dev_v1",
         "protocol_id": protocol["protocol_id"],
         "protocol_revision": protocol["protocol_revision"],
-        "protocol_sha256": _file_sha256(protocol_path),
+        "protocol_sha256": protocol_sha,
         "anchor_manifest_sha256": anchor_manifest["manifest_sha256"],
         "final_test_steps": 0,
         "total_dev_eval_steps": total_dev_eval_steps,
@@ -470,14 +507,18 @@ def main() -> None:
                 "protocol": args.protocol,
                 "anchors": args.anchors,
                 "env": args.env,
+                "seeds": sorted(seed_filter) if seed_filter is not None else None,
                 "device": args.device,
                 "final_test_steps": 0,
             }
         ),
         "benchmarks": env_results,
     }
-    write_json(REPO_ROOT / args.out, out_payload)
-    print(f"Wrote Stage-1A GPU development evidence to {args.out} (final_test_steps=0)")
+    output = REPO_ROOT / output
+    temporary_output = output.with_suffix(output.suffix + ".tmp")
+    write_json(temporary_output, out_payload)
+    temporary_output.replace(output)
+    print(f"Wrote Stage-1A GPU development {'pilot' if pilot else 'evidence'} to {output} (final_test_steps=0)")
 
 
 if __name__ == "__main__":

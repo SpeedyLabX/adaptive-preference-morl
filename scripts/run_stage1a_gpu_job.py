@@ -421,7 +421,12 @@ def main() -> None:
         "runtime": runtime,
     }
     summary_path = mirror_dir / f"{tag}_receipt.json"
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    receipt_out = out_dir / "receipt.json"
+    receipt_text = json.dumps(summary, indent=2, allow_nan=False) + "\n"
+    for path in (summary_path, receipt_out):
+        tmp_receipt = path.with_suffix(".tmp")
+        tmp_receipt.write_text(receipt_text, encoding="utf-8")
+        tmp_receipt.replace(path)
 
     metrics_out: dict[str, float] = {
         "train_wall_seconds": round(train_wall, 3),
@@ -444,7 +449,7 @@ def main() -> None:
         "resumed_from_epoch": 0,
         "previous_runtime": None,
         "metrics": metrics_out,
-        "artifacts": {"checkpoint_final.pt": ckpt_sha},
+        "artifacts": {"checkpoint_final.pt": ckpt_sha, "receipt.json": _file_sha256(receipt_out)},
     }
     tmp_res = out_dir / "result.tmp"
     tmp_res.write_text(json.dumps(result, allow_nan=False, indent=2) + "\n", encoding="utf-8")

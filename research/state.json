@@ -6,7 +6,7 @@
   "publication_state": "Stage-1A Gate-1B PASS; CPU exact-oracle suite (146 runs) and 21/21 GPU vertex anchors complete & frozen (final_test_steps=0); 60 GPU paired-arm runs queued next",
   "research_question": "Does static on-policy simplex-face exposure reduce deployed non-vertex face-cap regret across d >= 3 benchmarks (and as d increases within fruit-tree-v0 d in {3,4,5,6}) while preserving reference-shifted interior utility (95% CI lower bound >= -1.5%), with hindsight relabeling disabled?",
   "working_branch": "research/week1-gate-step2",
-  "updated_at": "2026-11-29T03:09:07+00:00",
+  "updated_at": "2026-11-29T03:27:20+00:00",
   "canonical_documents": {
     "project_status": "docs/research/PROJECT_STATUS.md",
     "workflow": "docs/research/AI_RESEARCH_WORKFLOW.md",
@@ -60,9 +60,9 @@
     }
   ],
   "next_actions": [
-    "Complete Codex tactical cross-check (ctx_6ee7de04fda2) or proceed directly.",
-    "Run 1-triplet Phase-2 GPU pilots (Lunar local RTX 4060 + Minecart Kaggle T4, --max-runs 3).",
-    "Run full 60-run Stage-1A paired-arm sweep, dev evaluation, and Gate 2 audit before final_test."
+    "Verify the pinned Lunar 20269301 local and Minecart 20269201 Kaggle pilot triplets and their development artifacts. Check the live hei-research registry before any restart.",
+    "Check hardware parity, artifact verification, and the 2 GPU-hours/run pilot budget including development evaluation overhead before expanding the GPU matrix.",
+    "Keep final_test_steps=0 through full development evaluation and Gate 2."
   ],
-  "last_session_summary": "Synced Q1 blueprint, PROJECT_STATUS, ROADMAP, claims, and experiment registry after freezing 21/21 Stage-1A GPU vertex anchors (124a690) and completing Claude Opus 5.5 Pre-Phase-2 audit fixes (final_test_steps=0)."
+  "last_session_summary": "Completed the Codex tactical review and prepared seed-scoped Stage-1A GPU pilots after Antigravity quota interruption. See docs/research/STAGE1A_AGY_HANDOFF.md."
 }

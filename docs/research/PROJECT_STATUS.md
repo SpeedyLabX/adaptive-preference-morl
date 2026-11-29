@@ -1,3 +1,9 @@
+Stage-1A Phase-2 Pilot Continuation (29 November 2026):
+The Codex reattach, receipt, and anchor episode-alignment review is complete.
+The seed-pinned Lunar and Minecart pilots and the Antigravity restart prompt
+are documented in [Stage-1A Antigravity handoff](STAGE1A_AGY_HANDOFF.md).
+Use the live jobs and receipts for pilot status. Gate 2 and final test remain gated.
+
 Stage-1A GPU Anchors Frozen & Pre-Phase-2 Audit Complete (29 November 2026):
 All 21/21 Stage-1A vertex-specialist anchors (9/9 minecart-v0 on Kaggle T4 +
 12/12 mo-lunar-lander-v3 on local RTX 4060, 4M steps each, final_test_steps=0)

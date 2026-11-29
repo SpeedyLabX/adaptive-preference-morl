@@ -11,9 +11,9 @@ Before acting:
 3. Run `git status --short --branch`; do not overwrite unrelated changes.
 4. Read the relevant protocol/config/code directly before making scientific claims.
 
-Snapshot generated: 2026-11-29T03:09:32+00:00
+Snapshot generated: 2026-11-29T03:27:20+00:00
 Expected working branch at generation: research/week1-gate-step2
-Expected commit at generation: 124a690
+Expected commit at generation: 1d4236e
 Working tree dirty at generation: yes
 Current phase: phase-4 — Paired-seed course experiment matrix (active)
 Publication state: Stage-1A Gate-1B PASS; CPU exact-oracle suite (146 runs) and 21/21 GPU vertex anchors complete & frozen (final_test_steps=0); 60 GPU paired-arm runs queued next
@@ -98,12 +98,12 @@ Open blockers:
 - F1 completed all six paired jobs and passed source audit, but all three A1R1 seeds never expressed positive ore at any of 30 checkpoints; frozen retention qualification failed. Preserve the negative result and stop F1 training. F2, matrix v1, checkpoint locking and final test remain locked. No extra seeds, budget or tuning to seek a win. Independent semantic evidence reviews and non-manuscript analysis continue; course/conference manuscript and PDF are held by user.
 
 Latest closed-session summary:
-Synced Q1 blueprint, PROJECT_STATUS, ROADMAP, claims, and experiment registry after freezing 21/21 Stage-1A GPU vertex anchors (124a690) and completing Claude Opus 5.5 Pre-Phase-2 audit fixes (final_test_steps=0).
+Completed the Codex tactical review and prepared seed-scoped Stage-1A GPU pilots after Antigravity quota interruption. See docs/research/STAGE1A_AGY_HANDOFF.md.
 
 Next actions:
-1. Complete Codex tactical cross-check (ctx_6ee7de04fda2) or proceed directly.
-2. Run 1-triplet Phase-2 GPU pilots (Lunar local RTX 4060 + Minecart Kaggle T4, --max-runs 3).
-3. Run full 60-run Stage-1A paired-arm sweep, dev evaluation, and Gate 2 audit before final_test.
+1. Verify the pinned Lunar 20269301 local and Minecart 20269201 Kaggle pilot triplets and their development artifacts. Check the live hei-research registry before any restart.
+2. Check hardware parity, artifact verification, and the 2 GPU-hours/run pilot budget including development evaluation overhead before expanding the GPU matrix.
+3. Keep final_test_steps=0 through full development evaluation and Gate 2.
 
 Non-negotiable scientific guardrails:
 - Do not label a claim `experimentally_supported` without a versioned raw-result artifact.

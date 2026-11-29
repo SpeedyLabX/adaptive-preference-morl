@@ -57,7 +57,7 @@ def _verify_frozen_anchor_manifest(
     actual = hashlib.sha256(canonical).hexdigest()
     if recorded != actual or int(data.get("total_anchors", 0)) != 21 or int(data.get("final_test_steps", -1)) != 0:
         raise RuntimeError(f"Frozen anchor manifest failed integrity check: {path}")
-    if protocol_path is not None and protocol_path.exists():
+    if protocol_path is not None:
         expected_proto_sha = _file_sha256(protocol_path)
         if data.get("protocol_sha256") != expected_proto_sha:
             raise RuntimeError(
@@ -68,22 +68,53 @@ def _verify_frozen_anchor_manifest(
         anchors = data.get("anchors") or []
         if len(anchors) != 21:
             raise RuntimeError(f"Frozen anchor manifest expected 21 anchor records, found {len(anchors)}")
+        seen_ids: set[tuple[str, int, int]] = set()
         for rec in anchors:
+            ident = (str(rec.get("env_id")), int(rec.get("vertex_index", -1)), int(rec.get("seed", -1)))
+            if ident in seen_ids:
+                raise RuntimeError(f"Duplicate anchor identity in manifest: {ident}")
+            seen_ids.add(ident)
             ckpt_path = REPO_ROOT / str(rec["checkpoint_relpath"])
             if not ckpt_path.is_file() or _file_sha256(ckpt_path) != rec.get("checkpoint_sha256"):
                 raise RuntimeError(f"Frozen anchor checkpoint missing or SHA-256 mismatch: {rec.get('tag')}")
+        if protocol_path is not None:
+            proto = json.loads(protocol_path.read_text(encoding="utf-8"))
+            expected_ids: set[tuple[str, int, int]] = set()
+            for bench in proto.get("benchmarks", []):
+                if bench.get("env_id") in {"minecart-v0", "mo-lunar-lander-v3"}:
+                    for v in range(int(bench["anchor_spec"]["vertices"])):
+                        for s in bench["anchor_spec"]["anchor_seeds"]:
+                            expected_ids.add((str(bench["env_id"]), v, int(s)))
+            if seen_ids != expected_ids:
+                raise RuntimeError(
+                    f"Frozen anchor manifest identities do not match protocol: "
+                    f"missing={sorted(expected_ids - seen_ids)[:3]}, extra={sorted(seen_ids - expected_ids)[:3]}"
+                )
     return data
 
 
 def _runtime_signature(receipt: dict[str, Any]) -> tuple[Any, ...]:
-    rt = receipt.get("runtime") or {}
+    backend = receipt.get("queue_backend")
+    if backend not in ("local", "kaggle", "colab"):
+        raise RuntimeError(f"Receipt {receipt.get('tag')} is missing a valid queue_backend")
+    rt = receipt.get("runtime")
+    if not isinstance(rt, dict):
+        raise RuntimeError(f"Receipt {receipt.get('tag')} is missing runtime metadata")
+    required = ("os", "hardware", "device", "python", "torch")
+    missing = [k for k in required if not isinstance(rt.get(k), str) or not str(rt.get(k)).strip()]
+    if str(rt.get("device", "")).split(":")[0] == "cuda" and (
+        not isinstance(rt.get("cuda"), str) or not str(rt.get("cuda")).strip()
+    ):
+        missing.append("cuda")
+    if missing:
+        raise RuntimeError(f"Receipt {receipt.get('tag')} is missing required runtime fields: {missing}")
     return (
-        receipt.get("queue_backend"),
-        rt.get("os"),
-        rt.get("hardware"),
-        rt.get("device"),
-        rt.get("python"),
-        rt.get("torch"),
+        backend,
+        rt["os"],
+        rt["hardware"],
+        rt["device"],
+        rt["python"],
+        rt["torch"],
         rt.get("cuda"),
     )
 
@@ -97,6 +128,7 @@ def _is_run_complete(
     expected_seed: int | None = None,
     expected_spec: str | None = None,
     expected_protocol_sha: str | None = None,
+    expected_backend: str | None = None,
     base_root: Path = REPO_ROOT,
 ) -> bool:
     base = base_root / "artifacts" / "stage1a-gpu" / ("anchors" if kind == "anchor" else "arms") / env_id
@@ -120,7 +152,13 @@ def _is_run_complete(
         return False
     if expected_spec is not None and rec.get("spec") != expected_spec:
         return False
-    return not (expected_protocol_sha is not None and rec.get("protocol_sha256") != expected_protocol_sha)
+    if expected_protocol_sha is not None and rec.get("protocol_sha256") != expected_protocol_sha:
+        return False
+    if expected_backend is not None:
+        if rec.get("queue_backend") != expected_backend:
+            return False
+        _runtime_signature(rec)
+    return True
 
 
 def _verify_arm_hardware_parity(
@@ -139,10 +177,10 @@ def _verify_arm_hardware_parity(
         rec = json.loads(receipt_path.read_text(encoding="utf-8"))
         tag = str(rec.get("tag") or receipt_path.stem)
         recorded_backend = rec.get("queue_backend")
-        if recorded_backend is not None and recorded_backend != expected_backend:
+        if recorded_backend != expected_backend:
             raise RuntimeError(
-                f"Matched-hardware pairing blocked for {env_id}: existing receipt {tag} ran on "
-                f"backend={recorded_backend!r}, refusing to mix with backend={expected_backend!r}."
+                f"Matched-hardware pairing blocked for {env_id}: existing receipt {tag} has "
+                f"queue_backend={recorded_backend!r}, refusing to mix with backend={expected_backend!r}."
             )
         if expected_protocol_sha is not None and rec.get("protocol_sha256") != expected_protocol_sha:
             raise RuntimeError(
@@ -157,16 +195,17 @@ def _verify_arm_hardware_parity(
 
 
 def _sync_hei_artifacts(payload: dict[str, Any], kind: str, env_id: str, tag: str, *, backend: str) -> None:
-    """Copy verified checkpoint_final.pt and receipt.json into mirror dir and stamp queue_backend."""
+    """Copy verified checkpoint_final.pt and receipt.json into mirror dir and stamp verified queue_backend."""
+    actual_backend = payload.get("backend")
+    if actual_backend != backend:
+        raise RuntimeError(
+            f"hei-research returned backend={actual_backend!r} for {tag}, expected {backend!r}; refusing to sync."
+        )
     art_str = payload.get("artifacts")
-    if not art_str:
-        run_id = payload.get("id") or payload.get("run_id")
-        if run_id:
-            art_dir = Path.home() / ".local" / "state" / "hei-research" / "runs" / str(run_id) / "artifacts"
-        else:
-            return
-    else:
-        art_dir = Path(str(art_str))
+    run_id = payload.get("id")
+    if not art_str or not run_id or payload.get("state") != "completed":
+        raise RuntimeError(f"Missing completed hei-research artifact provenance for {tag}")
+    art_dir = Path(str(art_str))
     mirror_dir = REPO_ROOT / "artifacts" / "stage1a-gpu" / ("anchors" if kind == "anchor" else "arms") / env_id
     mirror_dir.mkdir(parents=True, exist_ok=True)
     ckpt_dst = mirror_dir / f"{tag}.pt"
@@ -174,25 +213,36 @@ def _sync_hei_artifacts(payload: dict[str, Any], kind: str, env_id: str, tag: st
 
     ckpt_src = art_dir / "checkpoint_final.pt"
     receipt_src = art_dir / "receipt.json"
-    if not ckpt_dst.exists() and ckpt_src.is_file():
+    existing = json.loads(receipt_dst.read_text(encoding="utf-8")) if receipt_dst.is_file() else {}
+    if existing.get("queue_backend") not in (None, backend):
+        raise RuntimeError(f"Conflicting queue_backend in existing receipt for {tag}")
+    if receipt_src.is_file():
+        rec = json.loads(receipt_src.read_text(encoding="utf-8"))
+    elif backend == "local" and existing:
+        # Older local jobs emitted the receipt only in the repository mirror.
+        rec = existing.copy()
+    else:
+        raise RuntimeError(f"hei-research receipt missing for {tag}")
+    if (
+        rec.get("hei_run_id") != run_id
+        or rec.get("tag") != tag
+        or rec.get("queue_backend") not in (None, backend)
+        or not ckpt_src.is_file()
+        or _file_sha256(ckpt_src) != rec.get("checkpoint_sha256")
+    ):
+        raise RuntimeError(f"hei-research receipt or checkpoint provenance mismatch for {tag}")
+    rec["mirror_checkpoint"] = str(ckpt_dst.relative_to(REPO_ROOT))
+    rec["queue_backend"] = backend
+    if kind == "arm":
+        _runtime_signature(rec)
+    if not ckpt_dst.is_file() or _file_sha256(ckpt_dst) != rec["checkpoint_sha256"]:
         tmp = mirror_dir / f"{tag}.pt.tmp"
         shutil.copy2(ckpt_src, tmp)
         tmp.replace(ckpt_dst)
-    if not receipt_dst.exists() and receipt_src.is_file():
-        rec = json.loads(receipt_src.read_text(encoding="utf-8"))
-        rec["mirror_checkpoint"] = str(ckpt_dst.relative_to(REPO_ROOT))
-        rec["queue_backend"] = backend
+    if rec != existing:
         tmp_rec = mirror_dir / f"{tag}_receipt.json.tmp"
         tmp_rec.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
         tmp_rec.replace(receipt_dst)
-    elif receipt_dst.exists():
-        # Local runs write receipt_dst directly from run_stage1a_gpu_job.py; stamp queue_backend atomically.
-        rec = json.loads(receipt_dst.read_text(encoding="utf-8"))
-        if rec.get("queue_backend") != backend:
-            rec["queue_backend"] = backend
-            tmp_rec = mirror_dir / f"{tag}_receipt.json.tmp"
-            tmp_rec.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
-            tmp_rec.replace(receipt_dst)
 
 
 def _hei_prefix(agent: str | None) -> list[str]:
@@ -203,26 +253,55 @@ def _hei_prefix(agent: str | None) -> list[str]:
     return cmd
 
 
-def _find_active_hei_job(recipe_name: str, agent: str | None) -> dict[str, Any] | None:
+def _hei_json(agent: str | None, *args: str) -> Any:
     proc = subprocess.run(  # nosec B603
-        [*_hei_prefix(agent), "jobs", "--active"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
+        [*_hei_prefix(agent), *args], cwd=REPO_ROOT, capture_output=True, text=True, check=False
     )
-    if proc.returncode != 0 or not proc.stdout.strip():
-        return None
+    if proc.returncode != 0:
+        raise RuntimeError(f"hei-research {' '.join(args)} failed: {proc.stderr.strip() or proc.stdout.strip()}")
     try:
-        jobs = json.loads(proc.stdout.strip().splitlines()[-1])
-    except json.JSONDecodeError:
+        return json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Invalid JSON from hei-research {' '.join(args)}") from exc
+
+
+def _find_active_hei_job(
+    recipe_name: str,
+    expected_backend: str,
+    expected_recipe_path: Path,
+    agent: str | None,
+) -> dict[str, Any] | None:
+    jobs = _hei_json(agent, "jobs", "--active")
+    if not isinstance(jobs, list) or any(not isinstance(job, dict) for job in jobs):
+        raise RuntimeError("Unexpected active jobs response from hei-research")
+    matches = [job for job in jobs if job.get("name") == recipe_name]
+    if not matches:
         return None
-    if not isinstance(jobs, list):
-        return None
-    for job in jobs:
-        if isinstance(job, dict) and job.get("name") == recipe_name:
-            return job
-    return None
+    if len(matches) != 1:
+        raise RuntimeError(f"Multiple active hei-research jobs for {recipe_name}")
+    job = matches[0]
+    prov = job.get("provenance") or {}
+    if (
+        not job.get("id")
+        or job.get("backend") != expected_backend
+        or prov.get("recipe") != str(expected_recipe_path.resolve())
+        or prov.get("recipe_sha256") != _file_sha256(expected_recipe_path)
+    ):
+        raise RuntimeError(f"Active hei-research job {job.get('id')} conflicts with recipe/backend for {recipe_name}")
+    return job
+
+
+def _recover_local_arm_receipts(queue: list[dict[str, Any]], agent: str | None) -> None:
+    """Reconcile unstamped local mirrors with their completed hei-research jobs."""
+    for item in queue:
+        env_id, tag = item["env_id"], item["tag"]
+        path = REPO_ROOT / "artifacts" / "stage1a-gpu" / "arms" / env_id / f"{tag}_receipt.json"
+        if not path.is_file():
+            continue
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if rec.get("queue_backend") is None and rec.get("hei_run_id"):
+            payload = _hei_json(agent, "status", str(rec["hei_run_id"]))
+            _sync_hei_artifacts(payload, "arm", env_id, tag, backend="local")
 
 
 def _run_hei_recipe(
@@ -236,35 +315,25 @@ def _run_hei_recipe(
     recipe_spec = tomllib.loads(recipe.read_text(encoding="utf-8"))["experiment"]
     recipe_name = str(recipe_spec["name"])
 
-    # Reattach to an already-active hei-research job for this recipe instead of launching a duplicate.
-    active = _find_active_hei_job(recipe_name, agent)
+    # Reattach to an already-active hei-research job for this recipe & backend instead of launching a duplicate.
+    active = _find_active_hei_job(recipe_name, backend, recipe, agent)
     if active is not None:
-        run_id = str(active.get("id") or "")
-        print(f"Reattaching to live hei-research job {run_id} for {recipe_name}...", flush=True)
+        print(f"Reattaching to live hei-research job {active['id']} for {recipe_name}...", flush=True)
         payload = active
     else:
-        cmd = [*_hei_prefix(agent), "run", "--backend", backend]
+        cmd = ["run", "--backend", backend]
         if allow_remote:
             cmd.append("--allow-remote")
         cmd.append(str(recipe))
-        proc = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=False)  # nosec B603
-        if proc.returncode != 0:
-            raise RuntimeError(
-                f"hei-research run failed for {recipe.name}: {proc.stderr.strip() or proc.stdout.strip()}"
-            )
-        payload = json.loads(proc.stdout.strip().splitlines()[-1])
+        payload = _hei_json(agent, *cmd)
 
-    run_id = str(payload.get("id") or payload.get("run_id") or "")
-    status = str(payload.get("state") or payload.get("status") or "").lower()
-    if run_id and status not in {"completed", "succeeded", "done", "ok"}:
-        wait_cmd = [*_hei_prefix(agent), "wait", "--timeout", str(wait_timeout), run_id]
-        wproc = subprocess.run(wait_cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=False)  # nosec B603
-        if wproc.returncode != 0:
-            raise RuntimeError(f"hei-research wait failed for {run_id}: {wproc.stderr.strip() or wproc.stdout.strip()}")
-        payload = json.loads(wproc.stdout.strip().splitlines()[-1])
-        final_state = str(payload.get("state") or payload.get("status") or "").lower()
-        if final_state not in {"completed", "succeeded", "done", "ok"}:
-            raise RuntimeError(f"hei-research run {run_id} ended in non-completed state: {payload}")
+    run_id = payload.get("id")
+    if not run_id or payload.get("backend") != backend:
+        raise RuntimeError(f"hei-research returned invalid job identity for {recipe_name}")
+    if payload.get("state") != "completed":
+        payload = _hei_json(agent, "wait", "--timeout", str(wait_timeout), run_id)
+    if payload.get("id") != run_id or payload.get("state") != "completed" or payload.get("backend") != backend:
+        raise RuntimeError(f"hei-research run {run_id} failed to complete on {backend}: {payload}")
     return payload
 
 
@@ -348,6 +417,7 @@ def main() -> None:
     parser.add_argument("--phase", choices=["anchors", "arms"], required=True)
     parser.add_argument("--env", choices=["all", "mo-lunar-lander-v3", "minecart-v0"], default="all")
     parser.add_argument("--backend", choices=["local", "kaggle", "colab"], default="local")
+    parser.add_argument("--seed", type=int, help="Select one paired training seed for an environment pilot.")
     parser.add_argument("--allow-remote", action="store_true")
     parser.add_argument("--max-runs", type=int, default=0, help="Optional cap on runs executed in this invocation.")
     parser.add_argument(
@@ -359,6 +429,8 @@ def main() -> None:
     parser.add_argument("--agent", default=os.environ.get("HEI_AGENT", ""))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if args.seed is not None and (args.phase != "arms" or args.env == "all"):
+        parser.error("--seed requires --phase arms and a single --env")
 
     protocol = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
     if not protocol.get("execution_authorized"):
@@ -369,9 +441,17 @@ def main() -> None:
         _verify_frozen_anchor_manifest(ANCHOR_MANIFEST, protocol_path=PROTOCOL_PATH, check_checkpoints=True)
 
     queue = build_queue(protocol, args.phase, args.env)
+    agent = str(args.agent).strip() or None
+    env_queue = queue
+    if args.seed is not None:
+        queue = [item for item in queue if item["seed"] == args.seed]
+        if not queue:
+            parser.error(f"--seed {args.seed} is not a paired seed for {args.env}")
     _validate_launch_options(args, protocol, queue)
 
     if args.phase == "arms":
+        if args.backend == "local" and not args.dry_run:
+            _recover_local_arm_receipts(env_queue, agent)
         for env_id in sorted({item["env_id"] for item in queue}):
             _verify_arm_hardware_parity(env_id, args.backend, expected_protocol_sha=protocol_sha)
 
@@ -386,6 +466,7 @@ def main() -> None:
             expected_seed=int(item["seed"]),
             expected_spec=str(item["spec"]),
             expected_protocol_sha=protocol_sha if args.phase == "arms" else None,
+            expected_backend=args.backend if args.phase == "arms" else None,
         )
     ]
     print(
@@ -401,8 +482,6 @@ def main() -> None:
     if not HEI_BIN.exists():
         raise SystemExit(f"hei-research binary not found at {HEI_BIN}")
 
-    agent = str(args.agent).strip() or None
-
     # Mandatory pre-launch doctor & quota check.
     for sub in ("doctor", "quota"):
         res = subprocess.run(  # nosec B603
@@ -411,10 +490,27 @@ def main() -> None:
         print(f"[hei-research {sub}] {res.stdout.strip()}", flush=True)
 
     executed = 0
+    started_seeds: set[tuple[str, int]] = set()
     for idx, item in enumerate(pending, start=1):
-        if args.max_runs > 0 and executed >= args.max_runs:
-            print(f"Reached --max-runs={args.max_runs}; stopping cleanly.", flush=True)
-            break
+        if args.max_runs > 0:
+            remaining_budget = args.max_runs - executed
+            if remaining_budget <= 0:
+                print(f"Reached --max-runs={args.max_runs}; stopping cleanly.", flush=True)
+                break
+            seed_key = (str(item["env_id"]), int(item["seed"]))
+            if args.phase == "arms" and not args.allow_partial_triplet and seed_key not in started_seeds:
+                seed_pending = sum(
+                    1 for rem in pending[idx - 1 :] if (str(rem["env_id"]), int(rem["seed"])) == seed_key
+                )
+                if seed_pending > remaining_budget:
+                    print(
+                        f"Stopping cleanly before seed {item['seed']} ({seed_pending} arm(s) pending, "
+                        f"only {remaining_budget} remaining in --max-runs={args.max_runs}) "
+                        "to avoid splitting a triplet.",
+                        flush=True,
+                    )
+                    break
+            started_seeds.add(seed_key)
         t0 = time.monotonic()
         print(f"[{idx}/{len(pending)}] Launching {item['tag']} via hei-research ({args.backend})...", flush=True)
         payload = _run_hei_recipe(
@@ -434,6 +530,7 @@ def main() -> None:
             expected_seed=int(item["seed"]),
             expected_spec=str(item["spec"]),
             expected_protocol_sha=protocol_sha if args.phase == "arms" else None,
+            expected_backend=args.backend if args.phase == "arms" else None,
         ):
             raise RuntimeError(
                 f"Run {item['tag']} returned from hei-research ({payload}) but verified checkpoint/receipt is missing!"

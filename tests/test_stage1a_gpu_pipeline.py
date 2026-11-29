@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -16,6 +17,8 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+from scripts import evaluate_stage1a_gpu_dev as stage1a_eval  # noqa: E402
+from scripts import run_stage1a_gpu_queue as stage1a_queue  # noqa: E402
 from scripts.run_stage1a_gpu_job import parse_dataset_spec  # noqa: E402
 from scripts.run_stage1a_gpu_queue import (  # noqa: E402
     _is_run_complete,
@@ -49,6 +52,64 @@ def test_parse_dataset_spec() -> None:
     )
     with pytest.raises(ValueError):
         parse_dataset_spec("minecart-v0|bad|x")
+
+
+def test_active_job_lookup_checks_full_json_and_recipe_identity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    recipe = tmp_path / "recipe.toml"
+    recipe.write_text("[experiment]\n", encoding="utf-8")
+    job = {
+        "id": "PILOT",
+        "name": "pilot",
+        "backend": "local",
+        "provenance": {"recipe": str(recipe), "recipe_sha256": hashlib.sha256(recipe.read_bytes()).hexdigest()},
+    }
+
+    def replace_response(stdout: str, returncode: int = 0) -> None:
+        monkeypatch.setattr(
+            stage1a_queue.subprocess,
+            "run",
+            lambda *args, **kwargs: subprocess.CompletedProcess([], returncode, stdout, ""),
+        )
+
+    replace_response(json.dumps([job], indent=2))
+    assert stage1a_queue._find_active_hei_job("pilot", "local", recipe, None) == job
+    with pytest.raises(RuntimeError, match="conflicts with recipe/backend"):
+        stage1a_queue._find_active_hei_job("pilot", "kaggle", recipe, None)
+    recipe.write_text("[experiment]\nseed = 1\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="conflicts with recipe/backend"):
+        stage1a_queue._find_active_hei_job("pilot", "local", recipe, None)
+    replace_response("", returncode=1)
+    with pytest.raises(RuntimeError, match="jobs --active failed"):
+        stage1a_queue._find_active_hei_job("pilot", "local", recipe, None)
+
+
+def test_anchor_front_uses_canonical_vertex_index_and_rolls_modes_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = []
+
+    def fake_eval(path, bench, splits, device, *, pref_index_offsets):
+        seen.append((int(np.argmax(splits["vertex"][0])), pref_index_offsets["vertex"]))
+        return {
+            "dev_eval_steps": 6,
+            "modes": {mode: {"vertex": {"scaled_returns": splits["vertex"]}} for mode in ("argmax", "sampled")},
+        }
+
+    monkeypatch.setattr(stage1a_eval, "evaluate_checkpoint_on_splits", fake_eval)
+    env_id = "mo-lunar-lander-v3"
+    bench = {"env_id": env_id, "reward_dim": 4, "reward_scale": [1.0] * 4}
+    anchors = {"anchors": [{"env_id": env_id, "checkpoint_relpath": "vertex.pt", "vertex_index": 2}]}
+    fronts, steps = stage1a_eval.build_reference_fronts(bench, anchors, device="cpu")
+    assert seen == [(2, 2)]
+    assert steps == 6
+    for front in fronts.values():
+        np.testing.assert_array_equal(front, [[0.0, 0.0, 1.0, 0.0]])
+    assert stage1a_eval._paired_summary([2.0], [1.0], seed=0, pilot=True) == {
+        "n_seeds": 1,
+        "arm_a_mean": 2.0,
+        "arm_b_mean": 1.0,
+        "mean_diff_a_minus_b": 1.0,
+    }
 
 
 def test_stage1a_gpu_queue_counts_recipes_and_paired_seed_order() -> None:
