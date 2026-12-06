@@ -357,7 +357,7 @@ no independent semantic-review PASS. Original claims/gates remain unchanged.
 Do not extend P2 or dispatch old P3/P4: all P2 arms failed. A separately versioned
 on-policy specialist/conditioned proposal is prepared with execution disabled:
 `configs/experiments/onpolicy_backbone_pilot_proposal_v1.json` and
-`refine-logs/EXPERIMENT_PLAN_20261102_ONPOLICY_PILOT.md`. It needs source/implementation/
+`docs/archive/working-notes/refine-logs/EXPERIMENT_PLAN_20261102_ONPOLICY_PILOT.md`. It needs source/implementation/
 resume/native-monitor qualification and exact update/evaluation matrices before
 new training. Pilot specialist4M then conditional4M only if it passes; independent
 confirmation is conditional, not a queued run. Paper/code entropy/PopArt/horizon
@@ -527,7 +527,7 @@ below the all-seeds pad gate.
 
 Evidence: `research/evidence/policy_extraction_diagnosis_v1.json`; Vietnamese
 interpretation: `docs/research/ROOT_CAUSE_ANALYSIS_20261102.md`. Proposed staged
-plan: `refine-logs/EXPERIMENT_PLAN_20261102_POLICY_RECOVERY.md` and
+plan: `docs/archive/working-notes/refine-logs/EXPERIMENT_PLAN_20261102_POLICY_RECOVERY.md` and
 `configs/experiments/preference_transfer_recovery_proposal_v1.json`.
 Execution is disabled: P1 proposes 960 zero-training approximate-GPI/epsilon
 cases before any new learning; conditional P2 is a 12-job/6M Minecart 2x2
@@ -902,8 +902,8 @@ optional six-run selection-conditioned F2 decomposition, but every tracker row
 was originally `BLOCKED_AUTHORITY`; that specific authority blocker is now
 resolved by `aris-full-workflow-20261017`. No implementation or new training had
 occurred at the time of the proposal review. Canonical
-artifacts: `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`,
-`refine-logs/EXPERIMENT_PLAN.md`, `refine-logs/EXPERIMENT_TRACKER.md`, and
+artifacts: `docs/archive/working-notes/idea-stage/IDEA_REPORT.md`, `docs/archive/working-notes/refine-logs/FINAL_PROPOSAL.md`,
+`docs/archive/working-notes/refine-logs/EXPERIMENT_PLAN.md`, `docs/archive/working-notes/refine-logs/EXPERIMENT_TRACKER.md`, and
 `NARRATIVE_REPORT.md`/`.html`. Run state:
 `.aris/runs/aris-minecart-offline-continuation-20261017.json`.
 

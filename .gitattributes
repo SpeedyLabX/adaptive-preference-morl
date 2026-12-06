@@ -6,7 +6,7 @@
 NARRATIVE_REPORT.html -whitespace
 NARRATIVE_REPORT*.md -whitespace
 docs/research/MINECART_FAILURE_INVESTIGATION_20261017.md -whitespace
-idea-stage/** -whitespace
-refine-logs/** -whitespace
+docs/archive/working-notes/idea-stage/** -whitespace
+docs/archive/working-notes/refine-logs/** -whitespace
 # Frozen evidence uses byte hashes; keep text bytes stable on Windows checkouts.
 * text=auto eol=lf

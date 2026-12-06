@@ -10,6 +10,8 @@ how the current implementation and conclusions were reached.
   experiment audits, diagnostic notes and earlier demo-design documents.
 - [aris_runs/](aris_runs/): retained versioned records of earlier ARIS workflows,
   where present in this checkout.
+- [working-notes/](working-notes/): early idea, refinement and automated-review
+  notes moved from the repository root.
 
 These documents describe their dated scope. They can refer to superseded
 runtime paths, models, plans and delivery packages. Some originals are

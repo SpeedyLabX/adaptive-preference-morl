@@ -86,7 +86,7 @@ reference point, hoặc checkpoint theo kết quả.
 
 ## Quyết định tiếp theo
 
-Xem `refine-logs/EXPERIMENT_PLAN_20261102_POLICY_RECOVERY.md`: thử inference
+Xem `docs/archive/working-notes/refine-logs/EXPERIMENT_PLAN_20261102_POLICY_RECOVERY.md`: thử inference
 không train trước, sau đó mới thí nghiệm nhân tố 2×2 có ngân sách hữu hạn nếu
 cần. Chỉ chấp nhận cải thiện khi task và utility cùng đáp ứng trên mọi seed,
 rồi xác nhận bằng case mới. Chưa có training mới được dispatch từ kế hoạch này.

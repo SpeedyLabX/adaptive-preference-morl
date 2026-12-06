@@ -94,7 +94,7 @@ học từ trajectory. Các giả định về stochasticity và khác biệt di
 không phải lựa chọn thay thế nguyên xi ở đây:
 [PCN, AAMAS2022](https://aamas.csc.liv.ac.uk/Proceedings/aamas2022/pdfs/p1110.pdf).
 
-Kế hoạch mới: `refine-logs/EXPERIMENT_PLAN_20261102_ONPOLICY_PILOT.md` và
+Kế hoạch mới: `docs/archive/working-notes/refine-logs/EXPERIMENT_PLAN_20261102_ONPOLICY_PILOT.md` và
 `configs/experiments/onpolicy_backbone_pilot_proposal_v1.json`. Chưa dispatch
 training mới. Specialist trước, conditioned sau, rồi xác nhận bằng3 seed mới
 nếu đủ năng lực; đó là lộ trình kiểm chứng, không lời hứa đạt parameter bất kỳ.

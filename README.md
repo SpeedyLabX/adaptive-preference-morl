@@ -120,6 +120,11 @@ demo/         Local two-panel interactive inference frontend (HTML/CSS/JS Canvas
 monitor/      Native Rich terminal monitor and optional local web viewer
 ```
 
+Root-level `AGENTS.md`, `CLAUDE.md` and `orca.yaml` configure the AI coding assistants (see
+[How This Repository Was Built](#how-this-repository-was-built)). `DESIGN.md` holds the visual
+design tokens for the course demo, and the `START_*.bat` files launch the course demo and training monitor on Windows. Early working
+notes are archived in [`docs/archive/working-notes/`](docs/archive/working-notes/).
+
 Generated checkpoints (`artifacts/`), delivery packages (`outputs/`), raw logs, and local
 knowledge graphs (`graphify-out/`) are excluded from Git.
 
@@ -181,6 +186,18 @@ python scripts/evaluate.py   --model-path artifacts/local-smoke/uniform-pcqn_mo-
   [demo/interactive/README_EN.md](demo/interactive/README_EN.md).
 - **Course Report (LaTeX):** Editable source of the earlier course report lives in [paper/REL301m/main.tex](paper/REL301m/main.tex);
   build instructions are in [paper/REL301m/BUILD_ENGLISH.md](paper/REL301m/BUILD_ENGLISH.md).
+
+## How This Repository Was Built
+
+The authors designed the studies, wrote and froze the protocols and decision rules before
+seeing outcomes, and verified every reported result. AI coding and writing assistants were
+used as tools under the authors' direction: they helped write and test experiment and
+analysis code, review code and documents, and independently re-check statistical analyses.
+The root files `AGENTS.md`, `CLAUDE.md` and `orca.yaml` hold the instructions these
+assistants work under, including the scientific guardrails: separate training and evaluation
+budgets, provenance hashes, paired seeds, and a final-test firewall. Some records, such as the
+post-pilot analysis addendum, note where an assistant review took place. Frozen artifacts are
+identified by SHA-256 hashes, so their integrity can be checked whoever drafted them.
 
 ## Contributors & Acknowledgments
 

@@ -35,7 +35,7 @@ Các nguồn đã đọc trực tiếp bằng `git show`:
 - `research/evidence/course_primary_validation_v1.json`: khối 30 job được ghi nhận, validation `failed_degenerate`.
 - `research/qualification/course_matrix_post_validation_gate_v1.json`: matrix v1 bị chặn; không tiếp tục bằng cách sửa tại chỗ.
 - `research/qualification/minecart_pcqn_replay_f1.json`: `failed`, không mở F2, matrix v1, checkpoint lock hoặc final test.
-- `refine-logs/EXPERIMENT_RESULTS_20261018_035600.md`: sáu job F1, 60 checkpoints, 9.600 lượt đánh giá validation; ba treatment seed không biểu hiện ore dương. Đây không phải 9.600 training replicate độc lập.
+- `docs/archive/working-notes/refine-logs/EXPERIMENT_RESULTS_20261018_035600.md`: sáu job F1, 60 checkpoints, 9.600 lượt đánh giá validation; ba treatment seed không biểu hiện ore dương. Đây không phải 9.600 training replicate độc lập.
 - `paper/REL301m/EVIDENCE_INDEX.md`: chỉ mục bằng chứng cho báo cáo tiến độ.
 
 Các con số trên là nội dung hồ sơ versioned đã kiểm tra; chưa tái chạy thí nghiệm hoặc kiểm chứng các hash với raw files trên máy này. Không có cơ sở xác nhận adaptive allocation vượt controls.
