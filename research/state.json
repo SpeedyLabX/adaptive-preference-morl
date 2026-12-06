@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "Preference Allocation in Preference-Conditioned MORL",
-  "phase": "paired-seed course experiment matrix",
+  "phase": "Stage 1A complete; paper under submission (course-project roadmap retained as history)",
   "roadmap_phase_id": "phase-4",
-  "publication_state": "Stage-1A Gate-1B PASS; CPU exact-oracle suite (146 runs) and 21/21 GPU vertex anchors complete & frozen (final_test_steps=0); 60 GPU paired-arm runs queued next",
+  "publication_state": "Stage 1A complete: development sweep, blind analysis and one-shot final test done; paper under submission to Machine Learning (ECML PKDD 2027 Journal Track)",
   "research_question": "Does static on-policy simplex-face exposure reduce deployed non-vertex face-cap regret across d >= 3 benchmarks (and as d increases within fruit-tree-v0 d in {3,4,5,6}) while preserving reference-shifted interior utility (95% CI lower bound >= -1.5%), with hindsight relabeling disabled?",
   "working_branch": "research/week1-gate-step2",
-  "updated_at": "2026-11-29T16:43:57+00:00",
+  "updated_at": "2026-12-06T21:25:04+00:00",
   "canonical_documents": {
     "project_status": "docs/research/PROJECT_STATUS.md",
     "workflow": "docs/research/AI_RESEARCH_WORKFLOW.md",
@@ -60,9 +60,8 @@
     }
   ],
   "next_actions": [
-    "Complete the 27 registered Lunar arms on local RTX 4060 and 27 registered Minecart arms on Kaggle T4 using live quota and whole triplets.",
-    "Assemble full development evidence and the addendum's Holm families and nine-GPU-seed sensitivity. Keep the original hypothesis and negative findings in the record.",
-    "Run Gate 2 before final-test access. Keep novelty unresolved pending broader primary-source comparison."
+    "Respond to journal reviews; do not re-run the final test.",
+    "On acceptance, archive the supplementary material with a DOI and link it here."
   ],
-  "last_session_summary": "Six GPU pilot arms and both development evaluations verified. Applied Claude's pre-scaling decisions in the Stage-1A post-pilot analysis addendum. The executable v1.4 protocol and final-test firewall govern the remaining 54 authorized arms."
+  "last_session_summary": "Stage 1A is complete: all 60 paired GPU arms, the development evaluation and the frozen blind analysis are recorded (research/evidence/stage1a_gpu_dev_v1.json, stage1a_blind_analysis_v1.json). The final test was run once with a locked script after every analysis decision was frozen. The paper reporting Stage 1A and the preregistered Fruit Tree follow-up (Study 2) is under submission to Machine Learning via the ECML PKDD 2027 Journal Track; the final-test script and output and Study 2 ship as supplementary material. The roadmap phases below phase-4 record the earlier course-project plan and are kept as history."
 }

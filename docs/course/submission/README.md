@@ -5,7 +5,7 @@ Course: **FPTU-AI1906-REL301m-HK12627**. Group number: **2**.
 Project title: **Hard, Uncertain, or Learnable? A Controlled Study of Preference
 Allocation in Preference-Conditioned MORL**.
 
-[Download the assessed ZIP](REL301m_Group2_Submission.zip) (**6,617,031 bytes**, below
+Download the assessed ZIP (not included in this repository) (**6,617,031 bytes**, below
 the decimal 10,000,000-byte limit) contains:
 
 | File | Content |
@@ -15,7 +15,7 @@ the decimal 10,000,000-byte limit) contains:
 | `REL301m_Demo.mp4` | 4:24 narrated application demonstration, 1280x720 H.264, AAC mono. Picture/audio content is retained; a light peak limiter prevents clipping introduced during mono conversion. |
 | `README.txt`, `MANIFEST.json` | Reading order, source link and per-file SHA-256 hashes. |
 
-The [original narrated 1080p MP4](../media/REL301m_Narrated_Demo.mp4) is copied
+The original narrated 1080p MP4 (not included in this repository) is copied
 byte-for-byte from the supplied recording and linked in the root README. The
 source recording in Downloads remains unchanged. The unrelated meeting recording
 was not included. No generated voice, fabricated gameplay or new research run.
@@ -24,8 +24,8 @@ was not included. No generated voice, fabricated gameplay or new research run.
 
 - Report: [LaTeX entry point](../../../paper/REL301m/main.tex) and
   [English build guide](../../../paper/REL301m/BUILD_ENGLISH.md).
-- Slides: [English content JSON](../presentation/submission-en.json),
-  [browser-editable source HTML](../presentation/submission-en.html) and
+- Slides: English content JSON (not included in this repository),
+  browser-editable source HTML (not included in this repository) and
   [exporter](../../../scripts/build_course_submission_slides.cjs).
 - Original team slide HTML and all preexisting user edits are preserved.
 - Package assembly: [standard-library ZIP builder](../../../scripts/assemble_course_submission.py).

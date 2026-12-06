@@ -18,8 +18,8 @@ been translated.
 | Understand the report source | [Report README](../paper/REL301m/README.md) |
 | Use the English demo | [Demo user guide](../demo/interactive/README_EN.md) |
 | Inspect the active UI | [English HTML](../demo/interactive/index.html), [HTML guide](../demo/interactive/guide.html) |
-| Explain the project and terminology | [Team guide](course/presentation/TEAM_GUIDE_EN.md) |
-| Find supporting presentation resources | [Presentation index](course/presentation/README.md) |
+| Explain the project and terminology | Team guide (not included in this repository) |
+| Find supporting presentation resources | Presentation index (not included in this repository) |
 | Follow collaboration/review policy | [Git workflow](GIT_WORKFLOW.md) |
 | Understand the native monitor | [Monitor README](../monitor/README.md) |
 | Navigate retained records | [Archive index](archive/README.md) |

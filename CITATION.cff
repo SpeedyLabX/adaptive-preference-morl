@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Preference-Conditioned Multi-Objective Reinforcement Learning (Adaptive Preference MORL)"
+title: "When Does Boundary Preference Sampling Help On-Policy Multi-Objective Reinforcement Learning? Code and Evidence"
 message: "If you use this codebase, protocols, or recorded evidence in your research, please cite this repository."
 type: software
 authors:
@@ -22,7 +22,7 @@ keywords:
   - multi-objective reinforcement learning
   - preference-conditioned policies
   - preference sampling
-  - curriculum learning
-  - PCQN
+  - frozen analysis plan
+  - controlled comparison
   - PPO
   - reproducible ML

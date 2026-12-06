@@ -17,7 +17,14 @@ The machine-readable source is `research/roadmap.json`; this document explains h
 
 ## Current gate
 
-**Active Q1 / RLC 2027 Stage-1A Track (2026-11-29):** Authoritative executable
+**Stage 1A complete; paper under submission (2026-12-07).** The development
+sweep, frozen blind analysis and a one-shot final test are done, and the paper is
+under submission to *Machine Learning* (ECML PKDD 2027 Journal Track) in place of
+the RLJ/RLC plan below. The phase table above records the earlier course-project
+plan; Stage 1A is tracked in `research/experiments/registry.json` and
+`research/claims.json`. The previous gate text is kept below as history.
+
+**Previous gate (superseded):** **Active Q1 / RLC 2027 Stage-1A Track (2026-11-29):** Authoritative executable
 spec is `configs/protocols/stage1_simplex_face_exposure_v1.json` (`v1.4`,
 `gate1b_verdict: PASS`) under `docs/research/Q1_RESEARCH_BLUEPRINT.md`.
 Completed and frozen with `final_test_steps = 0`: (1) Week-1 full-text

@@ -99,15 +99,15 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 The same directory can be opened in the Codex LaTeX editor. `main.pdf` is the generated presentation copy; build intermediates should not be committed.
 The report keeps English from the supplied template. The user confirmed reuse
-of the SLP roster excluding Vo Tan Phat, ordered Huynh Quoc Viet (SE194225),
-Le Nguyen Gia Hung (SE194127), Ngo Hoai Nam (SE194190). Lecturer is displayed
+of the SLP roster excluding Vo Tan Phat, ordered Huynh Quoc Viet,
+Le Nguyen Gia Hung, Ngo Hoai Nam. Lecturer is displayed
 as the user-supplied "Nam Lưu"; a longer full name has not been verified.
 
 ## Cleanup and recovery
 
 The original folder contents, including the embedded `multi-instrument-amt/.git` repository, old PDF, music-transcription chapters, YOLO images and build caches, were moved intact to:
 
-`/home/hei/.local/share/rel301m-paper-backups/2026-10-17-original/`
+a private local backup outside this repository.
 
 The report reuses only the three FPT branding images from the original template: cover logo, gray watermark and orange campus footer. No old data was permanently erased. Do not move the embedded unrelated repository back into the research project.
 The report adds no training, protocol mutation, checkpoint lock or final-test access.

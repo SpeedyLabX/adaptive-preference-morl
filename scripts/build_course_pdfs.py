@@ -182,9 +182,9 @@ def build_report(style: dict) -> None:
         table(
             [
                 ["Sinh viên", "Mã sinh viên"],
-                ["Huynh Quoc Viet", "SE194225"],
-                ["Le Nguyen Gia Hung", "SE194127"],
-                ["Ngo Hoai Nam", "SE194190"],
+                ["Huynh Quoc Viet", "[redacted]"],
+                ["Le Nguyen Gia Hung", "[redacted]"],
+                ["Ngo Hoai Nam", "[redacted]"],
             ],
             doc.width,
             style,

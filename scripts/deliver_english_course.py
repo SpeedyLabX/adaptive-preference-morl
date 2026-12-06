@@ -13,7 +13,7 @@ def main() -> None:
     desktop = (
         Path(os.environ.get("USERPROFILE", str(Path.home()))) / "OneDrive/Desktop"
         if os.name == "nt"
-        else Path("/mnt/c/Users/ghcoo/OneDrive/Desktop")
+        else Path(os.environ.get("COURSE_DELIVERY_DESKTOP", str(Path.home() / "Desktop")))
     )
     destination = desktop / "REL301m_Final_Defense/English_Submission_20261112"
     if destination.exists():

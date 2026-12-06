@@ -172,7 +172,7 @@
       "novelty_confidence": "medium",
       "falsifier": "Paired-seed Stage-1A evidence showing no Holm-adjusted (k=3) reduction in argmax non-vertex face-cap regret vs Uniform within the strict 95% CI >= -1.5% shifted interior-utility retention margin, within-environment fruit-tree d-subset scaling failing to show a positive OLS slope beta_d > 0 across d in {3,4,5,6} (one-sided permutation p >= 0.05), or Dirichlet(alpha=0.25) sparse-prior control matching/beating fixed face-balanced exposure.",
       "differentiating_experiment": "Frozen Stage-1A protocol (configs/protocols/stage1_simplex_face_exposure_v1.json, Gate-1B PASS): 10-12 matched-hardware paired seeds on fruit-tree-v0 (d=6 + d in {3,4,5} subsets), Minecart (d=3), and full-simplex Lunar (d=4), contrasting Fixed Face-Balanced vs Uniform and static Dirichlet(0.25) sparse prior with 21 frozen vertex-specialist anchors.",
-      "allowed_wording": "Gate-1B PASS; Stage-1A CPU exact-oracle dev suite (146 runs, final_test_steps=0) and 21/21 Stage-1A GPU vertex anchors are complete and frozen; 60 Stage-1A paired GPU arm runs (Minecart + Lunar) are queued next, so publication-level Stage-1A conclusions remain pending Gate 2 and final-test evaluation.",
+      "allowed_wording": "Stage 1A is complete (development sweep, frozen blind analysis, and a one-shot final test). Results are reported in the submitted manuscript: a supported benefit of Fixed Face-Balanced over Uniform on Fruit Tree d=6, inconclusive results on Minecart and MO-Lunar-Lander and against Dirichlet(0.25), and no cross-benchmark claim.",
       "updated_at": "2026-11-29T16:43:57+00:00"
     }
   ]

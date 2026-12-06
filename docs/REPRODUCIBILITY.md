@@ -1,5 +1,45 @@
 # Runtime, reproduction and demo boundaries
 
+## Stage 1A paper: what can be reproduced from this repository
+
+There are three levels, from cheapest to most expensive:
+
+1. **Tests and analysis replay (no checkpoints, a few minutes on a CPU).** Create a Python
+   3.11 environment from `requirements.txt` (direct pins) or `requirements-stage1a-lock.txt`
+   (the exact environment used for verification: Python 3.11.18, Linux, CPU), then run:
+
+   ```bash
+   python -m pytest -q tests/test_simplex_metrics.py tests/test_fruit_tree_oracle.py \
+     tests/test_stage1_protocol.py tests/test_stage1a_gpu_pipeline.py \
+     research/analysis/stage1a_blind/test_blind_analysis.py
+   python research/analysis/stage1a_blind/run_blind_analysis.py \
+     --gpu research/evidence/stage1a_gpu_dev_v1.json \
+     --gpu-sha256 f8449b7f1495035f3a9f228ff5a5ccb45985dfb2e8f378e32fc86d01fa323502 \
+     --out stage1a_blind_analysis_replay.json
+   cmp stage1a_blind_analysis_replay.json research/evidence/stage1a_blind_analysis_v1.json
+   ```
+
+   The 61 tests pass, and the replay reproduces the recorded analysis byte for byte (verified
+   from a fresh clone on 7 December 2026). `run_blind_analysis.py` checks the frozen
+   `blind_analysis.py` against `FREEZE_CANDIDATE.sha256` and runs it unchanged from any clone
+   location; see `research/analysis/stage1a_blind/portable.py`.
+2. **CPU training (Fruit Tree and Deep Sea Treasure).** `scripts/run_stage1a_cpu_suite.py`
+   reruns the 146-run exact-oracle suite from the frozen protocol. It refuses to run unless the
+   protocol is authorized and evaluates development splits only.
+3. **GPU training and re-evaluation (Minecart and MO-Lunar-Lander).** The run recipes are in
+   `configs/recipes/stage1a/`. `scripts/run_stage1a_gpu_queue.py` dispatches them through the
+   authors' separate `hei-research` job runner (set `HEI_RESEARCH_BIN`), which is not part of
+   this repository; `scripts/run_stage1a_gpu_job.py` and
+   `scripts/run_stage1a_minecart_kaggle.py` run single arms directly.
+   `scripts/evaluate_stage1a_gpu_dev.py` needs the trained checkpoints and their receipts,
+   which are not published because of their size; their SHA-256 hashes are recorded in the
+   evidence files.
+
+The locked final-test script and its output, and the Study 2 materials, accompany the paper as
+supplementary material.
+
+The rest of this page covers the earlier course project.
+
 ## Supported research runtime
 
 The project targets Python 3.11 (`.python-version`, `pyproject.toml`). Use the

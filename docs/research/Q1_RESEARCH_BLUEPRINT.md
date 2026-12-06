@@ -1,5 +1,9 @@
 # Q1 / Top-Conference Research Blueprint (Week-1 Gated)
 
+> **Superseded (7 December 2026).** Stage 1A is complete, including a one-shot final test, and the
+> paper is under submission to *Machine Learning* through the ECML PKDD 2027 Journal Track instead of
+> the venues planned in Section 1. This blueprint is kept unchanged as the planning record.
+
 **Repository:** `SpeedyLabX/adaptive-preference-morl`
 **Synthesized from:** 3-model adversarial debate + final GO/NO-GO audit (Antigravity + Claude Code + Codex CLI, 2026-11-27)
 **Status (updated 2026-11-29):** **Week-1 Gate & Gate-1B PASSED -> Stage-1A CPU Exact-Oracle Suite (146/146) & GPU Vertex Anchors (21/21) COMPLETE & FROZEN -> Ready for Stage-1A Phase-2 Paired GPU Arms (60 runs, starting with 1 pilot triplet per env); `final_test_steps = 0` locked until Gate 2.**

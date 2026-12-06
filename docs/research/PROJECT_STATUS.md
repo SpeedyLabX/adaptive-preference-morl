@@ -1,3 +1,13 @@
+Stage 1A Complete; Paper Under Submission (7 December 2026):
+All 60 paired GPU arms, the development evaluation and the frozen blind
+analysis are recorded in `research/evidence/stage1a_gpu_dev_v1.json` and
+`research/evidence/stage1a_blind_analysis_v1.json`. The final test was run once,
+with a locked script, after every analysis decision was frozen. The paper
+reporting Stage 1A and a preregistered Fruit Tree follow-up (Study 2) is under
+submission to *Machine Learning* through the ECML PKDD 2027 Journal Track; the
+final-test script and output and Study 2 accompany it as supplementary material.
+The entries below are the dated history and are kept unchanged.
+
 Stage-1A Phase-2 Pre-Scaling Review (29 November 2026):
 All six GPU pilot runs and both development evaluations verified. Both
 triplets met the 2-hour compute budget and recorded zero final-test steps.

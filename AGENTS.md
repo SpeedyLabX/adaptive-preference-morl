@@ -14,7 +14,7 @@ Before editing any file or launching compute:
    python3 scripts/research_harness.py status
    python3 scripts/research_harness.py roadmap list
    ```
-2. Read `docs/research/Q1_RESEARCH_BLUEPRINT.md` — this is the **locked 2-stage research strategy** (Stage 1: **RLC 2027** conference paper; Stage 2: **IEEE TNNLS** JCR Q1 journal extension).
+2. Read `docs/research/Q1_RESEARCH_BLUEPRINT.md` for the original 2-stage strategy. **Superseded on venue (2026-12-07):** Stage 1A is complete and the paper is under submission to *Machine Learning* through the ECML PKDD 2027 Journal Track instead of RLC 2027; the final test has been run once and must never be re-run.
 3. Read `docs/research/PROJECT_STATUS.md`, `docs/research/ROADMAP.md`, and `README.md` for the latest verified empirical state and active phase gate.
 4. For codebase/architecture questions, **query `graphify-out/graph.json` first** (when present locally) before brute-force grepping across files.
 5. If changing protocols, metrics, or claims, also read `docs/ARCHITECTURE.md`, `research/claims.json`, and the relevant JSON in `configs/protocols/`.
