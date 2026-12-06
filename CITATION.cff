@@ -3,13 +3,13 @@ title: "Preference-Conditioned Multi-Objective Reinforcement Learning (Adaptive 
 message: "If you use this codebase, protocols, or recorded evidence in your research, please cite this repository."
 type: software
 authors:
+  - family-names: "Nguyen Le"
+    given-names: "Gia-Hung"
+    alias: "hei1sme"
+    affiliation: "SpeedyLabX, FPT University"
   - family-names: "Huynh"
     given-names: "Quoc Viet"
     alias: "Am2uocVi3t"
-    affiliation: "SpeedyLabX, FPT University"
-  - family-names: "Le"
-    given-names: "Nguyen Gia Hung"
-    alias: "hei1sme"
     affiliation: "SpeedyLabX, FPT University"
   - family-names: "Ngo"
     given-names: "Hoai Nam"
@@ -21,6 +21,7 @@ license: MIT
 keywords:
   - multi-objective reinforcement learning
   - preference-conditioned policies
+  - preference sampling
   - curriculum learning
   - PCQN
   - PPO

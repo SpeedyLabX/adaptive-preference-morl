@@ -6,14 +6,16 @@
 
 A reproducible multi-objective reinforcement learning (MORL) research repository from
 **[SpeedyLabX](https://github.com/SpeedyLabX)** studying preference-conditioned policies on
-**Minecart** (`minecart-v0`) and **MO-LunarLander** (`mo-lunar-lander-v3`). Policies receive
-both an environment observation and a preference vector `w`, enabling a single network to
-represent trade-offs across competing objectives.
+**Fruit Tree** (`fruit-tree-v0`), **Minecart** (`minecart-v0`) and **MO-LunarLander**
+(`mo-lunar-lander-v3`). Policies receive both an environment observation and a preference
+vector `w`, enabling a single network to represent trade-offs across competing objectives.
 
-The repository provides PCQN and PPO implementations, frozen experiment protocols,
-deterministic evaluation and validation-audit pipelines, versioned negative and positive
-empirical evidence, an interactive inference demo, a native terminal training monitor, and
-a Git-native research harness.
+The current work is the Stage 1A study on boundary preference sampling for on-policy PPO,
+described in the next section. The repository also keeps the earlier course project it grew
+from: PCQN and PPO implementations, frozen experiment protocols, deterministic evaluation and
+validation-audit pipelines, versioned negative and positive empirical evidence, an
+interactive inference demo, a native terminal training monitor, and a Git-native research
+harness.
 
 ## Paper: Boundary Preference Sampling (Stage 1A)
 
@@ -24,6 +26,9 @@ three static preference-sampling laws (Uniform Dirichlet, sparse Dirichlet(0.25)
 Face-Balanced mixture with 25% exact-vertex and 25% sparse-face episodes) inside one PPO
 learner, at matched budgets with paired seeds, on **Fruit Tree** (`fruit-tree-v0`, d = 3 to 6,
 exact oracle), **Minecart** (d = 3) and **MO-LunarLander** (d = 4).
+
+**Authors:** Gia-Hung Nguyen Le (lead and corresponding author), Quoc Viet Huynh, and
+Hoai Nam Ngo, FPT University, Ho Chi Minh City.
 
 | What | Where |
 |---|---|
@@ -54,9 +59,11 @@ python -m pytest -q tests/test_simplex_metrics.py tests/test_fruit_tree_oracle.p
 The sections below describe the earlier course-project work (PCQN and PPO confirmation on
 Minecart and MO-LunarLander) that this repository grew from.
 
-## Research Scope & Scientific Boundaries
+## Earlier Work: Course Project
 
-The original research question investigates adaptive preference allocation toward hard,
+### Scope & Scientific Boundaries
+
+The original research question investigated adaptive preference allocation toward hard,
 uncertain, or learnable preference regions. We explicitly maintain the following scientific
 boundaries:
 
@@ -66,13 +73,14 @@ boundaries:
 - **On-policy PPO confirmation is bounded.** Prospective multi-seed PPO runs pass their
   predeclared nominal task gates on both environments, but do not establish universal
   arbitrary-preference competence, dynamics robustness, or adaptive-allocation superiority.
-- **Final-test firewall remains intact.** Phase 4 is active; final-test splits are never
-  used for tuning, normalization, reference-point calibration, or checkpoint selection.
+- **Final-test firewall remains intact.** Final-test splits are never used for tuning,
+  normalization, reference-point calibration, or checkpoint selection. The Stage 1A final
+  test was run once, with a locked script, after every analysis decision was frozen.
 - **Raw provenance is preserved.** Reported results retain raw and discounted vector
   returns, protocol/checkpoint SHA-256 hashes, seeds, and separated training/evaluation
   budgets.
 
-## Recorded Empirical Evidence
+### Recorded Course-Project Evidence
 
 All entries below are existing development/validation records (no final-test access):
 
@@ -82,7 +90,7 @@ All entries below are existing development/validation records (no final-test acc
 | **MO-LunarLander PPO Confirmation** | 2 fresh training seeds, 4M interactions/seed (8M total) | Every seed achieved `10/10` native helipad landings at the trained preference `[0.7, 0.1, 0.1, 0.1]` in both inference modes. | [Results & limits](docs/research/LUNAR_CONFIRMATION_RESULTS_20261103.md), [raw JSON](research/evidence/lunar_onpolicy_confirmation_v1.json) |
 | **PCQN & Minecart Remediation (v1, v2, F1, P2)** | Multi-seed off-policy PCQN, PER, F1 success-replay, and P2 relabel/loss studies | Predeclared task qualification gates failed; full negative evidence and root-cause diagnostics are retained. | [Project status](docs/research/PROJECT_STATUS.md), [F1 receipt](research/qualification/minecart_pcqn_replay_f1.json) |
 
-## Architecture & Key Components
+### Architecture & Key Components
 
 ![Implemented training, evaluation, and inference paths](docs/assets/architecture.svg)
 
@@ -105,9 +113,9 @@ src/          Core library: models, replay, curriculum, envs, evaluation, demo, 
 scripts/      Training, evaluation, calibration, qualification, audit, and report-build CLIs
 configs/      Algorithm configs, frozen protocols, dynamics shifts, and experiment plans
 tests/        Unit, invariant, recovery, demo, and provenance test suite
-research/     Claims, experiment registry, literature metadata, evidence, and qualification receipts
+research/     Claims, experiment registry, literature metadata, evidence, blind analysis, and qualification receipts
 docs/         Architecture contracts, research reports, reproducibility guide, and diagrams
-paper/        Editable LaTeX manuscript source and generated data figures
+paper/        LaTeX source of the earlier course report (the Stage 1A manuscript is not in this repository)
 demo/         Local two-panel interactive inference frontend (HTML/CSS/JS Canvas)
 monitor/      Native Rich terminal monitor and optional local web viewer
 ```
@@ -171,12 +179,20 @@ python scripts/evaluate.py   --model-path artifacts/local-smoke/uniform-pcqn_mo-
   audited policy weights available locally, launch the read-only inference server via
   `demo/interactive/launch.py --port 8765` and open `http://127.0.0.1:8765`. See
   [demo/interactive/README_EN.md](demo/interactive/README_EN.md).
-- **LaTeX Report:** Editable manuscript source lives in [paper/REL301m/main.tex](paper/REL301m/main.tex);
+- **Course Report (LaTeX):** Editable source of the earlier course report lives in [paper/REL301m/main.tex](paper/REL301m/main.tex);
   build instructions are in [paper/REL301m/BUILD_ENGLISH.md](paper/REL301m/BUILD_ENGLISH.md).
 
 ## Contributors & Acknowledgments
 
-Developed as a research project under **[SpeedyLabX](https://github.com/SpeedyLabX)** (FPT University):
+Developed as a research project under **[SpeedyLabX](https://github.com/SpeedyLabX)** (FPT University).
+
+**Stage 1A paper authors:**
+
+- **Gia-Hung Nguyen Le** ([@hei1sme](https://github.com/hei1sme)) — Lead and corresponding author
+- **Quoc Viet Huynh** ([@Am2uocVi3t](https://github.com/Am2uocVi3t)) — Co-author
+- **Hoai Nam Ngo** ([@justHman](https://github.com/justHman)) — Co-author
+
+**Course-project team:**
 
 - **Huynh Quoc Viet** ([@Am2uocVi3t](https://github.com/Am2uocVi3t)) — Team Lead, Research & Algorithm Design
 - **Le Nguyen Gia Hung** ([@hei1sme](https://github.com/hei1sme)) — Architecture, Interactive Demo & Systems
@@ -190,7 +206,7 @@ If you build on this codebase, frozen protocols, or empirical evidence, please c
 
 ```bibtex
 @software{speedylabx2026adaptive_morl,
-  author       = {Huynh, Quoc Viet and Le, Nguyen Gia Hung and Ngo, Hoai Nam},
+  author       = {Nguyen Le, Gia-Hung and Huynh, Quoc Viet and Ngo, Hoai Nam},
   title        = {Adaptive Preference-Conditioned Multi-Objective Reinforcement Learning},
   year         = {2026},
   publisher    = {SpeedyLabX},
