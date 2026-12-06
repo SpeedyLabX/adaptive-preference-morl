@@ -72,8 +72,8 @@ cmp stage1a_blind_analysis_replay.json research/evidence/stage1a_blind_analysis_
 
 The 61 tests pass, and the replay matches the recorded analysis byte for byte; both were
 verified from a fresh clone on 7 December 2026 with the environment in
-`requirements-stage1a-lock.txt` (Python 3.11.18). Re-training the arms from the recipes needs no
-checkpoints, only compute. Re-evaluating the original GPU arms needs their trained checkpoints,
+`requirements-stage1a-lock.txt` (Python 3.11.18). Re-training an arm with the direct runners needs only
+compute (the original queue also checks the frozen anchor checkpoints). Re-evaluating the original GPU arms needs their trained checkpoints,
 which are not published because of their size; see
 [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for what each level of reproduction needs.
 
