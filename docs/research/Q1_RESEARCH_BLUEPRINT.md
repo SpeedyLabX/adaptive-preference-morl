@@ -2,13 +2,14 @@
 
 **Repository:** `SpeedyLabX/adaptive-preference-morl`
 **Synthesized from:** 3-model adversarial debate + final GO/NO-GO audit (Antigravity + Claude Code + Codex CLI, 2026-11-27)
-**Status:** **GO for Week-1 Pilot & Literature Gate; NO-GO for large sweeps until Week-1 STOP/PIVOT gate passes**
+**Status (updated 2026-11-29):** **Week-1 Gate & Gate-1B PASSED -> Stage-1A CPU Exact-Oracle Suite (146/146) & GPU Vertex Anchors (21/21) COMPLETE & FROZEN -> Ready for Stage-1A Phase-2 Paired GPU Arms (60 runs, starting with 1 pilot triplet per env); `final_test_steps = 0` locked until Gate 2.**
+**Executable Protocol:** `configs/protocols/stage1_simplex_face_exposure_v1.json` (`v1.4-pre-arm-anchor-audit-addendum`, commit `124a690`).
 
 ---
 
 ## 1. Target Venues (2-Stage Publication Plan)
 
-1. **Stage 1 — Top Conference: RLC 2027** *(Reinforcement Learning Conference; stretch: NeurIPS 2027)*
+1. **Stage 1 — RLJ and RLC 2027:** Rolling submission to [Reinforcement Learning Journal](https://rlj.org/submit). [RLC 2027](https://rl-conference.cc/2027/index.html) presentation requires acceptance by May 1, 2027. Stretch venue: NeurIPS 2027, subject to submission policies.
 2. **Stage 2 — JCR Q1 Journal Extension: IEEE TNNLS** *(JCR Q1, MORL theory + empirical work + generous appendices)*
 
 ---
@@ -17,6 +18,8 @@
 
 ### Primary Hypothesis (Stage 1)
 > **Does fixed on-policy simplex-face exposure reduce deployed face-cap regret as objective dimension $d \ge 3$ grows, while preserving interior utility?**
+
+The question above records the original hypothesis. The [post-pilot analysis addendum](STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md) records the development scaling result and bounds the prospective paper claims to named sampler comparisons.
 
 - Hold the on-policy learner fixed (faithful raw-utility-preserving scalarization, **no hindsight relabeling**) and test the primary contrast: **Uniform vs. Fixed Face-Balanced** exposure across $d \in \{3, 4, 6\}$.
 - **Staged expansion:** Expand to **Compute-Matched Random** and **Adaptive Face-Balanced** *only if* the Week-1 multi-seed pilot justifies it. Claim adaptive benefit only if Adaptive beats **both** Fixed Face-Balanced and Compute-Matched Random at matched budgets.
@@ -54,12 +57,11 @@
 
 ## 4. Multi-Agent Quota-Smart Allocation (Inside Orca)
 
-- **Antigravity (`agy` CLI) — ~85–90%:** Default **`gemini-4-neon-medium`** (`agy --model gemini-4-neon-medium`); escalate via `/model` to `high` only for isolated proof/protocol/writing turns (`xhigh` only if stuck).
-- **Claude Code (`claude`) — Fixed at Claude Opus 5.5 (3 short read-only calls total):**
-  1. Gate 1 (Pre-Sweep Protocol Audit) — *Human fallback:* if the courtesy account is unavailable, `@hei1sme` + `@Am2uocVi3t` complete the Gate-1 checklist manually using `CLAUDE.md` criteria.
-  2. Gate 2 (Post-Sweep Claim & Integrity Audit).
-  3. Gate 3 (Pre-Submission Reviewer-2 Kill-Argument).
-- **Codex CLI (`codex`) — Tactical Reserve (`gpt-6.2-sol`, read-only):** Check quota first; use only for stubborn PyTorch/CUDA bugs or targeted algebra checks.
+- **Antigravity (`agy` CLI) — ~65–75%:** Default **`gemini-4-neon-medium`** (`agy --model gemini-4-neon-medium`); escalate via `/model` to `high` for hard proof/protocol/writing turns (`xhigh` only if stuck).
+- **Claude Code (`claude`) — Fixed at Claude Opus 5.5 (~20–30% share, read-only default except delegated LaTeX edits):**
+  1. **3 Irreversible Scientific Gates:** Gate 1 (Pre-Sweep Protocol, Novelty & Code Audit), Gate 2 (Post-Sweep Claim & Integrity Audit), Gate 3 (Pre-Submission Reviewer-2 Kill-Argument). *Human fallback:* if unavailable, `@hei1sme` + `@Am2uocVi3t` complete Gate 1 manually using `CLAUDE.md` criteria.
+  2. **Ongoing scientific work:** Scientific code review (metrics/oracles/PPO), theory proof checks, and LaTeX drafting/polishing (keep prompts targeted to 2–6 explicit files).
+- **Codex CLI (`codex`) — Tactical Reserve (`gpt-6.2-sol`, ~0–5%, read-only):** Check quota first; use only for stubborn PyTorch/CUDA bugs or targeted algebraic/proof cross-checks.
 
 ---
 

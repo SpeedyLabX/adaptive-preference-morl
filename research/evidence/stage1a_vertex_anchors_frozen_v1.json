@@ -1,0 +1,1670 @@
+{
+  "schema_version": 1,
+  "artifact_id": "stage1a_vertex_anchors_frozen_v1",
+  "frozen_at_utc": "2026-11-29T02:57:28.548215+00:00",
+  "protocol_id": "stage1-simplex-face-exposure-v1",
+  "protocol_revision": "v1.4-pre-arm-anchor-audit-addendum",
+  "protocol_sha256": "9be331de428e502b5d88ee6a7209cb13079cb43abaeedc795f5f8b26850c18d0",
+  "total_anchors": 21,
+  "final_test_steps": 0,
+  "reference_aggregation_rule": {
+    "definition": "U_ref(w) = max_{p in F_ref} w^T p over the Pareto-pruned union of all frozen anchors for the benchmark (+ frozen Minecart reference front on minecart-v0), identical across all arms.",
+    "inference_mode_matching": "Evaluate F_ref in the matched inference mode (argmax primary, sampled secondary).",
+    "arm_episode_alignment": "Training-time anchor_dev_eval used 5 fixed diagnostic seeds [20269901..20269905]; Phase-2 evaluation re-evaluates all 21 frozen anchor checkpoints on the exact arm evaluation episodes (episodes_per_preference=3, development_seed).",
+    "reporting_label": "best frozen anchor (never oracle)"
+  },
+  "per_environment": {
+    "minecart-v0": {
+      "reward_dim": 3,
+      "expected_anchors": 9,
+      "completed_anchors": 9,
+      "vertices": {
+        "vertex_0": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              1.1656231951709302,
+              0.10578906134324835,
+              -1.058259088881096
+            ],
+            [
+              1.1656231951709302,
+              0.10578906134324835,
+              -1.058259088881096
+            ],
+            [
+              1.1656231951709302,
+              0.10578906134324835,
+              -1.058259088881096
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              1.156430993905038,
+              0.10483539297841393,
+              -1.1275190167392242
+            ],
+            [
+              1.1396805321213974,
+              0.10194118629032622,
+              -1.1119237831922795
+            ],
+            [
+              1.1351840414756307,
+              0.10167460108323259,
+              -1.1364042542295465
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            1.1656231951709302,
+            0.10578906134324835,
+            -1.058259088881096
+          ],
+          "argmax_best_vertex_utility": 1.1656231951709302
+        },
+        "vertex_1": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              0.1177917291125,
+              1.1536205469787149,
+              -1.058259088881096
+            ],
+            [
+              0.1177917291125,
+              1.1536205469787149,
+              -1.058259088881096
+            ],
+            [
+              0.1177917291125,
+              1.1536205469787149,
+              -1.058259088881096
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              0.11677514918748932,
+              1.1420244627168488,
+              -1.1129454903937699
+            ],
+            [
+              0.11556811738635982,
+              1.1309194175246258,
+              -1.2278763036536888
+            ],
+            [
+              0.11700370697109974,
+              1.1468055235934462,
+              -1.0787574655647316
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            0.11779172911249998,
+            1.1536205469787149,
+            -1.058259088881096
+          ],
+          "argmax_best_vertex_utility": 1.1536205469787149
+        },
+        "vertex_2": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              0.0,
+              0.0,
+              -0.23937084344562537
+            ],
+            [
+              0.0,
+              0.0,
+              -0.23937084344562537
+            ],
+            [
+              0.0,
+              0.0,
+              -0.23937084344562537
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              0.0,
+              0.0,
+              -0.28049642474360914
+            ],
+            [
+              0.0,
+              0.0,
+              -0.30135750868999633
+            ],
+            [
+              0.0,
+              0.0,
+              -0.2917193551123142
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            0.0,
+            0.0,
+            -0.23937084344562534
+          ],
+          "argmax_best_vertex_utility": -0.23937084344562537
+        }
+      }
+    },
+    "mo-lunar-lander-v3": {
+      "reward_dim": 4,
+      "expected_anchors": 12,
+      "completed_anchors": 12,
+      "vertices": {
+        "vertex_0": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              0.3581769969797521,
+              0.8225716259715734,
+              -0.5399928500059631,
+              -0.7739919773280045
+            ],
+            [
+              0.004013331234561959,
+              0.18271269107816474,
+              -0.9358377946774276,
+              -1.3798220076614869
+            ],
+            [
+              -4.398687184231333e-05,
+              0.04117875303933236,
+              -0.9544018116054606,
+              -0.23290585571327113
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              0.3476365928613621,
+              0.8234049929501044,
+              -0.5178656782362042,
+              -0.9248948245119571
+            ],
+            [
+              0.006359726372600118,
+              0.20186709419762877,
+              -0.9386732753692606,
+              -1.309846288958174
+            ],
+            [
+              0.0,
+              0.09358460465877841,
+              -0.9579100082446621,
+              -0.25230006729921867
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            0.12071544711415723,
+            0.3488210233630235,
+            -0.8100774854296171,
+            -0.7955732802342541
+          ],
+          "argmax_best_vertex_utility": 0.3581769969797521
+        },
+        "vertex_1": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              0.34285071338774753,
+              0.82829781148099,
+              -0.586318433114596,
+              -0.8133080586790378
+            ],
+            [
+              0.013703991415137113,
+              0.8123348923946395,
+              -0.562055547395788,
+              -1.3255214366732146
+            ],
+            [
+              -0.7293556895708133,
+              0.7449717506303045,
+              -0.24452878555513066,
+              -1.0641379431587918
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              0.2749036842281297,
+              0.8381734485790645,
+              -0.5358172109922561,
+              -1.0159310285076497
+            ],
+            [
+              -0.3364551445272431,
+              0.7803880824897578,
+              -0.5359280120113568,
+              -1.227524399479434
+            ],
+            [
+              -0.7340165625171475,
+              0.8446716609466449,
+              -0.23174448959851404,
+              -1.1589887603766356
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            -0.12426699492264288,
+            0.7952014848353114,
+            -0.46430092202183815,
+            -1.0676558128370148
+          ],
+          "argmax_best_vertex_utility": 0.82829781148099
+        },
+        "vertex_2": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              -0.9054687155571418,
+              -1.4527977721367153,
+              0.0,
+              -1.622567809119137
+            ],
+            [
+              -0.9202517867987237,
+              0.32446635642150035,
+              0.0,
+              -1.3657719360251779
+            ],
+            [
+              -0.9056367331854407,
+              -0.08889994531380069,
+              0.0,
+              -1.3839952134671265
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              -0.9163478121866857,
+              -1.7347353789443036,
+              0.0,
+              -1.499109458418967
+            ],
+            [
+              -0.9202517867987237,
+              0.30834345120578865,
+              0.0,
+              -1.3264333768608993
+            ],
+            [
+              -0.8584763393329876,
+              0.08839587136687188,
+              0.0,
+              -1.4386675156798607
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            -0.910452411847102,
+            -0.40574378700967184,
+            0.0,
+            -1.4574449862038137
+          ],
+          "argmax_best_vertex_utility": 0.0
+        },
+        "vertex_3": {
+          "completed": 3,
+          "expected": 3,
+          "argmax_scaled_discounted_returns": [
+            [
+              -0.6480570144879598,
+              -0.43515194190114703,
+              -0.4463660459812978,
+              0.0
+            ],
+            [
+              -0.46088220398561075,
+              -0.9666532148016236,
+              -0.7075354063072486,
+              0.0
+            ],
+            [
+              -0.49132904833344454,
+              -1.278376441477612,
+              -0.7538752981219933,
+              0.0
+            ]
+          ],
+          "sampled_scaled_discounted_returns": [
+            [
+              -0.45956445796286494,
+              -0.4227247637690005,
+              -0.5525903335476646,
+              0.0
+            ],
+            [
+              -0.4228236505845743,
+              -0.8576829208002904,
+              -0.6634637247745727,
+              0.0
+            ],
+            [
+              -0.4208980625608536,
+              -1.0935026339174176,
+              -0.7553451356659233,
+              0.0
+            ]
+          ],
+          "argmax_mean_scaled_return": [
+            -0.5334227556023384,
+            -0.8933938660601276,
+            -0.6359255834701799,
+            0.0
+          ],
+          "argmax_best_vertex_utility": 0.0
+        }
+      }
+    }
+  },
+  "anchors": [
+    {
+      "tag": "minecart-v0_anchor_vertex0_seed20269281",
+      "env_id": "minecart-v0",
+      "vertex_index": 0,
+      "seed": 20269281,
+      "hei_run_id": "EXP-C225BECD1653",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex0_seed20269281.pt",
+      "checkpoint_sha256": "a7ba2c637aad071e4a46924a5b0059ef2e81650c89ee76f7d5fffa9f5ad247c7",
+      "final_model_sha256": "01c678ceb5097b3e7d5477c669434b6af4716ff5b96b1e74269b02fcbd1f75f2",
+      "gpu_hours": 1.50851,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 0,
+        "preference": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 144,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              1.375191068649292,
+              0.1248089201748371,
+              -1.380000028759241
+            ],
+            "mean_scaled_discounted_return": [
+              1.1656231951709302,
+              0.10578906134324835,
+              -1.058259088881096
+            ],
+            "vertex_utility": 1.1656231951709302
+          },
+          "sampled": {
+            "mean_raw_return": [
+              1.375191068649292,
+              0.1248089201748371,
+              -1.4760000303387641
+            ],
+            "mean_scaled_discounted_return": [
+              1.156430993905038,
+              0.10483539297841393,
+              -1.1275190167392242
+            ],
+            "vertex_utility": 1.156430993905038
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex0_seed20269282",
+      "env_id": "minecart-v0",
+      "vertex_index": 0,
+      "seed": 20269282,
+      "hei_run_id": "EXP-02D6AE6B997C",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex0_seed20269282.pt",
+      "checkpoint_sha256": "01f0006ce9dd849aed45c15e434fc7e86d45a289ecc82f16ba155c98ca19287b",
+      "final_model_sha256": "c24d7b16bb7cf5923f5357cba671332f4fcb71a2f6ebafef438ce1647ff1a43f",
+      "gpu_hours": 1.63908,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 0,
+        "preference": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 152,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              1.375191068649292,
+              0.1248089201748371,
+              -1.380000028759241
+            ],
+            "mean_scaled_discounted_return": [
+              1.1656231951709302,
+              0.10578906134324835,
+              -1.058259088881096
+            ],
+            "vertex_utility": 1.1656231951709302
+          },
+          "sampled": {
+            "mean_raw_return": [
+              1.375191068649292,
+              0.1248089201748371,
+              -1.468000027537346
+            ],
+            "mean_scaled_discounted_return": [
+              1.1396805321213974,
+              0.10194118629032622,
+              -1.1119237831922795
+            ],
+            "vertex_utility": 1.1396805321213974
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex0_seed20269283",
+      "env_id": "minecart-v0",
+      "vertex_index": 0,
+      "seed": 20269283,
+      "hei_run_id": "EXP-192EE592D720",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex0_seed20269283.pt",
+      "checkpoint_sha256": "f53fba56e9d98b2b7492024018b0c22f706bcbdae4135277423b491c4d674c23",
+      "final_model_sha256": "f3b6268cd00f8ba8433fc717f10effa5e7c36b16b259a8fa5b3a758fe747c4d1",
+      "gpu_hours": 1.53741,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 0,
+        "preference": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 154,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              1.375191068649292,
+              0.1248089201748371,
+              -1.380000028759241
+            ],
+            "mean_scaled_discounted_return": [
+              1.1656231951709302,
+              0.10578906134324835,
+              -1.058259088881096
+            ],
+            "vertex_utility": 1.1656231951709302
+          },
+          "sampled": {
+            "mean_raw_return": [
+              1.375191068649292,
+              0.1248089201748371,
+              -1.496000026166439
+            ],
+            "mean_scaled_discounted_return": [
+              1.1351840414756307,
+              0.10167460108323259,
+              -1.1364042542295465
+            ],
+            "vertex_utility": 1.1351840414756307
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex1_seed20269281",
+      "env_id": "minecart-v0",
+      "vertex_index": 1,
+      "seed": 20269281,
+      "hei_run_id": "EXP-A7C2B2E02991",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex1_seed20269281.pt",
+      "checkpoint_sha256": "c6a5ba1bb7dbad8bed829226c04c2ede83ead3a719504ee5a9acb37e1a280faf",
+      "final_model_sha256": "589e067c9028e8d33fdc8a4e4b3cc6f3c2dd95af142f2833745bd03d808e84ed",
+      "gpu_hours": 1.64542,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 1,
+        "preference": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_eval_steps": 145,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              0.13896955251693727,
+              1.3610304594039917,
+              -1.380000028759241
+            ],
+            "mean_scaled_discounted_return": [
+              0.1177917291125,
+              1.1536205469787149,
+              -1.058259088881096
+            ],
+            "vertex_utility": 1.1536205469787149
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.13896955251693727,
+              1.3610304594039917,
+              -1.46000003144145
+            ],
+            "mean_scaled_discounted_return": [
+              0.11677514918748932,
+              1.1420244627168488,
+              -1.1129454903937699
+            ],
+            "vertex_utility": 1.1420244627168488
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex1_seed20269282",
+      "env_id": "minecart-v0",
+      "vertex_index": 1,
+      "seed": 20269282,
+      "hei_run_id": "EXP-4A00388E89CE",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex1_seed20269282.pt",
+      "checkpoint_sha256": "cf140c0c9a472bf5a142c26860547feb76c486acc202b950cb473fd6f2b22ac9",
+      "final_model_sha256": "cbfeeb1aa7a10142bc919fa6fe48357ebc87c0b479df0a93f128531fe5efb08d",
+      "gpu_hours": 1.65793,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 1,
+        "preference": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_eval_steps": 150,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              0.13896955251693727,
+              1.3610304594039917,
+              -1.380000028759241
+            ],
+            "mean_scaled_discounted_return": [
+              0.1177917291125,
+              1.1536205469787149,
+              -1.058259088881096
+            ],
+            "vertex_utility": 1.1536205469787149
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.13896955251693727,
+              1.3610304594039917,
+              -1.620000033825636
+            ],
+            "mean_scaled_discounted_return": [
+              0.11556811738635982,
+              1.1309194175246258,
+              -1.2278763036536888
+            ],
+            "vertex_utility": 1.1309194175246258
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex1_seed20269283",
+      "env_id": "minecart-v0",
+      "vertex_index": 1,
+      "seed": 20269283,
+      "hei_run_id": "EXP-5F50D93B551A",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex1_seed20269283.pt",
+      "checkpoint_sha256": "7b6cadf710781922ab3ee3aeb7f63426d2b2ebf8fefd678bcc759c6165248cf2",
+      "final_model_sha256": "77576cd0d2729b50fc1a08a6e73601a796b737eb767455fc1f05b145924d904a",
+      "gpu_hours": 1.74543,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 1,
+        "preference": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_eval_steps": 143,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              0.13896955251693727,
+              1.3610304594039917,
+              -1.380000028759241
+            ],
+            "mean_scaled_discounted_return": [
+              0.1177917291125,
+              1.1536205469787149,
+              -1.058259088881096
+            ],
+            "vertex_utility": 1.1536205469787149
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.13896955251693727,
+              1.3610304594039917,
+              -1.4120000295341015
+            ],
+            "mean_scaled_discounted_return": [
+              0.11700370697109974,
+              1.1468055235934462,
+              -1.0787574655647316
+            ],
+            "vertex_utility": 1.1468055235934462
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex2_seed20269281",
+      "env_id": "minecart-v0",
+      "vertex_index": 2,
+      "seed": 20269281,
+      "hei_run_id": "EXP-ACEDE4FFB86F",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex2_seed20269281.pt",
+      "checkpoint_sha256": "3fdc368180be209edc84d0aeab0b5afe3990e4f58f6160c9341b92e7ca9ff5df",
+      "final_model_sha256": "31d2d0a9296285421968b2dabfa610bc192ff1a9fe46411c275d8869789cb4ee",
+      "gpu_hours": 1.45778,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 2,
+        "preference": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_eval_steps": 103,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              0.0,
+              0.0,
+              -0.30000000074505806
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.0,
+              -0.23937084344562537
+            ],
+            "vertex_utility": -0.23937084344562537
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.0,
+              0.0,
+              -0.3520000003278255
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.0,
+              -0.28049642474360914
+            ],
+            "vertex_utility": -0.28049642474360914
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex2_seed20269282",
+      "env_id": "minecart-v0",
+      "vertex_index": 2,
+      "seed": 20269282,
+      "hei_run_id": "EXP-0B3AA44D7284",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex2_seed20269282.pt",
+      "checkpoint_sha256": "f0b4c4013366a6c32cf35aaf4817e4df1d63297527a54fb45e96ec551741012f",
+      "final_model_sha256": "e66fd16cbe5a5befa4c4132de08d8d423e6b35d96c5de88e2e7f263d64377842",
+      "gpu_hours": 1.50051,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 2,
+        "preference": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_eval_steps": 105,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              0.0,
+              0.0,
+              -0.30000000074505806
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.0,
+              -0.23937084344562537
+            ],
+            "vertex_utility": -0.23937084344562537
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.0,
+              0.0,
+              -0.3800000011920929
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.0,
+              -0.30135750868999633
+            ],
+            "vertex_utility": -0.30135750868999633
+          }
+        }
+      }
+    },
+    {
+      "tag": "minecart-v0_anchor_vertex2_seed20269283",
+      "env_id": "minecart-v0",
+      "vertex_index": 2,
+      "seed": 20269283,
+      "hei_run_id": "EXP-2E2F8D538E7D",
+      "training_interactions": 4000000,
+      "actor_updates": 250016,
+      "critic_updates": 500032,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/minecart-v0/minecart-v0_anchor_vertex2_seed20269283.pt",
+      "checkpoint_sha256": "b6112446a6273c8eddf72af3a0b40614b994d4b304366d18db55d3e5b1695f89",
+      "final_model_sha256": "bed506199e39e401da30c4bed46ba797d56e506623976cbb8669beb4205f028d",
+      "gpu_hours": 1.45504,
+      "runtime": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "Tesla T4"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 2,
+        "preference": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_eval_steps": 107,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              0.0,
+              0.0,
+              -0.30000000074505806
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.0,
+              -0.23937084344562537
+            ],
+            "vertex_utility": -0.23937084344562537
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.0,
+              0.0,
+              -0.36799999997019767
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.0,
+              -0.2917193551123142
+            ],
+            "vertex_utility": -0.2917193551123142
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex0_seed20269381",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 0,
+      "seed": 20269381,
+      "hei_run_id": "EXP-EF03748AF1A2",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex0_seed20269381.pt",
+      "checkpoint_sha256": "6f1bdc384d28f1e01987dfd7490515cb7a25044c1f19f770d9a60972d85156e9",
+      "final_model_sha256": "0849cd65b00ab6296561cfe2695274a8665ef9964b7dc436fc4387d1b7a795e3",
+      "gpu_hours": 1.34136,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 0,
+        "preference": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 1633,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              100.0,
+              197.19782803899335,
+              -68.2,
+              -36.4
+            ],
+            "mean_scaled_discounted_return": [
+              0.3581769969797521,
+              0.8225716259715734,
+              -0.5399928500059631,
+              -0.7739919773280045
+            ],
+            "vertex_utility": 0.3581769969797521
+          },
+          "sampled": {
+            "mean_raw_return": [
+              100.0,
+              198.28521213043186,
+              -63.8,
+              -44.8
+            ],
+            "mean_scaled_discounted_return": [
+              0.3476365928613621,
+              0.8234049929501044,
+              -0.5178656782362042,
+              -0.9248948245119571
+            ],
+            "vertex_utility": 0.3476365928613621
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex0_seed20269382",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 0,
+      "seed": 20269382,
+      "hei_run_id": "EXP-36EBEAA57582",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex0_seed20269382.pt",
+      "checkpoint_sha256": "66ec6d9d2a920b6ea4f9dd70e78c8cdcaecd752ba4abe3dbfa9c5d3e2ef20905",
+      "final_model_sha256": "4083e212d00b1e4655d9883c091e6938b13eb675eec4efe949abd47f2190f36e",
+      "gpu_hours": 1.23075,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 0,
+        "preference": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 6351,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              80.0,
+              146.5374826024985,
+              -291.0,
+              -394.2
+            ],
+            "mean_scaled_discounted_return": [
+              0.004013331234561959,
+              0.18271269107816474,
+              -0.9358377946774276,
+              -1.3798220076614869
+            ],
+            "vertex_utility": 0.004013331234561959
+          },
+          "sampled": {
+            "mean_raw_return": [
+              100.0,
+              143.17669308296317,
+              -274.8,
+              -291.8
+            ],
+            "mean_scaled_discounted_return": [
+              0.006359726372600118,
+              0.20186709419762877,
+              -0.9386732753692606,
+              -1.309846288958174
+            ],
+            "vertex_utility": 0.006359726372600118
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex0_seed20269383",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 0,
+      "seed": 20269383,
+      "hei_run_id": "EXP-72A2610B1F84",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex0_seed20269383.pt",
+      "checkpoint_sha256": "c43e926f9b3efa3385f154983025025a7bcdb6cf0ec8b72fc2d395fdd38de22b",
+      "final_model_sha256": "b9a196738324312c81c92736ea2f0f9ee3b0f60a0de7ae86de319b2a3b6e2c87",
+      "gpu_hours": 1.266,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 0,
+        "preference": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 9897,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -20.0,
+              -1.9287021278076282,
+              -570.4,
+              -34.4
+            ],
+            "mean_scaled_discounted_return": [
+              -4.398687184231333e-05,
+              0.04117875303933236,
+              -0.9544018116054606,
+              -0.23290585571327113
+            ],
+            "vertex_utility": -4.398687184231333e-05
+          },
+          "sampled": {
+            "mean_raw_return": [
+              0.0,
+              27.515882828028406,
+              -576.8,
+              -37.6
+            ],
+            "mean_scaled_discounted_return": [
+              0.0,
+              0.09358460465877841,
+              -0.9579100082446621,
+              -0.25230006729921867
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex1_seed20269381",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 1,
+      "seed": 20269381,
+      "hei_run_id": "EXP-4A925C566FF3",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex1_seed20269381.pt",
+      "checkpoint_sha256": "c4482f02f3e89cceed663650f6a2a703efaf9633ef820e65282fa55e0091785b",
+      "final_model_sha256": "1e9416ccfb6ecf9accccdb5fc6cf64dbf28ed89cd0de025b88763149eafdfd56",
+      "gpu_hours": 1.54137,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 1,
+        "preference": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 2328,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              100.0,
+              194.15742295788908,
+              -76.8,
+              -40.4
+            ],
+            "mean_scaled_discounted_return": [
+              0.34285071338774753,
+              0.82829781148099,
+              -0.586318433114596,
+              -0.8133080586790378
+            ],
+            "vertex_utility": 0.82829781148099
+          },
+          "sampled": {
+            "mean_raw_return": [
+              100.0,
+              194.81415624171444,
+              -68.2,
+              -85.8
+            ],
+            "mean_scaled_discounted_return": [
+              0.2749036842281297,
+              0.8381734485790645,
+              -0.5358172109922561,
+              -1.0159310285076497
+            ],
+            "vertex_utility": 0.8381734485790645
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex1_seed20269382",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 1,
+      "seed": 20269382,
+      "hei_run_id": "EXP-70DB5383A5B5",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex1_seed20269382.pt",
+      "checkpoint_sha256": "1702f5e04dda12306598c22e5687540aa41398bcd5200a6be008db8d0cb5a8aa",
+      "final_model_sha256": "3a5276d384c7827b840c407ee98988f586c245e90c6ab1b2e595d6ff34e45b00",
+      "gpu_hours": 1.61871,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 1,
+        "preference": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 2761,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              60.0,
+              189.4466999742484,
+              -78.8,
+              -83.0
+            ],
+            "mean_scaled_discounted_return": [
+              0.013703991415137113,
+              0.8123348923946395,
+              -0.562055547395788,
+              -1.3255214366732146
+            ],
+            "vertex_utility": 0.8123348923946395
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -40.0,
+              177.35545095453926,
+              -77.2,
+              -107.8
+            ],
+            "mean_scaled_discounted_return": [
+              -0.3364551445272431,
+              0.7803880824897578,
+              -0.5359280120113568,
+              -1.227524399479434
+            ],
+            "vertex_utility": 0.7803880824897578
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex1_seed20269383",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 1,
+      "seed": 20269383,
+      "hei_run_id": "EXP-DC35A8F9A97E",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex1_seed20269383.pt",
+      "checkpoint_sha256": "99edb45572856446382846c5559babd3a78190b50e291d6a56711d1c33601c89",
+      "final_model_sha256": "6a0256cb8a11d6a2746d7cbe60db03e66fd754f0a2576eb2c09b35d0e01a25e5",
+      "gpu_hours": 1.68209,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 1,
+        "preference": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dev_eval_steps": 905,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              172.38026798665524,
+              -21.6,
+              -52.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.7293556895708133,
+              0.7449717506303045,
+              -0.24452878555513066,
+              -1.0641379431587918
+            ],
+            "vertex_utility": 0.7449717506303045
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              192.09321193890645,
+              -20.6,
+              -55.8
+            ],
+            "mean_scaled_discounted_return": [
+              -0.7340165625171475,
+              0.8446716609466449,
+              -0.23174448959851404,
+              -1.1589887603766356
+            ],
+            "vertex_utility": 0.8446716609466449
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex2_seed20269381",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 2,
+      "seed": 20269381,
+      "hei_run_id": "EXP-03CA9C5E7780",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex2_seed20269381.pt",
+      "checkpoint_sha256": "1886fcb7bfe16f1ea622a19ea62f7e865594fddcf22d4a8effed763303507614",
+      "final_model_sha256": "2fe2448ce5cbdb6219ca765bde091060b95e1a53a38fd588f553de129c61d3aa",
+      "gpu_hours": 1.4456,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 2,
+        "preference": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_eval_steps": 684,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              -149.6241243403405,
+              0.0,
+              -69.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.9054687155571418,
+              -1.4527977721367153,
+              0.0,
+              -1.622567809119137
+            ],
+            "vertex_utility": 0.0
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              -194.2943479893729,
+              0.0,
+              -62.2
+            ],
+            "mean_scaled_discounted_return": [
+              -0.9163478121866857,
+              -1.7347353789443036,
+              0.0,
+              -1.499109458418967
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex2_seed20269382",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 2,
+      "seed": 20269382,
+      "hei_run_id": "EXP-FDDFE04E3BDB",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex2_seed20269382.pt",
+      "checkpoint_sha256": "e42a19c8675c7d4eee55833337980e8142791d77e38a8c8485cd5d84cc08953b",
+      "final_model_sha256": "746ab641123a135d63b17975ef2641848e3aa15b0dd06ee92e77497ea1d7ff0f",
+      "gpu_hours": 1.30148,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 2,
+        "preference": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_eval_steps": 674,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              81.08333375528454,
+              0.0,
+              -55.4
+            ],
+            "mean_scaled_discounted_return": [
+              -0.9202517867987237,
+              0.32446635642150035,
+              0.0,
+              -1.3657719360251779
+            ],
+            "vertex_utility": 0.0
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              77.54973507816904,
+              0.0,
+              -54.2
+            ],
+            "mean_scaled_discounted_return": [
+              -0.9202517867987237,
+              0.30834345120578865,
+              0.0,
+              -1.3264333768608993
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex2_seed20269383",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 2,
+      "seed": 20269383,
+      "hei_run_id": "EXP-009B6F98F037",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex2_seed20269383.pt",
+      "checkpoint_sha256": "c19e0d8c1be0e18a2b68a7ce82886dac6827774d99e64a8c9bf7ecae5389d1ca",
+      "final_model_sha256": "472a4ce1fd921e8ce3dbabc47f48b26e586c75d0971966e3c972345c6d705cd3",
+      "gpu_hours": 1.45301,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 2,
+        "preference": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_eval_steps": 719,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              43.464088794216515,
+              0.0,
+              -57.4
+            ],
+            "mean_scaled_discounted_return": [
+              -0.9056367331854407,
+              -0.08889994531380069,
+              0.0,
+              -1.3839952134671265
+            ],
+            "vertex_utility": 0.0
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              78.00315319988877,
+              0.0,
+              -61.6
+            ],
+            "mean_scaled_discounted_return": [
+              -0.8584763393329876,
+              0.08839587136687188,
+              0.0,
+              -1.4386675156798607
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex3_seed20269381",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 3,
+      "seed": 20269381,
+      "hei_run_id": "EXP-26892A97052A",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex3_seed20269381.pt",
+      "checkpoint_sha256": "a55d2bcb183e30419de77182751c286795483b43c54800854235fc0899724b0a",
+      "final_model_sha256": "66fe7a0137b0c85710f2a48a41069081aa1f1cc09b34c223d49a2a9a8b1d1d50",
+      "gpu_hours": 1.94059,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 3,
+        "preference": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_eval_steps": 1304,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              -71.61994268940762,
+              -47.8,
+              0.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.6480570144879598,
+              -0.43515194190114703,
+              -0.4463660459812978,
+              0.0
+            ],
+            "vertex_utility": 0.0
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              -112.25191295649856,
+              -79.4,
+              0.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.45956445796286494,
+              -0.4227247637690005,
+              -0.5525903335476646,
+              0.0
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex3_seed20269382",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 3,
+      "seed": 20269382,
+      "hei_run_id": "EXP-B4E20457C773",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex3_seed20269382.pt",
+      "checkpoint_sha256": "fce06a0f7e301bf5f57bceec7c75f4ce95a67e8e493ee3f6bc3b012336027c19",
+      "final_model_sha256": "f1d908789002c7eb1a022e7950a699352167b180b9951a16efcb4f63141410aa",
+      "gpu_hours": 1.77917,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 3,
+        "preference": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_eval_steps": 1520,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              -218.52920994996094,
+              -82.8,
+              0.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.46088220398561075,
+              -0.9666532148016236,
+              -0.7075354063072486,
+              0.0
+            ],
+            "vertex_utility": 0.0
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              -211.92845739126204,
+              -84.0,
+              0.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.4228236505845743,
+              -0.8576829208002904,
+              -0.6634637247745727,
+              0.0
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tag": "mo-lunar-lander-v3_anchor_vertex3_seed20269383",
+      "env_id": "mo-lunar-lander-v3",
+      "vertex_index": 3,
+      "seed": 20269383,
+      "hei_run_id": "EXP-D7A6B44A314D",
+      "training_interactions": 4000000,
+      "actor_updates": 125024,
+      "critic_updates": 250048,
+      "checkpoint_relpath": "artifacts/stage1a-gpu/anchors/mo-lunar-lander-v3/mo-lunar-lander-v3_anchor_vertex3_seed20269383.pt",
+      "checkpoint_sha256": "38e3b89008d456549201c5475441b4226ab075592b4c6b2ff8a84cc51dac8c68",
+      "final_model_sha256": "fb33a44b3893e90ce80346bee12850c84e1202688b2a4cbc739f7561f673902d",
+      "gpu_hours": 1.44837,
+      "runtime": {
+        "python": "3.11.18",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "device": "cuda",
+        "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "final_test_steps": 0,
+      "anchor_dev_eval": {
+        "vertex_index": 3,
+        "preference": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_eval_steps": 1517,
+        "modes": {
+          "argmax": {
+            "mean_raw_return": [
+              -100.0,
+              -249.25061145685612,
+              -82.0,
+              0.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.49132904833344454,
+              -1.278376441477612,
+              -0.7538752981219933,
+              0.0
+            ],
+            "vertex_utility": 0.0
+          },
+          "sampled": {
+            "mean_raw_return": [
+              -100.0,
+              -306.38026354368776,
+              -104.4,
+              0.0
+            ],
+            "mean_scaled_discounted_return": [
+              -0.4208980625608536,
+              -1.0935026339174176,
+              -0.7553451356659233,
+              0.0
+            ],
+            "vertex_utility": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "manifest_sha256": "83f273c4866c9851427e3a74103afbb588d0f99bcab7531f83fb59498e0ce690"
+}

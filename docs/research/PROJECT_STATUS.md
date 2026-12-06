@@ -1,3 +1,37 @@
+Stage-1A Phase-2 Pre-Scaling Review (29 November 2026):
+All six GPU pilot runs and both development evaluations verified. Both
+triplets met the 2-hour compute budget and recorded zero final-test steps.
+The [post-pilot analysis addendum](STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md)
+records the CPU and pilot results, Claude's review, and the reporting
+decisions frozen before the remaining 54 runs. The executable v1.4
+protocol, registered arms, seeds and thresholds govern execution.
+
+Stage-1A Phase-2 Pilot Continuation (29 November 2026):
+The Codex reattach, receipt, and anchor episode-alignment review is complete.
+The seed-pinned Lunar and Minecart pilots and the Antigravity restart prompt
+are documented in [Stage-1A Antigravity handoff](STAGE1A_AGY_HANDOFF.md).
+Use the live jobs and receipts for pilot status. Gate 2 and final test remain gated.
+
+Stage-1A GPU Anchors Frozen & Pre-Phase-2 Audit Complete (29 November 2026):
+All 21/21 Stage-1A vertex-specialist anchors (9/9 minecart-v0 on Kaggle T4 +
+12/12 mo-lunar-lander-v3 on local RTX 4060, 4M steps each, final_test_steps=0)
+completed and were cryptographically frozen to
+research/evidence/stage1a_vertex_anchors_frozen_v1.json (manifest_sha256
+83f273c4866c9851..., protocol_sha256 9be331de...). Prior Stage-1A milestones
+complete on branch research/week1-gate-step2: Week-1 full-text literature gate
+(2605.10585, 2609.26918, 2208.07914), Gate 1 & Gate 1B PASS
+(intervention-only novelty locked), and the 146-run Stage-1A CPU exact-oracle
+dev suite (research/evidence/stage1a_cpu_exact_oracle_dev_v1.json). Claude
+Opus 5.5 read-only Pre-Phase-2 audit (task_db841942fa53) confirmed zero anchor
+retraining needed and identified 5 pre-arm fixes, all implemented and verified
+in commit 124a690: strict matched-hardware triplet enforcement, standalone
+Kaggle Minecart arm recipes (30/30, bit-exact samplers), 21600s wait timeout
+with live-job reattach, episode-aligned anchor re-evaluation, and protocol
+v1.4 pre-arm addendum (explicit U_ref=max rule, Lunar vertex_0/v2/v3 notes,
+Minecart r_ref disclosure, updated ~45h Lunar budget). Next: 1-triplet Phase-2
+pilots (Lunar local RTX 4060 + Minecart Kaggle T4), then full 60-run Stage-1A
+paired-arm matrix and Gate 2 audit before any final_test access.
+
 Group2 hand-in preparation12November2026: supplied human-narrated MP4 copied
 byte-for-byte to repository media and linked fromREADME. AssessedZIP6617031
 bytes contains26-pageEnglishreport,12-pageEnglish16:9slidePDF and narrated

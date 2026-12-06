@@ -1,0 +1,636 @@
+{
+  "scope": "development splits only; authorizes no final-test evaluation",
+  "final_test_steps": 0,
+  "modes": {
+    "argmax": {
+      "role": "registered primary mode",
+      "primary_fb_vs_uniform": {
+        "benchmarks": {
+          "fruit-tree-v0": {
+            "n_seeds": 12,
+            "mean_fixed_face_balanced": 0.3562271420637619,
+            "mean_uniform": 0.6918193576399903,
+            "iqm_fixed_face_balanced": 0.3628337713440834,
+            "iqm_uniform": 0.6523117693022477,
+            "mean_difference": -0.33559221557622837,
+            "ci95": [
+              -0.5020487621463776,
+              -0.18577872235549572
+            ],
+            "cohens_dz": -1.148802127490737,
+            "p_exact": 0.00048828125,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": 0.0038590691970748804,
+              "ci95": [
+                -0.0020748275593664134,
+                0.010308265389897861
+              ]
+            },
+            "p_holm3": 0.00146484375,
+            "criteria_met": true
+          },
+          "minecart-v0": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": 0.058176418761473545,
+            "mean_uniform": 0.10969648973390742,
+            "iqm_fixed_face_balanced": 0.011833388747728121,
+            "iqm_uniform": 0.10051073462091002,
+            "mean_difference": -0.05152007097243387,
+            "ci95": [
+              -0.12388967580036897,
+              0.026281256417537206
+            ],
+            "cohens_dz": -0.40558659556165383,
+            "p_exact": 0.232421875,
+            "retention": {
+              "status": "fail",
+              "mean_relative_change": 0.12739822179494287,
+              "ci95": [
+                -0.048917676735684035,
+                0.41758781467421896
+              ]
+            },
+            "p_holm3": 0.232421875,
+            "criteria_met": false
+          },
+          "mo-lunar-lander-v3": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": -0.0016142812328472228,
+            "mean_uniform": -0.01456120569377776,
+            "iqm_fixed_face_balanced": -0.001904997630889191,
+            "iqm_uniform": -0.015244082538809265,
+            "mean_difference": 0.012946924460930537,
+            "ci95": [
+              0.0022130544102886523,
+              0.02486845850316027
+            ],
+            "cohens_dz": 0.675988007015378,
+            "p_exact": 0.064453125,
+            "retention": {
+              "status": "fail",
+              "mean_relative_change": -0.013633086090428815,
+              "ci95": [
+                -0.02503228715429381,
+                -0.003331452652189762
+              ]
+            },
+            "p_holm3": 0.12890625,
+            "criteria_met": false
+          }
+        },
+        "all_three_criteria_met": false
+      },
+      "secondary_fb_vs_dirichlet": {
+        "benchmarks": {
+          "fruit-tree-v0": {
+            "n_seeds": 12,
+            "mean_fixed_face_balanced": 0.3562271420637619,
+            "mean_dirichlet_sparse": 0.2431515458245274,
+            "iqm_fixed_face_balanced": 0.3628337713440834,
+            "iqm_dirichlet_sparse": 0.24302186039411824,
+            "mean_difference": 0.11307559623923447,
+            "ci95": [
+              0.03505031385008441,
+              0.1841699039138035
+            ],
+            "cohens_dz": 0.8280110321092188,
+            "p_exact": 0.02099609375,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": -0.0011073597503495525,
+              "ci95": [
+                -0.005498145132302196,
+                0.003954508307521519
+              ]
+            },
+            "p_holm3": 0.06298828125,
+            "direction": "inconclusive"
+          },
+          "minecart-v0": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": 0.058176418761473545,
+            "mean_dirichlet_sparse": 0.029751522319406233,
+            "iqm_fixed_face_balanced": 0.011833388747728121,
+            "iqm_dirichlet_sparse": 0.007921094659170019,
+            "mean_difference": 0.028424896442067304,
+            "ci95": [
+              -0.045678920947484464,
+              0.11167723699213243
+            ],
+            "cohens_dz": 0.21133531747185522,
+            "p_exact": 0.48046875,
+            "retention": {
+              "status": "fail",
+              "mean_relative_change": -0.007718009338346325,
+              "ci95": [
+                -0.0502089704817421,
+                0.02863144702464768
+              ]
+            },
+            "p_holm3": 0.578125,
+            "direction": "inconclusive"
+          },
+          "mo-lunar-lander-v3": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": -0.0016142812328472228,
+            "mean_dirichlet_sparse": -0.007175916946315026,
+            "iqm_fixed_face_balanced": -0.001904997630889191,
+            "iqm_dirichlet_sparse": -0.007160557172960526,
+            "mean_difference": 0.005561635713467804,
+            "ci95": [
+              -0.003917088977446648,
+              0.01463477724185665
+            ],
+            "cohens_dz": 0.35350520458645424,
+            "p_exact": 0.2890625,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": 0.0024404907562139626,
+              "ci95": [
+                -0.008315625492747072,
+                0.013564503974285411
+              ]
+            },
+            "p_holm3": 0.578125,
+            "direction": "inconclusive"
+          }
+        }
+      },
+      "sensitivity_nine_gpu_seeds": {
+        "role": "labeled sensitivity; never adjudicates a claim",
+        "primary_fb_vs_uniform": {
+          "benchmarks": {
+            "fruit-tree-v0": {
+              "n_seeds": 12,
+              "mean_fixed_face_balanced": 0.3562271420637619,
+              "mean_uniform": 0.6918193576399903,
+              "iqm_fixed_face_balanced": 0.3628337713440834,
+              "iqm_uniform": 0.6523117693022477,
+              "mean_difference": -0.33559221557622837,
+              "ci95": [
+                -0.5020487621463776,
+                -0.18577872235549572
+              ],
+              "cohens_dz": -1.148802127490737,
+              "p_exact": 0.00048828125,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": 0.0038590691970748804,
+                "ci95": [
+                  -0.0020748275593664134,
+                  0.010308265389897861
+                ]
+              },
+              "p_holm3": 0.00146484375,
+              "criteria_met": true
+            },
+            "minecart-v0": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": 0.0603578143373887,
+              "mean_uniform": 0.09093430275888718,
+              "iqm_fixed_face_balanced": 0.006491294781626311,
+              "iqm_uniform": 0.08334512613920417,
+              "mean_difference": -0.030576488421498484,
+              "ci95": [
+                -0.09570063990175276,
+                0.043193969651731216
+              ],
+              "cohens_dz": -0.26595344018709366,
+              "p_exact": 0.44921875,
+              "retention": {
+                "status": "fail",
+                "mean_relative_change": 0.12937116197342804,
+                "ci95": [
+                  -0.06436455073735127,
+                  0.44962251942045584
+                ]
+              },
+              "p_holm3": 0.44921875,
+              "criteria_met": false
+            },
+            "mo-lunar-lander-v3": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": -0.003703700423235127,
+              "mean_uniform": -0.013186787648768745,
+              "iqm_fixed_face_balanced": -0.004606227507066187,
+              "iqm_uniform": -0.014112534303656313,
+              "mean_difference": 0.009483087225533617,
+              "ci95": [
+                3.8400659030422626e-05,
+                0.020357689194436937
+              ],
+              "cohens_dz": 0.5690697917849704,
+              "p_exact": 0.12890625,
+              "retention": {
+                "status": "fail",
+                "mean_relative_change": -0.012600415702265296,
+                "ci95": [
+                  -0.025376534196251105,
+                  -0.001554131790856469
+                ]
+              },
+              "p_holm3": 0.2578125,
+              "criteria_met": false
+            }
+          },
+          "all_three_criteria_met": false
+        },
+        "secondary_fb_vs_dirichlet": {
+          "benchmarks": {
+            "fruit-tree-v0": {
+              "n_seeds": 12,
+              "mean_fixed_face_balanced": 0.3562271420637619,
+              "mean_dirichlet_sparse": 0.2431515458245274,
+              "iqm_fixed_face_balanced": 0.3628337713440834,
+              "iqm_dirichlet_sparse": 0.24302186039411824,
+              "mean_difference": 0.11307559623923447,
+              "ci95": [
+                0.03505031385008441,
+                0.1841699039138035
+              ],
+              "cohens_dz": 0.8280110321092188,
+              "p_exact": 0.02099609375,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": -0.0011073597503495525,
+                "ci95": [
+                  -0.005498145132302196,
+                  0.003954508307521519
+                ]
+              },
+              "p_holm3": 0.06298828125,
+              "direction": "inconclusive"
+            },
+            "minecart-v0": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": 0.0603578143373887,
+              "mean_dirichlet_sparse": 0.03262871063854119,
+              "iqm_fixed_face_balanced": 0.006491294781626311,
+              "iqm_dirichlet_sparse": 0.008733948101565692,
+              "mean_difference": 0.027729103698847506,
+              "ci95": [
+                -0.054143024270867396,
+                0.11636929258951317
+              ],
+              "cohens_dz": 0.19439759117817268,
+              "p_exact": 0.5703125,
+              "retention": {
+                "status": "fail",
+                "mean_relative_change": -0.009233264369908201,
+                "ci95": [
+                  -0.057601783229296794,
+                  0.030646193146236157
+                ]
+              },
+              "p_holm3": 0.8515625,
+              "direction": "inconclusive"
+            },
+            "mo-lunar-lander-v3": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": -0.003703700423235127,
+              "mean_dirichlet_sparse": -0.008211915069154236,
+              "iqm_fixed_face_balanced": -0.004606227507066187,
+              "iqm_dirichlet_sparse": -0.009022281839400206,
+              "mean_difference": 0.004508214645919108,
+              "ci95": [
+                -0.005589683358685377,
+                0.014509846373545533
+              ],
+              "cohens_dz": 0.2764278349418625,
+              "p_exact": 0.42578125,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": 0.0015347674691769868,
+                "ci95": [
+                  -0.01015431209101501,
+                  0.013698923182542098
+                ]
+              },
+              "p_holm3": 0.8515625,
+              "direction": "inconclusive"
+            }
+          }
+        }
+      }
+    },
+    "sampled": {
+      "role": "secondary diagnostic, no decision flags",
+      "primary_fb_vs_uniform": {
+        "benchmarks": {
+          "fruit-tree-v0": {
+            "n_seeds": 12,
+            "mean_fixed_face_balanced": 0.3640078594634873,
+            "mean_uniform": 0.7061476598980795,
+            "iqm_fixed_face_balanced": 0.36952063688265446,
+            "iqm_uniform": 0.6723106590708102,
+            "mean_difference": -0.3421398004345923,
+            "ci95": [
+              -0.505784356891118,
+              -0.1954200857388074
+            ],
+            "cohens_dz": -1.194178015080518,
+            "p_exact": 0.00048828125,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": 0.0032098849118594574,
+              "ci95": [
+                -0.0029332936752469087,
+                0.010198538644781931
+              ]
+            },
+            "p_holm3": 0.00146484375
+          },
+          "minecart-v0": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": 0.019320748084398605,
+            "mean_uniform": 0.02762339827878687,
+            "iqm_fixed_face_balanced": 0.016955583446606987,
+            "iqm_uniform": 0.025342869250088496,
+            "mean_difference": -0.008302650194388268,
+            "ci95": [
+              -0.01925161533239758,
+              0.004502371074746306
+            ],
+            "cohens_dz": -0.4118205533665451,
+            "p_exact": 0.232421875,
+            "retention": {
+              "status": "fail",
+              "mean_relative_change": -0.002218172874510694,
+              "ci95": [
+                -0.01968782025279554,
+                0.014717864102021704
+              ]
+            },
+            "p_holm3": 0.46484375
+          },
+          "mo-lunar-lander-v3": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": -0.0005799995662016264,
+            "mean_uniform": -0.0016678135768699355,
+            "iqm_fixed_face_balanced": -0.0003945715776553429,
+            "iqm_uniform": -0.006550546035236974,
+            "mean_difference": 0.0010878140106683081,
+            "ci95": [
+              -0.011799988492787402,
+              0.01494548565942604
+            ],
+            "cohens_dz": 0.04785258527372245,
+            "p_exact": 0.888671875,
+            "retention": {
+              "status": "fail",
+              "mean_relative_change": -0.01656890421688007,
+              "ci95": [
+                -0.027567179840872827,
+                -0.0070473595930873
+              ]
+            },
+            "p_holm3": 0.888671875
+          }
+        }
+      },
+      "secondary_fb_vs_dirichlet": {
+        "benchmarks": {
+          "fruit-tree-v0": {
+            "n_seeds": 12,
+            "mean_fixed_face_balanced": 0.3640078594634873,
+            "mean_dirichlet_sparse": 0.25544088243826507,
+            "iqm_fixed_face_balanced": 0.36952063688265446,
+            "iqm_dirichlet_sparse": 0.2545612208271768,
+            "mean_difference": 0.10856697702522229,
+            "ci95": [
+              0.029846449323282807,
+              0.18062181612009096
+            ],
+            "cohens_dz": 0.7876860458115706,
+            "p_exact": 0.02392578125,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": 0.0011077463400255047,
+              "ci95": [
+                -0.0028214079395350255,
+                0.00525327502081241
+              ]
+            },
+            "p_holm3": 0.07177734375
+          },
+          "minecart-v0": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": 0.019320748084398605,
+            "mean_dirichlet_sparse": 0.019312266915630365,
+            "iqm_fixed_face_balanced": 0.016955583446606987,
+            "iqm_dirichlet_sparse": 0.01592426307838123,
+            "mean_difference": 8.48116876823752e-06,
+            "ci95": [
+              -0.01010212584765239,
+              0.007823688987210928
+            ],
+            "cohens_dz": 0.000539162896596198,
+            "p_exact": 0.998046875,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": 0.020237007215789853,
+              "ci95": [
+                -0.0018776675214324686,
+                0.04641913499275629
+              ]
+            },
+            "p_holm3": 0.998046875
+          },
+          "mo-lunar-lander-v3": {
+            "n_seeds": 10,
+            "mean_fixed_face_balanced": -0.0005799995662016264,
+            "mean_dirichlet_sparse": -0.01171070155926922,
+            "iqm_fixed_face_balanced": -0.0003945715776553429,
+            "iqm_dirichlet_sparse": -0.013334849241660307,
+            "mean_difference": 0.011130701993067591,
+            "ci95": [
+              -0.000522127302914135,
+              0.022489449678753395
+            ],
+            "cohens_dz": 0.5698568791360556,
+            "p_exact": 0.10546875,
+            "retention": {
+              "status": "pass",
+              "mean_relative_change": -0.0030219086132569624,
+              "ci95": [
+                -0.011734080450457022,
+                0.0060744369502766064
+              ]
+            },
+            "p_holm3": 0.2109375
+          }
+        }
+      },
+      "sensitivity_nine_gpu_seeds": {
+        "role": "labeled sensitivity; never adjudicates a claim",
+        "primary_fb_vs_uniform": {
+          "benchmarks": {
+            "fruit-tree-v0": {
+              "n_seeds": 12,
+              "mean_fixed_face_balanced": 0.3640078594634873,
+              "mean_uniform": 0.7061476598980795,
+              "iqm_fixed_face_balanced": 0.36952063688265446,
+              "iqm_uniform": 0.6723106590708102,
+              "mean_difference": -0.3421398004345923,
+              "ci95": [
+                -0.505784356891118,
+                -0.1954200857388074
+              ],
+              "cohens_dz": -1.194178015080518,
+              "p_exact": 0.00048828125,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": 0.0032098849118594574,
+                "ci95": [
+                  -0.0029332936752469087,
+                  0.010198538644781931
+                ]
+              },
+              "p_holm3": 0.00146484375
+            },
+            "minecart-v0": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": 0.018978151436064666,
+              "mean_uniform": 0.025477890018544436,
+              "iqm_fixed_face_balanced": 0.016366028241362955,
+              "iqm_uniform": 0.02239864274770755,
+              "mean_difference": -0.006499738582479774,
+              "ci95": [
+                -0.018614727876043523,
+                0.006917046402478049
+              ],
+              "cohens_dz": -0.3168911418845903,
+              "p_exact": 0.37109375,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": 0.0038372776280473572,
+                "ci95": [
+                  -0.010062334685111326,
+                  0.019023013967845923
+                ]
+              },
+              "p_holm3": 0.7421875
+            },
+            "mo-lunar-lander-v3": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": -0.0033801596171056246,
+              "mean_uniform": 0.00014265897359303604,
+              "iqm_fixed_face_balanced": -0.003805413448409306,
+              "iqm_uniform": -0.005796045164721725,
+              "mean_difference": -0.0035228185906986615,
+              "ci95": [
+                -0.014522672235062904,
+                0.008206712514348296
+              ],
+              "cohens_dz": -0.19043205850694445,
+              "p_exact": 0.56640625,
+              "retention": {
+                "status": "fail",
+                "mean_relative_change": -0.015156429128530149,
+                "ci95": [
+                  -0.027238546118097614,
+                  -0.005199615807093311
+                ]
+              },
+              "p_holm3": 0.7421875
+            }
+          }
+        },
+        "secondary_fb_vs_dirichlet": {
+          "benchmarks": {
+            "fruit-tree-v0": {
+              "n_seeds": 12,
+              "mean_fixed_face_balanced": 0.3640078594634873,
+              "mean_dirichlet_sparse": 0.25544088243826507,
+              "iqm_fixed_face_balanced": 0.36952063688265446,
+              "iqm_dirichlet_sparse": 0.2545612208271768,
+              "mean_difference": 0.10856697702522229,
+              "ci95": [
+                0.029846449323282807,
+                0.18062181612009096
+              ],
+              "cohens_dz": 0.7876860458115706,
+              "p_exact": 0.02392578125,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": 0.0011077463400255047,
+                "ci95": [
+                  -0.0028214079395350255,
+                  0.00525327502081241
+                ]
+              },
+              "p_holm3": 0.07177734375
+            },
+            "minecart-v0": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": 0.018978151436064666,
+              "mean_dirichlet_sparse": 0.018320277855229425,
+              "iqm_fixed_face_balanced": 0.016366028241362955,
+              "iqm_dirichlet_sparse": 0.013461082002209695,
+              "mean_difference": 0.0006578735808352445,
+              "ci95": [
+                -0.010845716655896238,
+                0.009089296129081303
+              ],
+              "cohens_dz": 0.03977069598179105,
+              "p_exact": 0.94140625,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": 0.025796439476636835,
+                "ci95": [
+                  0.0036763669188244544,
+                  0.05175629956146252
+                ]
+              },
+              "p_holm3": 0.94140625
+            },
+            "mo-lunar-lander-v3": {
+              "n_seeds": 9,
+              "mean_fixed_face_balanced": -0.0033801596171056246,
+              "mean_dirichlet_sparse": -0.01366285668052343,
+              "iqm_fixed_face_balanced": -0.003805413448409306,
+              "iqm_dirichlet_sparse": -0.017120935456584416,
+              "mean_difference": 0.010282697063417804,
+              "ci95": [
+                -0.0018869060043610586,
+                0.022848597630737367
+              ],
+              "cohens_dz": 0.5010788197856253,
+              "p_exact": 0.171875,
+              "retention": {
+                "status": "pass",
+                "mean_relative_change": -0.003712381145080069,
+                "ci95": [
+                  -0.01322722018695811,
+                  0.006742618742218854
+                ]
+              },
+              "p_holm3": 0.34375
+            }
+          }
+        }
+      }
+    }
+  },
+  "adjudicated_development_claims": {
+    "benefit_supported": {
+      "fruit-tree-v0": true,
+      "minecart-v0": false,
+      "mo-lunar-lander-v3": false
+    },
+    "cross_benchmark_benefit_supported": false
+  },
+  "inputs_sha256": {
+    "gpu_evidence": "f8449b7f1495035f3a9f228ff5a5ccb45985dfb2e8f378e32fc86d01fa323502",
+    "analysis_code": "b1cde27f9c1641211ba679d9dbd8df40719938ebef92708339c53c234e6e8cda",
+    "research/evidence/stage1a_cpu_exact_oracle_dev_v1.json": "945b1287ef66589125ca561db811b5905b3e97721d11d9b0968cfc2e5bd0ae44",
+    "configs/protocols/stage1_simplex_face_exposure_v1.json": "9be331de428e502b5d88ee6a7209cb13079cb43abaeedc795f5f8b26850c18d0",
+    "scripts/evaluate_stage1a_gpu_dev.py": "2bc7216a405562b3021fe40d6652c51062a281fb80761dbb0cdbde129d2f4903",
+    "src/evaluation/simplex_metrics.py": "b0a7ece9c463a11598ff91bf2ed29565af309ab41bbbfac7779a8b52a2900ebf",
+    "src/evaluation/stats.py": "fa31416c1ebd934d78acaf684b20f8a003e724c9a8db7390983c0c1493a34c3f",
+    "src/evaluation/metrics.py": "edf2b2eec1998a08fb5ea5d24597ea856199e5ae76be6d2c7d692b6dcd82be4a",
+    "src/models/onpolicy.py": "f53279a91b760ea3e6c73c2f7208b4a1e711e49ca3aa4e6a1bd4692b5bc0d214",
+    "src/envs/wrapper.py": "e2a8e754214e5988ebb754816e44b4d6892990e6ec4b725b785f01f83846e65e"
+  }
+}

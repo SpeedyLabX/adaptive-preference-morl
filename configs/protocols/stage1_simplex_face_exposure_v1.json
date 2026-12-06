@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage1-simplex-face-exposure-v1",
+  "protocol_revision": "v1.4-pre-arm-anchor-audit-addendum",
+  "status": "frozen_gate1b_passed_authorized",
+  "v1_4_pre_arm_addendum": {
+    "date": "2026-11-29",
+    "trigger_audit": "Claude Opus 5.5 read-only Pre-Phase-2 anchor and arm-readiness audit (task_db841942fa53) completed after all 21/21 Stage-1A vertex anchors finished and BEFORE any Stage-1A GPU arm run started.",
+    "changes": [
+      "Explicitly froze the approximate reference-front aggregation rule before arm evaluation: U_ref(w) = max_{p in F_ref} w^T p, where F_ref is the Pareto-pruned union of all 12 frozen Lunar anchors (mo-lunar-lander-v3) or all 9 frozen Minecart anchors plus the frozen Minecart reference front (minecart-v0), identical for every arm, evaluated in matched inference mode (argmax primary, sampled secondary) on each benchmark's fixed arm evaluation episodes (episodes_per_preference = 3).",
+      "Recorded observed frozen anchor diagnostics without retraining: Lunar vertex_0 argmax scaled utilities across the 3 anchor seeds are [0.3582, 0.0040, -0.0000] (seed 382 landed late with raw landing 80; seed 383 timed out/crashed). Because the primary endpoint is unclamped, U_ref(w) cancels identically in the paired arm contrast (effect, CI, p, d_z unaffected); report seed spread, direct deployed utility, and label the reference 'best frozen anchor' (never 'oracle'). Lunar v2/v3 = 0.0 are exact upper bounds for nonpositive engine-cost objectives; never normalize by U_ref.",
+      "Disclosed Minecart reference-point defect without silently altering r_ref: all 6 frozen Minecart v0/v1 anchors have scaled fuel return -1.0583 < r_ref[2] = -1.0216, so they contribute zero standard hypervolume and shifted positivity fails near vertex 2. Retain frozen r_ref transparently and fail closed on nonpositive denominators in compute_shifted_interior_retention.",
+      "Updated Lunar GPU runtime budget forecast from 0.9536h/run (28.6h for 30 runs) to observed RTX 4060 anchor timings (mean 1.50h/run, max 1.948h/run, forecast ~45.0h for 30 runs; still <= 2.0 GPU-h/run)."
+    ],
+    "firewall_confirmation": "Authorized BEFORE any Stage-1A GPU arm run started; primary Holm k=3 endpoint, paired seeds, arms, r_ref, and final_test_steps = 0 remain strictly unchanged."
+  },
+  "v1_3_pre_arm_addendum": {
+    "date": "2026-11-27",
+    "change": "Added static dirichlet_sparse (alpha=0.25) control arm to mo-lunar-lander-v3 (+10 GPU runs, ~9.5 GPU-h) so Table 1 provides a symmetric 3-arm showdown (uniform vs dirichlet_sparse vs fixed_face_balanced) across all three core d >= 3 benchmarks (d = 3, 4, 6).",
+    "trigger_evidence": "research/evidence/stage1a_cpu_exact_oracle_dev_v1.json (commit b8502af): dirichlet_sparse(0.25) achieved -64.9% non-vertex regret vs uniform on fruit-tree-v0 (d=6, n=12, p=0.00049) and outperformed fixed_face_balanced (0.2432 vs 0.3562, p=0.0210, 10/12 seeds) while passing strict shifted interior retention (+0.50%, CI [-0.06%, +1.10%]).",
+    "firewall_confirmation": "Authorized BEFORE any Stage-1A GPU arm run started; primary Holm k=3 endpoint (fixed_face_balanced vs uniform on argmax non-vertex face-cap regret) and final_test_steps = 0 remain unchanged."
+  },
+  "execution_authorized": true,
+  "gate1_signoff_required": true,
+  "target_venues": {
+    "stage1_conference": "RLC 2027 (stretch: NeurIPS 2027)",
+    "stage2_journal_extension": "IEEE TNNLS (JCR Q1; separate protocol)"
+  },
+  "primary_claim_id": "simplex-face-exposure",
+  "primary_research_question": "Does static on-policy simplex-face exposure reduce deployed non-vertex face-cap regret across d >= 3 benchmarks (and as d increases within fruit-tree-v0 d in {3,4,5,6}) while preserving reference-shifted interior utility (95% CI lower bound >= -1.5%), with hindsight relabeling disabled?",
+  "claim_scope_adjudication": {
+    "intervention_only_novelty": true,
+    "metric_novelty_dropped": true,
+    "minecart_sampled_rho_090_adjudication": "Week-1 Step-2.1 Minecart checkpoint audit hit sampled Spearman rho = 0.90 (exact on n=5 due to single-preference specialist S anchoring rank 5; 0.80 argmax / 0.60 conditional-only), and n=5 carries low inferential weight. We explicitly drop any claim that deployed face-cap regret is a standalone novel evaluation metric and scope the contribution strictly to the on-policy non-relabeling simplex-face exposure intervention."
+  },
+  "week1_gate_prerequisites": {
+    "step1_full_text_literature_gate": {
+      "status": "passed",
+      "git_commit": "f221868",
+      "papers": [
+        {
+          "paper_id": "delasheras2026controllability",
+          "arxiv": "2605.10585",
+          "evidence_level": "full_text",
+          "note": "research/literature/notes/delasheras2026controllability.md"
+        },
+        {
+          "paper_id": "bonin2026coverage-collapse",
+          "arxiv": "2609.26918",
+          "evidence_level": "full_text",
+          "note": "research/literature/notes/bonin2026coverage-collapse.md"
+        },
+        {
+          "paper_id": "basaklar2023pdmorl",
+          "arxiv": "2208.07914",
+          "evidence_level": "full_text",
+          "note": "research/literature/notes/basaklar2023pdmorl.md"
+        }
+      ]
+    },
+    "step2_minecart_metric_differentiation": {
+      "status": "adjudicated_intervention_only",
+      "evidence": "research/evidence/week1_minecart_checkpoint_metrics_v1.json",
+      "evidence_sha256": "a778dde64f1d8f14d932e29d7c394e7b9b7c45aa5cc077b53048a5dbc0b7b0aa",
+      "summary": {
+        "argmax_rho_face_cap_vs_spearman": 0.8,
+        "argmax_rho_face_cap_vs_apm_mag": 0.8,
+        "argmax_cond4_rho_vs_spearman_and_apm": 0.6,
+        "sampled_rho_face_cap_vs_apm_mag": 0.7,
+        "sampled_rho_face_cap_vs_spearman": 0.9,
+        "negative_utility_apm_sign_guard_verified": true,
+        "raw_unguarded_self_apm_on_ref_front": 0.2535
+      }
+    },
+    "step2_fruit_tree_d6_pilot": {
+      "status": "passed",
+      "evidence": "research/evidence/week1_fruit_tree_pilot_v1.json",
+      "evidence_sha256": "2bb5dee961146ca5b74412f35893dead79abd627b634214eb606e7152db90ccd",
+      "pilot_seeds": [20268001, 20268002, 20268003, 20268004, 20268005, 20268006, 20268007, 20268008, 20268009, 20268010],
+      "summary_argmax_n10": {
+        "non_vertex_face_cap_regret_relative_reduction": 0.5575,
+        "face_cap_incl_vertices_regret_relative_reduction": 0.5632,
+        "face_cap_regret_dz": -1.593,
+        "face_cap_regret_holm_p": 0.0195,
+        "interior_utility_retention_ratio": 1.004,
+        "interior_utility_ci95_lower_rel_change": -0.0063,
+        "implied_n_seeds_80pct_power": 6,
+        "implied_n_seeds_90pct_power": 7
+      }
+    },
+    "throughput_qualification": {
+      "status": "passed",
+      "receipt": "research/qualification/stage1_throughput_probe_v1.json",
+      "hei_run_id": "EXP-810E47201598",
+      "max_gpu_hours_ceiling": 2.0
+    },
+    "gate1_audit_receipt": "research/qualification/gate1_stage1_protocol_audit_v1.md",
+    "gate1b_reverification_receipt": "research/qualification/gate1b_stage1_protocol_reverification_v1.md",
+    "gate1b_verdict": "PASS"
+  },
+  "learner_contract": {
+    "algorithm": "SimplexPPO",
+    "implementation": ["src/models/onpolicy.py", "src/models/lunar_onpolicy.py", "src/models/face_exposure_ppo.py"],
+    "hindsight_relabeling": false,
+    "scalarization_rule": "raw_utility_preserving_batch_standardized",
+    "popart_algebraic_note": "Positive diagonal PopArt rescaling diag(sigma) e_i proportional to e_i leaves exact simplex vertices invariant; normalization distortion applies strictly to near-face mixed-weight regions, never exact corners.",
+    "paired_initialization": true,
+    "checkpoint_selection_rule": "final_fixed_budget_checkpoint_only_no_validation_selection",
+    "anchor_freeze_before_evaluation_rule": "All 21 vertex-specialist anchor runs (9 Minecart + 12 Lunar; final fixed-budget checkpoint only) MUST be trained, frozen, and SHA-256 hashed BEFORE evaluating any Stage-1A arm checkpoint.",
+    "budget_separation": {
+      "training_interactions_matched": true,
+      "actor_and_critic_updates_matched": true,
+      "curriculum_eval_steps_accounted_separately": true,
+      "development_eval_steps_accounted_separately": true,
+      "final_test_steps_zero_until_post_lock_evaluation": true
+    }
+  },
+  "arms": {
+    "stage1a_primary_contrast": [
+      {
+        "id": "uniform",
+        "kind": "static_baseline",
+        "sampler": "FaceBalancedPreferenceSampler(mode='uniform')",
+        "distribution": "i.i.d. Dirichlet(1_d) per episode on Delta^{d-1}",
+        "curriculum_eval_overhead_steps": 0
+      },
+      {
+        "id": "fixed_face_balanced",
+        "kind": "static_intervention",
+        "sampler": "FaceBalancedPreferenceSampler(mode='fixed_face_balanced')",
+        "mixture_d_ge_3": {
+          "interior_prob": 0.5,
+          "vertex_prob": 0.25,
+          "sparse_face_prob": 0.25,
+          "sparse_face_support_sizes": "uniform over {2, ..., d - 1}"
+        },
+        "mixture_d_eq_2_sanity": {
+          "interior_prob": 0.5,
+          "vertex_prob": 0.5,
+          "sparse_face_prob": 0.0
+        },
+        "curriculum_eval_overhead_steps": 0
+      }
+    ],
+    "stage1a_sparse_prior_control": {
+      "id": "dirichlet_sparse",
+      "kind": "static_sparse_prior_control",
+      "sampler": "FaceBalancedPreferenceSampler(mode='dirichlet_sparse', dirichlet_alpha=0.25)",
+      "distribution": "i.i.d. Dirichlet(0.25 * 1_d) per episode; concentrates mass near simplex boundaries with zero point mass on exact vertices",
+      "benchmarks_included": ["fruit-tree-v0", "fruit-tree-v0-d-subset-sweep", "minecart-v0", "mo-lunar-lander-v3"],
+      "curriculum_eval_overhead_steps": 0,
+      "reporting_rule": "Reported as a predeclared secondary static-control contrast against fixed_face_balanced on non-vertex face-cap regret; if dirichlet_sparse ties or beats fixed_face_balanced, report sparse-prior sufficiency honestly."
+    },
+    "stage1b_conditional_adaptive_expansion": {
+      "enabled_in_initial_sweep": false,
+      "unlock_condition": "Unlocked ONLY after Stage-1A completes and coordinator+Gate review confirms residual boundary regret justifying adaptive allocation.",
+      "arms": [
+        {
+          "id": "compute_matched_random",
+          "kind": "static_random_control",
+          "description": "Executes identical curriculum-evaluation steps as adaptive_face_balanced but updates allocation weights from random scores."
+        },
+        {
+          "id": "adaptive_face_balanced",
+          "kind": "adaptive_intervention",
+          "description": "Outcome-dependent preference allocation over face-stratified support with matched total training + curriculum + update budgets."
+        }
+      ],
+      "adaptive_benefit_decision_rule": "Claim adaptive benefit ONLY if adaptive_face_balanced beats BOTH fixed_face_balanced AND compute_matched_random on the primary non-vertex face-cap regret endpoint at strictly matched total environment and optimizer budgets (Holm-adjusted paired permutation p < 0.05 and 95% paired bootstrap CI excluding 0) while satisfying the interior-utility non-inferiority criterion (95% CI lower bound >= -0.015). If fixed_face_balanced ties or beats adaptive_face_balanced, report the static face-exposure sufficiency result honestly."
+    },
+    "secondary_minecart_2x2_normalization_control": {
+      "status": "deferred_to_stage1b_or_appendix",
+      "included_in_stage1a_budget": false,
+      "additional_runs_if_activated": 20,
+      "additional_gpu_hours_if_activated": 37.3,
+      "env_id": "minecart-v0",
+      "reward_dim": 3,
+      "factors": {
+        "exposure": ["uniform", "fixed_face_balanced"],
+        "actor_scalarization": ["raw_utility_preserving", "uncompensated_popart_sigma_scaled"]
+      },
+      "implied_preference_w_hat_region": "near_face_mixed_weights_only",
+      "reporting_rule": "Deferred out of Stage-1A to keep initial GPU budget lean; if activated later and null, move to appendix."
+    }
+  },
+  "benchmarks": [
+    {
+      "env_id": "fruit-tree-v0",
+      "role": "core_d_scaling",
+      "reward_dim": 6,
+      "gamma": 0.99,
+      "reward_scale": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+      "reference_point": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "oracle_type": "exact_discounted_oracle",
+      "oracle_module": "src/envs/fruit_tree_oracle.py",
+      "regret_estimator": "exact_oracle_gap_nonnegative",
+      "anchor_runs_budgeted": 0,
+      "arms_included": ["uniform", "dirichlet_sparse", "fixed_face_balanced"],
+      "paired_seeds": [20269101, 20269102, 20269103, 20269104, 20269105, 20269106, 20269107, 20269108, 20269109, 20269110, 20269111, 20269112],
+      "training_interactions": 153600,
+      "streams": 16,
+      "fragment_steps": 48,
+      "width": 128,
+      "gae_lambda": 1.0,
+      "verified_max_hours_per_run": 0.0134,
+      "evaluation_splits": {
+        "epsilon": 0.1,
+        "development_seed": 20269151,
+        "final_test_seed": 20269191,
+        "primary_non_vertex_face_cap_composition": {
+          "exact_vertices_excluded": true,
+          "vertex_cap_count": 60,
+          "edge_cap_count": 60,
+          "total_primary_preferences": 120,
+          "weighting": "equal_per_preference (50.0% vertex_cap, 50.0% edge_cap)"
+        },
+        "counts": {"vertices_secondary": 6, "vertex_cap": 60, "edge_cap": 60, "interior_uniform": 100}
+      }
+    },
+    {
+      "env_id": "minecart-v0",
+      "role": "core_d_scaling",
+      "reward_dim": 3,
+      "gamma": 0.99,
+      "base_protocol": "configs/protocols/course_minecart_v0.json",
+      "base_protocol_sha256": "ad4666d7fb350bde22ca52bab5e4b3112dcc88825b92af9d5c3bb23ef1e9f935",
+      "reward_scale": [0.9659120784281335, 0.9659120784281335, 0.8247459754193536],
+      "reference_point": [-0.04389009065716453, -0.04389009065716453, -1.0215943973394292],
+      "oracle_type": "approximate_env_reference_front_plus_frozen_vertex_anchors",
+      "reference_front_artifact": "research/calibration/minecart_v0_gamma099_reference_front.json",
+      "reference_front_sha256": "f4e48133776af48389a6b31272826887f305b72047ef737378334813803613b9",
+      "regret_estimator": "unclamped_signed_gap_primary_plus_fraction_clipped",
+      "anchor_runs_budgeted": 9,
+      "anchor_spec": {
+        "vertices": 3,
+        "seeds_per_vertex": 3,
+        "anchor_seeds": [20269281, 20269282, 20269283],
+        "selection_rule": "final_fixed_budget_checkpoint_only_frozen_and_hashed_before_arm_eval",
+        "reference_aggregation_rule": "U_ref(w) = max_{p in F_ref} w^T p over the Pareto-pruned union of all 9 frozen Minecart vertex anchors (re-evaluated on fixed arm evaluation episodes in matched inference mode) plus the frozen Minecart reference front; identical for all arms.",
+        "r_ref_disclosure": "Frozen reference_point[-1] = -1.02159 exceeds all 6 frozen v0/v1 anchor fuel returns (-1.05826); disclosed rather than silently altered, and shifted retention fails closed on nonpositive denominators."
+      },
+      "arms_included": ["uniform", "dirichlet_sparse", "fixed_face_balanced"],
+      "paired_seeds": [20269201, 20269202, 20269203, 20269204, 20269205, 20269206, 20269207, 20269208, 20269209, 20269210],
+      "training_interactions": 4000000,
+      "streams": 8,
+      "fragment_steps": 64,
+      "width": 256,
+      "gae_lambda": 1.0,
+      "verified_max_gpu_hours_per_run": 1.8639,
+      "separate_task_success_metric": "ore_delivery_rate",
+      "evaluation_splits": {
+        "epsilon": 0.1,
+        "development_seed": 20269251,
+        "final_test_seed": 20269291,
+        "episodes_per_preference": 3,
+        "primary_non_vertex_face_cap_composition": {
+          "exact_vertices_excluded": true,
+          "vertex_cap_count": 30,
+          "edge_cap_count": 30,
+          "total_primary_preferences": 60,
+          "weighting": "equal_per_preference (50.0% vertex_cap, 50.0% edge_cap)"
+        },
+        "counts": {"vertices_secondary": 3, "vertex_cap": 30, "edge_cap": 30, "interior_uniform": 64}
+      }
+    },
+    {
+      "env_id": "mo-lunar-lander-v3",
+      "role": "core_d_scaling",
+      "reward_dim": 4,
+      "training_simplex_scope": "full_4d_simplex",
+      "gamma": 0.99,
+      "base_protocol": "configs/protocols/course_mo_lunar_lander_v3.json",
+      "base_protocol_sha256": "11ea5c70a130e8cabeb108ce6ba14273cf43035882ca3d024dc24bed7cb5c5b2",
+      "reward_scale": [0.0179126033542946, 0.010918515947335474, 0.016333719502911202, 0.032479782831596124],
+      "reference_point": [-1.15737194297178, -2.3275130419645698, -1.1397362011679149, -1.6736955655595682],
+      "oracle_type": "frozen_vertex_anchor_front_and_direct_paired_utility",
+      "regret_estimator": "unclamped_signed_gap_primary_plus_fraction_clipped",
+      "anchor_runs_budgeted": 12,
+      "anchor_spec": {
+        "vertices": 4,
+        "seeds_per_vertex": 3,
+        "anchor_seeds": [20269381, 20269382, 20269383],
+        "selection_rule": "final_fixed_budget_checkpoint_only_frozen_and_hashed_before_arm_eval",
+        "reference_aggregation_rule": "U_ref(w) = max_{p in F_ref} w^T p over the Pareto-pruned union of all 12 frozen Lunar vertex anchors (re-evaluated on fixed arm evaluation episodes in matched inference mode); identical for all arms, labeled 'best frozen anchor' (never 'oracle')."
+      },
+      "arms_included": ["uniform", "dirichlet_sparse", "fixed_face_balanced"],
+      "paired_seeds": [20269301, 20269302, 20269303, 20269304, 20269305, 20269306, 20269307, 20269308, 20269309, 20269310],
+      "training_interactions": 4000000,
+      "streams": 8,
+      "fragment_steps": 128,
+      "width": 256,
+      "gae_lambda": 0.95,
+      "verified_max_gpu_hours_per_run": 1.948,
+      "separate_task_success_metric": "native_plus100_helipad_landing_rate",
+      "evaluation_splits": {
+        "epsilon": 0.1,
+        "development_seed": 20269351,
+        "final_test_seed": 20269391,
+        "episodes_per_preference": 3,
+        "primary_non_vertex_face_cap_composition": {
+          "exact_vertices_excluded": true,
+          "vertex_cap_count": 40,
+          "edge_cap_count": 36,
+          "total_primary_preferences": 76,
+          "weighting": "equal_per_preference (52.63% vertex_cap, 47.37% edge_cap)"
+        },
+        "counts": {"vertices_secondary": 4, "vertex_cap": 40, "edge_cap": 36, "interior_uniform": 64}
+      }
+    },
+    {
+      "env_id": "deep-sea-treasure-v0",
+      "role": "sanity_check_d2_only",
+      "excluded_from_d_ge_3_starvation_claim": true,
+      "exclusion_rationale": "At d=2, epsilon-cap volume scales linearly O(epsilon), so d=2 cannot test exponential O(epsilon^(d-1)) simplex-boundary starvation; retained strictly as a low-dimensional sanity check outside the k=3 Holm family.",
+      "reward_dim": 2,
+      "gamma": 0.99,
+      "reward_scale": [1.0, 1.0],
+      "reference_point": [0.0, -25.0],
+      "oracle_type": "exact_discounted_oracle",
+      "regret_estimator": "exact_oracle_gap_nonnegative",
+      "anchor_runs_budgeted": 0,
+      "arms_included": ["uniform", "fixed_face_balanced"],
+      "paired_seeds": [20269401, 20269402, 20269403, 20269404, 20269405, 20269406, 20269407, 20269408, 20269409, 20269410],
+      "training_interactions": 153600,
+      "streams": 16,
+      "fragment_steps": 48,
+      "width": 128,
+      "gae_lambda": 1.0,
+      "verified_max_hours_per_run": 0.02,
+      "evaluation_splits": {
+        "epsilon": 0.1,
+        "development_seed": 20269451,
+        "final_test_seed": 20269491,
+        "primary_non_vertex_face_cap_composition": {
+          "exact_vertices_excluded": true,
+          "vertex_cap_count": 20,
+          "edge_cap_count": 0,
+          "total_primary_preferences": 20,
+          "weighting": "equal_per_preference (100% vertex_cap; no proper 1-faces at d=2)"
+        },
+        "counts": {"vertices_secondary": 2, "vertex_cap": 20, "edge_cap": 0, "interior_uniform": 50}
+      }
+    }
+  ],
+  "fruit_tree_d_subset_scaling_sweep": {
+    "purpose": "De-confound objective dimension d from environment identity by testing d in {3, 4, 5, 6} within the fixed fruit-tree-v0 environment using exact discounted oracles on CPU.",
+    "env_id": "fruit-tree-v0",
+    "oracle_module": "src/envs/fruit_tree_oracle.py",
+    "arms_included": ["uniform", "dirichlet_sparse", "fixed_face_balanced"],
+    "training_interactions": 153600,
+    "verified_max_hours_per_run": 0.0134,
+    "device": "cpu",
+    "d_scaling_test_statistic": {
+      "primary_endpoint_per_seed": "relative_non_vertex_regret_reduction(d, s) = (R_unif(d, s) - R_fb(d, s)) / max(1e-12, R_unif(d, s)) in argmax mode",
+      "secondary_endpoint_per_seed": "absolute_non_vertex_regret_reduction(d, s) = R_unif(d, s) - R_fb(d, s)",
+      "test_statistic": "OLS slope beta_d of paired seed-level relative_non_vertex_regret_reduction(d, s) regressed on d in {3, 4, 5, 6}",
+      "confidence_interval": "95% stratified seed-bootstrap CI (10000 resamples within each d)",
+      "hypothesis_test": "One-sided permutation test (10000 permutations of d labels across paired seeds) testing H1: beta_d > 0 at alpha = 0.05",
+      "sparse_prior_comparison": "Also compute OLS slope beta_d for fixed_face_balanced vs dirichlet_sparse(alpha=0.25) and report prominently regardless of significance."
+    },
+    "subsets": [
+      {
+        "reward_dim": 3,
+        "objective_indices": [0, 1, 2],
+        "pareto_leaves_verified": 24,
+        "distinct_vertex_leaves_verified": 3,
+        "paired_seeds": [20269501, 20269502, 20269503, 20269504, 20269505, 20269506, 20269507, 20269508, 20269509, 20269510],
+        "development_seed": 20269551,
+        "final_test_seed": 20269591,
+        "non_vertex_face_cap_counts": {"vertex_cap": 30, "edge_cap": 30, "interior_uniform": 100}
+      },
+      {
+        "reward_dim": 4,
+        "objective_indices": [0, 1, 2, 3],
+        "pareto_leaves_verified": 48,
+        "distinct_vertex_leaves_verified": 4,
+        "paired_seeds": [20269601, 20269602, 20269603, 20269604, 20269605, 20269606, 20269607, 20269608, 20269609, 20269610],
+        "development_seed": 20269651,
+        "final_test_seed": 20269691,
+        "non_vertex_face_cap_counts": {"vertex_cap": 40, "edge_cap": 36, "interior_uniform": 100}
+      },
+      {
+        "reward_dim": 5,
+        "objective_indices": [0, 1, 2, 3, 4],
+        "pareto_leaves_verified": 59,
+        "distinct_vertex_leaves_verified": 5,
+        "paired_seeds": [20269701, 20269702, 20269703, 20269704, 20269705, 20269706, 20269707, 20269708, 20269709, 20269710],
+        "development_seed": 20269751,
+        "final_test_seed": 20269791,
+        "non_vertex_face_cap_counts": {"vertex_cap": 50, "edge_cap": 50, "interior_uniform": 100}
+      },
+      {
+        "reward_dim": 6,
+        "objective_indices": [0, 1, 2, 3, 4, 5],
+        "pareto_leaves_verified": 64,
+        "distinct_vertex_leaves_verified": 6,
+        "reuses_core_benchmark_runs": true,
+        "note": "Reuses the 12-seed core fruit-tree-v0 (d=6) Stage-1A runs (0 duplicate runs)."
+      }
+    ]
+  },
+  "metrics_and_analysis": {
+    "inference_modes": ["argmax", "sampled"],
+    "primary_inference_mode": "argmax",
+    "single_primary_endpoint_per_benchmark": {
+      "name": "argmax_deployed_non_vertex_face_cap_mean_regret",
+      "exact_vertices_excluded": true,
+      "exact_oracle_benchmarks": "exact non-negative mean regret (fruit-tree-v0, fruit-tree d-subsets)",
+      "approximate_reference_benchmarks": "unclamped mean signed gap U_ref - U_deploy (minecart-v0, mo-lunar-lander-v3), reported alongside fraction_clipped",
+      "primary_contrast": "fixed_face_balanced vs uniform",
+      "holm_family_size": 3,
+      "holm_family_benchmarks": ["fruit-tree-v0", "minecart-v0", "mo-lunar-lander-v3"]
+    },
+    "secondary_diagnostic_metrics": [
+      "exact_vertex_regret",
+      "sampled_mode_non_vertex_face_cap_regret",
+      "face_cap_cvar10_regret_and_signed_gap",
+      "fraction_clipped_on_approximate_references",
+      "direct_paired_deployed_face_cap_utility",
+      "fixed_face_balanced_vs_dirichlet_sparse_contrast",
+      "within_environment_fruit_tree_d_scaling_trend_d3_to_d6",
+      "per_objective_spearman_controllability_2605_10585",
+      "sign_guarded_apm_magnitude_and_shifted_tau010_2609_26918",
+      "effective_coverage_C_2609_26918",
+      "archive_blindness_gap",
+      "hypervolume_fixed_ref",
+      "task_success_rate_separate_from_utility"
+    ],
+    "apm_sign_guard_and_archive_blindness_policy": "Always report magnitude-guarded APM (U_F < U_F0 - tau * |U_F0|) as primary APM and reference-shifted APM as secondary; never report raw unguarded Eq. 2 on negative-utility benchmarks without flagging self-abandonment. Explicitly disclose in the paper that front-based APM inherits Archive Blindness by construction.",
+    "edge_cap_sampling_disclosure": "sample_edge_cap_preferences samples a truncated mid-edge band (on-edge split in [0.15, 0.85], omitting the (1-m) Jacobian) inside {w_i + w_j >= 1 - epsilon}; describe accurately in the paper rather than claiming exact Lebesgue uniformity on the full edge cap.",
+    "interior_utility_retention_margin": {
+      "informational_equivalent_ratio": 0.985,
+      "maximum_relative_degradation": 0.015,
+      "sole_criterion": "Lower bound of 95% paired bootstrap CI on relative reference-shifted interior-uniform utility change (U_tilde_FB - U_tilde_Unif) / U_tilde_Unif >= -0.015, where U_tilde(w) = w^T (g(w) - r_ref) > 0 uses each benchmark's frozen reference_point. Strictly required with no point-estimate fallback.",
+      "denominator_normalization": "reference_shifted_positive_utility_U_minus_wTr_ref",
+      "helper_function": "src/evaluation/simplex_metrics.py::compute_shifted_interior_retention",
+      "pilot_calibration_basis": "Week-1 fruit-tree-v0 (n=10, r_ref=0) achieved +0.40% point change with 95% CI lower bound -0.63%."
+    },
+    "statistical_protocol": {
+      "summary_estimators": ["mean", "rliable_iqm"],
+      "confidence_intervals": "95% paired bootstrap CI (10000 resamples)",
+      "hypothesis_test": "exact paired sign-flip permutation test across training seeds (never across episodes)",
+      "effect_size": "paired Cohen's d_z",
+      "multiplicity_control": "Holm-Bonferroni strictly across the k=3 core benchmarks on the single primary endpoint (argmax_deployed_non_vertex_face_cap_mean_regret)"
+    },
+    "final_test_firewall": "Final-test preference splits (seeds *91) are strictly locked until training completes and all final-budget checkpoints (including all 21 vertex-specialist anchors) are frozen and SHA-256 hashed. Zero tuning, normalization, or checkpoint selection on final-test splits."
+  },
+  "compute_budget_and_routing": {
+    "orchestrator": "hei-research",
+    "matched_hardware_pairing_rule": "All arms (uniform, fixed_face_balanced, and dirichlet_sparse where enabled) for any given training seed MUST execute on identical hardware, OS, Python/Torch/CUDA versions, and backend. Never mix local RTX 4060, Kaggle T4, and Colab inside a single paired contrast.",
+    "stage1a_run_counts": {
+      "fruit_tree_d6_core_cpu": 36,
+      "fruit_tree_d3_to_d5_subset_cpu": 90,
+      "dst_d2_sanity_cpu": 20,
+      "minecart_d3_gpu_3arms": 30,
+      "lunar_d4_gpu_3arms": 30,
+      "vertex_specialist_anchors_gpu": 21,
+      "total_stage1a_cpu_runs": 146,
+      "total_stage1a_gpu_runs": 81,
+      "total_stage1a_runs": 227
+    },
+    "estimated_stage1a_gpu_hours": {
+      "minecart_30_runs": 55.9,
+      "lunar_30_runs": 45.0,
+      "vertex_anchors_21_runs": 31.1,
+      "total_gpu_hours": 132.0,
+      "estimated_cpu_hours_fruit_tree_and_dst": 2.09,
+      "max_gpu_hours_per_run_verified": 1.948
+    }
+  }
+}
