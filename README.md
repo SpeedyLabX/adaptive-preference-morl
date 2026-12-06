@@ -15,6 +15,45 @@ deterministic evaluation and validation-audit pipelines, versioned negative and 
 empirical evidence, an interactive inference demo, a native terminal training monitor, and
 a Git-native research harness.
 
+## Paper: Boundary Preference Sampling (Stage 1A)
+
+This repository holds the code and development evidence for the main study ("Stage 1A") of
+*When Does Boundary Preference Sampling Help On-Policy Multi-Objective Reinforcement Learning?
+A Controlled Comparison with a Frozen Analysis Plan* (under submission). The study compares
+three static preference-sampling laws (Uniform Dirichlet, sparse Dirichlet(0.25), and a
+Face-Balanced mixture with 25% exact-vertex and 25% sparse-face episodes) inside one PPO
+learner, at matched budgets with paired seeds, on **Fruit Tree** (`fruit-tree-v0`, d = 3 to 6,
+exact oracle), **Minecart** (d = 3) and **MO-LunarLander** (d = 4).
+
+| What | Where |
+|---|---|
+| Frozen protocol (v1.4, SHA-256 `9be331de…`) | [`configs/protocols/stage1_simplex_face_exposure_v1.json`](configs/protocols/stage1_simplex_face_exposure_v1.json) |
+| Post-pilot analysis rules, frozen before scaling | [`docs/research/STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md`](docs/research/STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md) |
+| Cap-regret and retention metrics | [`src/evaluation/simplex_metrics.py`](src/evaluation/simplex_metrics.py) |
+| Exact Fruit Tree oracle and PPO learner | [`src/envs/fruit_tree_oracle.py`](src/envs/fruit_tree_oracle.py), [`src/models/face_exposure_ppo.py`](src/models/face_exposure_ppo.py) |
+| Run recipes (per arm and seed) | [`configs/recipes/stage1a/`](configs/recipes/stage1a/) |
+| CPU suite (Fruit Tree, DST) | [`scripts/run_stage1a_cpu_suite.py`](scripts/run_stage1a_cpu_suite.py) |
+| GPU runs (Minecart, Lunar) and evaluation | [`scripts/run_stage1a_gpu_job.py`](scripts/run_stage1a_gpu_job.py), [`scripts/run_stage1a_gpu_queue.py`](scripts/run_stage1a_gpu_queue.py), [`scripts/run_stage1a_minecart_kaggle.py`](scripts/run_stage1a_minecart_kaggle.py), [`scripts/evaluate_stage1a_gpu_dev.py`](scripts/evaluate_stage1a_gpu_dev.py) |
+| Blind analysis (written before outcomes were read) | [`research/analysis/stage1a_blind/`](research/analysis/stage1a_blind/) |
+| Development evidence | [`research/evidence/stage1a_cpu_exact_oracle_dev_v1.json`](research/evidence/stage1a_cpu_exact_oracle_dev_v1.json), [`research/evidence/stage1a_gpu_dev_v1.json`](research/evidence/stage1a_gpu_dev_v1.json), [`research/evidence/stage1a_blind_analysis_v1.json`](research/evidence/stage1a_blind_analysis_v1.json), [`research/evidence/stage1a_vertex_anchors_frozen_v1.json`](research/evidence/stage1a_vertex_anchors_frozen_v1.json) |
+
+The paper cites commit `28471af`, the state of this branch when the development evidence and
+blind analysis were recorded; later commits only change documentation. The locked final-test
+script and its output, and the preregistered Fruit Tree follow-up (Study 2), accompany the
+submission as supplementary material and will be archived with a DOI on acceptance. All
+evidence in this repository uses development splits only (`final_test_steps = 0`).
+
+Run the Stage 1A tests with:
+
+```bash
+python -m pytest -q tests/test_simplex_metrics.py tests/test_fruit_tree_oracle.py \
+  tests/test_stage1_protocol.py tests/test_stage1a_gpu_pipeline.py \
+  research/analysis/stage1a_blind/test_blind_analysis.py
+```
+
+The sections below describe the earlier course-project work (PCQN and PPO confirmation on
+Minecart and MO-LunarLander) that this repository grew from.
+
 ## Research Scope & Scientific Boundaries
 
 The original research question investigates adaptive preference allocation toward hard,
