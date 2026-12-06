@@ -21,8 +21,10 @@ There are three levels, from cheapest to most expensive:
 
    The 61 tests pass, and the replay reproduces the recorded analysis byte for byte (verified
    from a fresh clone on 7 December 2026). `run_blind_analysis.py` checks the frozen
-   `blind_analysis.py` against `FREEZE_CANDIDATE.sha256` and runs it unchanged from any clone
-   location; see `research/analysis/stage1a_blind/portable.py`.
+   `blind_analysis.py` against `FREEZE_CANDIDATE.sha256`, then runs its unchanged source with one
+   in-memory substitution: the hard-coded `REPO` path (the authors' checkout) is replaced by the
+   clone's root. The file on disk is never modified; see
+   `research/analysis/stage1a_blind/portable.py`.
 2. **CPU training (Fruit Tree and Deep Sea Treasure).** `scripts/run_stage1a_cpu_suite.py`
    reruns the 146-run exact-oracle suite from the frozen protocol. It refuses to run unless the
    protocol is authorized and evaluates development splits only.

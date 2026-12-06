@@ -21,8 +21,8 @@ compares three static laws inside one PPO learner, at matched budgets with paire
 
 The primary endpoint is greedy-action regret on vertex and edge caps, excluding exact vertices.
 It is measured on **Fruit Tree** (`fruit-tree-v0`, d = 6, primary, with an exact oracle),
-**Minecart** (d = 3) and **MO-Lunar-Lander** (d = 4). Fruit Tree d = 3, 4 and 5 form the
-dimension analysis. The executable protocol (v1.4) was fixed before the GPU arms were trained, and
+**Minecart** (d = 3) and **MO-Lunar-Lander** (d = 4). Fruit Tree at d = 3, 4, 5 and 6 forms
+the dimension analysis. The executable protocol (v1.4) was fixed before the GPU arms were trained, and
 the reporting rules were frozen after the two GPU pilots and before scaling up. The paper calls this three-benchmark
 comparison **Stage 1A**, the name used in file names throughout this repository.
 
@@ -37,7 +37,7 @@ comparison **Stage 1A**, the name used in file names throughout this repository.
 | Run recipes (one per arm and seed) | [`configs/recipes/stage1a/`](configs/recipes/stage1a/) |
 | CPU suite (Fruit Tree, Deep Sea Treasure) | [`scripts/run_stage1a_cpu_suite.py`](scripts/run_stage1a_cpu_suite.py) |
 | GPU runs (Minecart, MO-Lunar-Lander) and evaluation | [`scripts/run_stage1a_gpu_job.py`](scripts/run_stage1a_gpu_job.py), [`scripts/run_stage1a_gpu_queue.py`](scripts/run_stage1a_gpu_queue.py), [`scripts/run_stage1a_minecart_kaggle.py`](scripts/run_stage1a_minecart_kaggle.py), [`scripts/evaluate_stage1a_gpu_dev.py`](scripts/evaluate_stage1a_gpu_dev.py) |
-| Blind analysis, written before outcomes were read | [`research/analysis/stage1a_blind/`](research/analysis/stage1a_blind/) |
+| Blind analysis, written before the full GPU evaluation was read (the CPU suite and the two GPU pilots were already known) | [`research/analysis/stage1a_blind/`](research/analysis/stage1a_blind/) |
 | Development evidence | [`stage1a_cpu_exact_oracle_dev_v1.json`](research/evidence/stage1a_cpu_exact_oracle_dev_v1.json), [`stage1a_gpu_dev_v1.json`](research/evidence/stage1a_gpu_dev_v1.json), [`stage1a_blind_analysis_v1.json`](research/evidence/stage1a_blind_analysis_v1.json), [`stage1a_vertex_anchors_frozen_v1.json`](research/evidence/stage1a_vertex_anchors_frozen_v1.json) (in `research/evidence/`) |
 
 The paper cites commit `28471af`, the state of this repository when the development evidence
@@ -72,8 +72,9 @@ cmp stage1a_blind_analysis_replay.json research/evidence/stage1a_blind_analysis_
 
 The 61 tests pass, and the replay matches the recorded analysis byte for byte; both were
 verified from a fresh clone on 7 December 2026 with the environment in
-`requirements-stage1a-lock.txt` (Python 3.11.18). Re-training and re-evaluating the GPU arms
-needs the trained checkpoints, which are not published because of their size; see
+`requirements-stage1a-lock.txt` (Python 3.11.18). Re-training the arms from the recipes needs no
+checkpoints, only compute. Re-evaluating the original GPU arms needs their trained checkpoints,
+which are not published because of their size; see
 [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for what each level of reproduction needs.
 
 ## Repository layout
@@ -107,8 +108,9 @@ python scripts/research_harness.py doctor
 
 ## How this repository was built
 
-The authors designed the studies, wrote and froze the protocols and decision rules before
-seeing outcomes, and verified every reported result. AI coding and writing assistants were
+The authors designed the studies, froze the protocols and decision rules before the outcomes
+they govern (each freeze records what had already been seen), and verified every reported
+result. AI coding and writing assistants were
 used as tools under the authors' direction: they helped write and test experiment and
 analysis code, review code and documents, and independently re-check statistical analyses.
 The root files `AGENTS.md`, `CLAUDE.md` and `orca.yaml` hold the instructions these
