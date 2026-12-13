@@ -131,7 +131,7 @@ def build() -> Path:
     design_path = (
         (ROOT / "demo/interactive/DESIGN.md")
         if (ROOT / "demo/interactive/DESIGN.md").exists()
-        else (ROOT / "DESIGN.md")
+        else (ROOT / "demo/DESIGN.md")
     )
     copy(design_path, "DESIGN.md")
     text(

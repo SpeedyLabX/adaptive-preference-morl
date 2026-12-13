@@ -34,7 +34,7 @@ weights are not part of a source-only clone. The current local demo package is
 ## Demonstration
 
 On the prepared Windows laptop, run
-[START_COURSE_DEMO.bat](../../START_COURSE_DEMO.bat) from the repository root,
+[START_COURSE_DEMO.bat](../../demo/launchers/START_COURSE_DEMO.bat),
 then open the localhost address printed by the terminal. The default port is
 8765; the launcher chooses another available port when needed.
 

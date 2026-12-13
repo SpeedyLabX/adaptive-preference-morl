@@ -74,7 +74,7 @@ workflow. Existing matrix-v1 and F1 decisions are unchanged.
 ## Git continuation
 
 The completed course delivery is `outputs/REL301m_Course_Recovery_20261101.zip`.
-Use `START_COURSE_DEMO.bat` at the repository root for the current laptop.
+Use `demo/launchers/START_COURSE_DEMO.bat` for the current laptop.
 The ZIP includes a D-only installer, verified exact-version native Box2D wheel,
 two new fixed-budget 100,000-step Uniform-PCQN replacement models, a six-page
 report and two-page guide. These models are for presentation only, not historical
