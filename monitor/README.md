@@ -2,8 +2,8 @@
 
 The monitor is a native Rich terminal interface, not a browser application.
 On its originally qualified Windows setup, run
-[START_TRAINING_MONITOR.bat](../START_TRAINING_MONITOR.bat) from the repository
-root. Closing the monitor does not stop training.
+[START_TRAINING_MONITOR.bat](../demo/launchers/START_TRAINING_MONITOR.bat).
+Closing the monitor does not stop training.
 
 This monitor is separate from the English inference demo. Completed studies
 must not be restarted merely to populate a monitor.

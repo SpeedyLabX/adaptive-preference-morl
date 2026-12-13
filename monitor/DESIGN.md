@@ -20,7 +20,7 @@ spacing: {xs: 6px, sm: 12px, md: 18px, lg: 28px}
 
 ## Overview
 An actual local research operations console, not a mock terminal. It inherits
-the root DESIGN.md palette and uses a denser monospace variant for telemetry.
+the demo/DESIGN.md palette and uses a denser monospace variant for telemetry.
 DESIGN_VARIANCE 4, MOTION_INTENSITY 1, VISUAL_DENSITY 8. No dependencies/CDN.
 
 ## Colors
