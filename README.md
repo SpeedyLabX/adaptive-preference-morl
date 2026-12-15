@@ -44,7 +44,10 @@ registered contrasts whose frozen benefit criteria were met).
 - **Fruit Tree (six objectives).** The mixture roughly halved boundary regret, on development
   preferences, on locked final-test preferences evaluated once, and in two fresh-seed
   follow-ups (Studies 2 and 3).
-- **Minecart and MO-Lunar-Lander.** The comparison was inconclusive.
+- **Minecart and MO-Lunar-Lander.** Inconclusive, in the first comparison (10 seeds per
+  benchmark) and again in a replication with 36 fresh seeds per benchmark (Study 5), where
+  neither law was shown to lower boundary regret. On MO-Lunar-Lander both boundary laws
+  lowered average utility by about 1%, within the margin.
 - **60 random stochastic MDPs with exact optima** (three to eight objectives, sparse and
   dense rewards; Study 4). Both boundary laws lowered boundary regret and kept average
   utility: by 44% (mixture) and 49% (Dirichlet) with sparse rewards, and by 23% and 29% with
@@ -62,8 +65,8 @@ registered contrasts whose frozen benefit criteria were met).
 grid over the triangle, the gap between the reference and the greedy policy's utility,
 averaged over the 10 Stage 1A development seeds (red: falls short; blue: beats the
 approximate reference). The uniform-trained policy falls short most at the ore 2 and fuel corners
-and near the ore 1 to fuel edge; the registered Minecart comparison was nonetheless
-inconclusive.
+and near the ore 1 to fuel edge; the registered Minecart comparisons, including the
+36-seed replication, were nonetheless inconclusive.
 
 <p align="center">
   <img src="docs/figures/fig_lunar_paths.png" width="92%" alt="Lander flight paths of the three trained policies at four single-objective preferences and at equal weights.">
