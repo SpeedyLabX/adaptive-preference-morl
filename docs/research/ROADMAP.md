@@ -17,10 +17,9 @@ The machine-readable source is `research/roadmap.json`; this document explains h
 
 ## Current gate
 
-**Stage 1A complete; paper under submission (2026-12-07).** The development
+**Stage 1A complete; paper in preparation (status corrected 2026-12-29).** The development
 sweep, frozen blind analysis and a one-shot final test are done, and the paper is
-under submission to *Machine Learning* (ECML PKDD 2027 Journal Track) in place of
-the RLJ/RLC plan below. The phase table above records the earlier course-project
+in preparation and has not been submitted. The RLJ/RLC plan below no longer applies. The phase table above records the earlier course-project
 plan; Stage 1A is tracked in `research/experiments/registry.json` and
 `research/claims.json`. The previous gate text is kept below as history.
 

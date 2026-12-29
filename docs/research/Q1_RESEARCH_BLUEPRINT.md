@@ -1,8 +1,9 @@
 # Q1 / Top-Conference Research Blueprint (Week-1 Gated)
 
-> **Superseded (7 December 2026).** Stage 1A is complete, including a one-shot final test, and the
-> paper is under submission to *Machine Learning* through the ECML PKDD 2027 Journal Track instead of
-> the venues planned in Section 1. This blueprint is kept unchanged as the planning record.
+> **Superseded (7 December 2026; status corrected 29 December 2026).** Stage 1A is complete,
+> including a one-shot final test. The paper is in preparation and has not been submitted; the venues
+> planned in Section 1 no longer apply. Apart from the withdrawn
+> venue names, this blueprint is kept as the planning record.
 
 **Repository:** `SpeedyLabX/adaptive-preference-morl`
 **Synthesized from:** 3-model adversarial debate + final GO/NO-GO audit (Antigravity + Claude Code + Codex CLI, 2026-11-27)
@@ -13,8 +14,8 @@
 
 ## 1. Target Venues (2-Stage Publication Plan)
 
-1. **Stage 1 — RLJ and RLC 2027:** Rolling submission to [Reinforcement Learning Journal](https://rlj.org/submit). [RLC 2027](https://rl-conference.cc/2027/index.html) presentation requires acceptance by May 1, 2027. Stretch venue: NeurIPS 2027, subject to submission policies.
-2. **Stage 2 — JCR Q1 Journal Extension: IEEE TNNLS** *(JCR Q1, MORL theory + empirical work + generous appendices)*
+1. **Stage 1 — Conference or conference-linked journal paper.** The venue planned here is withdrawn (2026-12-29).
+2. **Stage 2 — Journal extension** *(MORL theory + empirical work + generous appendices)*. The venue planned here is withdrawn (2026-12-29).
 
 ---
 

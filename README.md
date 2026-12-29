@@ -1,24 +1,33 @@
-# When Does Boundary Preference Sampling Help On-Policy MORL?
+# Adaptive Preference MORL
 
-[![Organization](https://img.shields.io/badge/Lab-SpeedyLabX-blue)](https://github.com/SpeedyLabX)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](pyproject.toml)
+**When Does Boundary Preference Sampling Help On-Policy Multi-Objective Reinforcement Learning? Controlled Comparisons with Frozen Analysis Plans**
 
-Code, frozen protocol and development evidence for the paper
+SpeedyLabX · Controlled reinforcement-learning comparison · Manuscript in preparation
 
-> **When Does Boundary Preference Sampling Help On-Policy Multi-Objective Reinforcement
-> Learning? Controlled Comparisons with Frozen Analysis Plans**
-> Gia-Hung Nguyen Le (lead and corresponding author), Quoc Viet Huynh, Hoai Nam Ngo.
-> FPT University, Ho Chi Minh City. Under submission.
+Does showing a preference-conditioned policy more corner and edge trade-offs during training lower its regret there, and does that need an elaborate sampling rule?
+
+**It depends on the benchmark.** On Fruit Tree with six objectives, a boundary mixture roughly halved boundary regret; on Minecart and MO-Lunar-Lander the comparisons were inconclusive. Across the paper the mixture was never shown to beat a simpler sparse Dirichlet prior.
 
 <p align="center">
   <img src="docs/figures/fig_sampling_laws.png" width="92%" alt="Top: the three preference sampling laws drawn on the three-objective simplex. Bottom: the share of training episodes that land at exact vertices, in vertex caps and in edge caps as the number of objectives grows.">
 </p>
 
-**The question.** A preference-conditioned policy learns one behaviour for every trade-off
+[Key findings](#key-findings) · [Replay the frozen analysis](#quick-start) · [Inspect the development evidence](research/evidence/stage1a_blind_analysis_v1.json) · [Reproduction scope](docs/REPRODUCIBILITY.md)
+
+## Research and publication status
+
+| Field | Status |
+| --- | --- |
+| Research stage | Stage 1A and the follow-up studies are complete; the manuscript is being finished |
+| Publication status | In preparation; not submitted, last verified 2026-12-29 |
+| Artifact scope | Code, frozen protocol and development evidence for Stage 1A. The final-test record and the follow-up studies are not in this repository. |
+
+## Research question and scope
+
+A preference-conditioned policy learns one behaviour for every trade-off
 `w` between objectives, but it only practises the trade-offs it is shown during training.
 Uniform sampling almost never shows it the edges and corners of the preference simplex, and
-the gap widens with the number of objectives (bottom row above). Several methods therefore add
+the gap widens with the number of objectives (bottom row of the figure above). Several methods therefore add
 explicit boundary mass. Inside one on-policy PPO learner, at matched budgets and paired seeds,
 the paper asks whether that helps, and whether an elaborate construction is needed. It compares
 three static sampling laws:
@@ -31,7 +40,17 @@ The primary endpoint is greedy-action regret in vertex and edge caps (excluding 
 vertices), with a margin of 1.5% on lost average utility. Every analysis plan was frozen
 before the outcomes it governs, and each freeze records what had already been seen.
 
-## Findings
+### What this repository covers
+
+This repository holds the first comparison, which the paper calls **Stage 1A** (the name
+used in file names throughout): Fruit Tree (`fruit-tree-v0`, d = 6, primary, with an exact
+oracle), Minecart (d = 3) and MO-Lunar-Lander (d = 4), with Fruit Tree at d = 3 to 6 for the
+dimension analysis. The executable protocol (v1.4) was fixed before the GPU arms were
+trained, and the reporting rules were frozen after the two GPU pilots and before scaling up.
+The follow-up studies and the final-test record accompany the paper as supplementary
+material (see below).
+
+## Key findings
 
 <p align="center">
   <img src="docs/figures/fig_evidence_map.png" width="92%" alt="Forest plot of standardized paired effects on boundary regret for each sampling-law contrast in every study.">
@@ -82,15 +101,27 @@ checkpoints with episode seeds that no registered evaluation uses; see
 
 The paper is the authority for every number above.
 
-## What this repository holds
+## Repository layout
 
-This repository holds the first comparison, which the paper calls **Stage 1A** (the name
-used in file names throughout): Fruit Tree (`fruit-tree-v0`, d = 6, primary, with an exact
-oracle), Minecart (d = 3) and MO-Lunar-Lander (d = 4), with Fruit Tree at d = 3 to 6 for the
-dimension analysis. The executable protocol (v1.4) was fixed before the GPU arms were
-trained, and the reporting rules were frozen after the two GPU pilots and before scaling up.
-The follow-up studies and the final-test record accompany the paper as supplementary
-material (see below).
+```text
+src/          Library: environments and oracles, models (PPO, PCQN), evaluation metrics, research harness
+scripts/      Training, evaluation, audit and analysis command-line tools
+configs/      Frozen protocols, run recipes and experiment plans
+research/     Evidence JSON, blind analysis, claims and experiment registries
+tests/        Unit, invariant and provenance tests
+docs/         Reproducibility guide, figures, research reports and dated history
+demo/, monitor/, paper/, notebooks/   Course-project history (see below)
+```
+
+Earlier work in this repository, from the course project it grew out of, is kept as dated
+history: PCQN and PPO studies on Minecart and MO-Lunar-Lander (including negative results), an
+interactive inference demo (`demo/`), a terminal training monitor (`monitor/`) and a course
+report (`paper/`; the research paper itself is not in this repository). See
+[docs/README.md](docs/README.md) for the full documentation map. The demo's Windows launchers
+are in `demo/launchers/`. Archived working notes are in
+[`docs/archive/working-notes/`](docs/archive/working-notes/).
+
+### Where to find the evidence
 
 | What | Where |
 |---|---|
@@ -104,16 +135,7 @@ material (see below).
 | Blind analysis, written before the full GPU evaluation was read (the CPU suite and the two GPU pilots were already known) | [`research/analysis/stage1a_blind/`](research/analysis/stage1a_blind/) |
 | Development evidence | [`stage1a_cpu_exact_oracle_dev_v1.json`](research/evidence/stage1a_cpu_exact_oracle_dev_v1.json), [`stage1a_gpu_dev_v1.json`](research/evidence/stage1a_gpu_dev_v1.json), [`stage1a_blind_analysis_v1.json`](research/evidence/stage1a_blind_analysis_v1.json), [`stage1a_vertex_anchors_frozen_v1.json`](research/evidence/stage1a_vertex_anchors_frozen_v1.json) (in `research/evidence/`) |
 
-The paper cites commit `28471af`, the state of this repository when the development evidence
-and blind analysis were recorded. Later commits add documentation and a clone-portable runner
-for the frozen analysis; no frozen file, result or number has changed. All evidence here uses
-development splits only (`final_test_steps = 0`). The final test was run once, with a locked
-script, after every analysis decision was frozen. That script and its output, and the
-frozen plans, code and outputs of the follow-up studies (two Fruit Tree replications, the
-60 random MDPs and a fresh-seed Minecart and MO-Lunar-Lander replication), accompany the
-paper as supplementary material and will be archived with a DOI on acceptance.
-
-## Quick start: tests and analysis replay
+## Quick start
 
 Needs Python 3.11 on Linux or WSL and no checkpoints; it takes a few minutes on a CPU.
 
@@ -137,33 +159,27 @@ cmp stage1a_blind_analysis_replay.json research/evidence/stage1a_blind_analysis_
 
 The 61 tests pass, and the replay matches the recorded analysis byte for byte; both were
 verified from a fresh clone on 7 December 2026 with the environment in
-`requirements-stage1a-lock.txt` (Python 3.11.18). Re-training an arm with the direct runners needs only
+`requirements-stage1a-lock.txt` (Python 3.11.18).
+
+## Reproduction
+
+Re-training an arm with the direct runners needs only
 compute (the original queue also checks the frozen anchor checkpoints). Re-evaluating the original GPU arms needs their trained checkpoints,
 which are not published because of their size; see
 [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for what each level of reproduction needs.
 
-## Repository layout
+### Versions and final test
 
-```text
-src/          Library: environments and oracles, models (PPO, PCQN), evaluation metrics, research harness
-scripts/      Training, evaluation, audit and analysis command-line tools
-configs/      Frozen protocols, run recipes and experiment plans
-research/     Evidence JSON, blind analysis, claims and experiment registries
-tests/        Unit, invariant and provenance tests
-docs/         Reproducibility guide, figures, research reports and dated history
-demo/, monitor/, paper/, notebooks/   Course-project history (see below)
-```
+The paper cites commit `28471af`, the state of this repository when the development evidence
+and blind analysis were recorded. Later commits add documentation and a clone-portable runner
+for the frozen analysis; no frozen file, result or number has changed. All evidence here uses
+development splits only (`final_test_steps = 0`). The final test was run once, with a locked
+script, after every analysis decision was frozen. That script and its output, and the
+frozen plans, code and outputs of the follow-up studies (two Fruit Tree replications, the
+60 random MDPs and a fresh-seed Minecart and MO-Lunar-Lander replication), accompany the
+paper as supplementary material and will be archived with a DOI on acceptance.
 
-Earlier work in this repository, from the course project it grew out of, is kept as dated
-history: PCQN and PPO studies on Minecart and MO-Lunar-Lander (including negative results), an
-interactive inference demo (`demo/`), a terminal training monitor (`monitor/`) and a course
-report (`paper/`; the research paper itself is not in this repository). See
-[docs/README.md](docs/README.md) for the full documentation map. The demo's Windows launchers
-are in `demo/launchers/`. Archived working notes are in
-[`docs/archive/working-notes/`](docs/archive/working-notes/). Checkpoints, raw logs and local
-caches are excluded from Git.
-
-## Quality checks
+### Quality checks
 
 ```bash
 python -m ruff format --check .
@@ -173,28 +189,19 @@ python -m pytest -q
 python scripts/research_harness.py doctor
 ```
 
-## How this repository was built
+## Data and rights
 
-The authors designed the studies, froze the protocols and decision rules before the outcomes
-they govern (each freeze records what had already been seen), and verified every reported
-result. AI coding and writing assistants were
-used as tools under the authors' direction: they helped write and test experiment and
-analysis code, review code and documents, and independently re-check statistical analyses.
-The root files `AGENTS.md`, `CLAUDE.md` and `orca.yaml` hold the instructions these
-assistants work under, including the scientific guardrails: separate training and evaluation
-budgets, provenance hashes, paired seeds, and a final-test firewall. Some records, such as the
-post-pilot analysis addendum, note where an assistant review took place. Frozen artifacts are
-identified by SHA-256 hashes, so their integrity can be checked whoever drafted them.
+The code is released under the [MIT License](LICENSE). The benchmarks come from their upstream
+packages and keep their own licenses. Checkpoints, raw logs and local caches are excluded from
+Git; the research paper itself is not in this repository.
 
-## Authors
+## Citation and maintenance
 
 Developed under **[SpeedyLabX](https://github.com/SpeedyLabX)**, FPT University, Ho Chi Minh City.
 
 - **Gia-Hung Nguyen Le** ([@hei1sme](https://github.com/hei1sme)) — lead and corresponding author
 - **Quoc Viet Huynh** ([@Am2uocVi3t](https://github.com/Am2uocVi3t))
 - **Hoai Nam Ngo** ([@justHman](https://github.com/justHman))
-
-## Citation
 
 Please cite the paper once it is published. Until then, cite this repository with
 [CITATION.cff](CITATION.cff) or:
@@ -210,6 +217,15 @@ Please cite the paper once it is published. Until then, cite this repository wit
 }
 ```
 
-## License
+### How this repository was built
 
-Released under the [MIT License](LICENSE).
+The authors designed the studies, froze the protocols and decision rules before the outcomes
+they govern (each freeze records what had already been seen), and verified every reported
+result. AI coding and writing assistants were
+used as tools under the authors' direction: they helped write and test experiment and
+analysis code, review code and documents, and independently re-check statistical analyses.
+The root files `AGENTS.md`, `CLAUDE.md` and `orca.yaml` hold the instructions these
+assistants work under, including the scientific guardrails: separate training and evaluation
+budgets, provenance hashes, paired seeds, and a final-test firewall. Some records, such as the
+post-pilot analysis addendum, note where an assistant review took place. Frozen artifacts are
+identified by SHA-256 hashes, so their integrity can be checked whoever drafted them.

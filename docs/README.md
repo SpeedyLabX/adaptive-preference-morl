@@ -3,7 +3,7 @@
 Use this page to find the authoritative document for each concern.
 
 For the Stage 1A paper (boundary preference sampling), start at the
-[paper section of the project README](../README.md#what-is-where),
+[paper section of the project README](../README.md#where-to-find-the-evidence),
 the [frozen protocol](../configs/protocols/stage1_simplex_face_exposure_v1.json) and the
 [post-pilot analysis addendum](research/STAGE1A_POST_PILOT_ANALYSIS_ADDENDUM.md). The rest of
 this map covers the earlier course project.
